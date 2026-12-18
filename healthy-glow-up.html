@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F4ED">
+
+<title>Healthy Glow Up — Archiovenix</title>
+
+<style>
+:root {
+  --ivory: #F5F4ED;
+  --silver: #DCE5EA;
+  --mist: #AABFCB;
+  --emerald: #1F6B50;
+  --sage: #A8BBA8;
+  --forest: #243B36;
+  --text: #65736E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--forest);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dce3dc;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+header a {
+  color: var(--emerald);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 85px 8%;
+  background: var(--silver);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "❧";
+  position: absolute;
+  right: 5%;
+  bottom: -75px;
+  font-family: Georgia, serif;
+  font-size: 240px;
+  color: rgba(31,107,80,0.10);
+  pointer-events: none;
+}
+
+.label {
+  color: var(--emerald);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 70px);
+  line-height: 1.15;
+  max-width: 700px;
+}
+
+.hero p {
+  max-width: 530px;
+  margin-top: 25px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+main {
+  padding: 75px 8%;
+}
+
+.intro {
+  max-width: 650px;
+  margin-bottom: 42px;
+}
+
+.intro h2 {
+  font-size: 37px;
+}
+
+.intro p {
+  color: var(--text);
+  margin-top: 15px;
+}
+
+.wellness-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.wellness-card {
+  background: white;
+  border: 1px solid #e1e7df;
+  padding: 30px;
+  transition: 0.25s;
+}
+
+.wellness-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(36,59,54,0.07);
+}
+
+.symbol {
+  color: var(--emerald);
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.wellness-card h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.wellness-card p {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.ritual-section {
+  margin-top: 75px;
+  padding: 38px;
+  background: #E9EFEC;
+}
+
+.ritual-section h2 {
+  font-size: 34px;
+}
+
+.description {
+  color: var(--text);
+  margin: 12px 0 28px;
+}
+
+.progress-area {
+  margin-bottom: 25px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--emerald);
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #d5dfd8;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--emerald);
+  transition: width 0.3s;
+}
+
+.ritual-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ritual-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--forest);
+}
+
+.ritual-item input {
+  accent-color: var(--emerald);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.ritual-item:has(input:checked) span {
+  text-decoration: line-through;
+  color: #89968e;
+}
+
+.reflection {
+  margin-top: 65px;
+}
+
+.reflection h2 {
+  font-size: 33px;
+}
+
+.reflection textarea {
+  width: 100%;
+  min-height: 125px;
+  margin-top: 20px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #d7e0d8;
+  color: var(--forest);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 17px;
+  padding: 14px 24px;
+  background: var(--emerald);
+  border: none;
+  color: white;
+  letter-spacing: 1px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--forest);
+}
+
+#saveMessage {
+  color: var(--emerald);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.closing {
+  text-align: center;
+  padding: 75px 10px 35px;
+}
+
+.closing h2 {
+  max-width: 650px;
+  margin: auto;
+  font-size: 32px;
+}
+
+.closing p {
+  margin-top: 15px;
+  color: var(--text);
+  font-style: italic;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: var(--forest);
+  color: var(--silver);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 600px) {
+  .wellness-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 65px 7%;
+  }
+
+  main {
+    padding: 55px 6%;
+  }
+
+  .ritual-section {
+    padding: 25px 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARCHIOVENIX</div>
+  <a href="index.html">← BACK HOME</a>
+</header>
+
+<section class="hero">
+
+  <div class="label">
+    03 / Healthy Glow Up ✿
+  </div>
+
+  <h1>
+    Care for yourself.<br>
+    Grow into yourself.
+  </h1>
+
+  <p>
+    A gentle space to nurture your well-being,
+    build meaningful habits, and develop a
+    healthier relationship with yourself.
+    Growth begins with care, not comparison.
+  </p>
+
+</section>
+
+<main>
+
+  <section class="intro">
+
+    <div class="label">The Art of Self-Care</div>
+
+    <h2>
+      Well-being is a journey, not a destination.
+    </h2>
+
+    <p>
+      Taking care of yourself is not about becoming
+      someone else's ideal. It is about discovering
+      what helps you feel supported, balanced,
+      and comfortable in your own life.
+    </p>
+
+  </section>
+
+  <section class="wellness-grid">
+
+    <article class="wellness-card">
+      <div class="symbol">❧</div>
+      <h3>Mindful Self-Care</h3>
+      <p>
+        Create gentle routines that give you
+        time to rest, recharge, and care for yourself.
+      </p>
+    </article>
+
+    <article class="wellness-card">
+      <div class="symbol">✳</div>
+      <h3>Healthy Lifestyle</h3>
+      <p>
+        Explore balanced habits, enjoyable movement,
+        nourishing routines, and restorative rest.
+      </p>
+    </article>
+
+    <article class="wellness-card">
+      <div class="symbol">✧</div>
+      <h3>Confidence & Presence</h3>
+      <p>
+        Develop self-trust, express your thoughts,
+        and appreciate your individuality.
+      </p>
+    </article>
+
+    <article class="wellness-card">
+      <div class="symbol">❋</div>
+      <h3>Emotional Wellness</h3>
+      <p>
+        Make room for your feelings, practice
+        self-compassion, and understand your needs.
+      </p>
+    </article>
+
+  </section>
+
+  <section class="ritual-section">
+
+    <div class="label">Your Personal Rituals</div>
+
+    <h2>
+      Small acts, meaningful days.
+    </h2>
+
+    <p class="description">
+      Choose the activities that feel helpful
+      to you today. There is no perfect routine.
+    </p>
+
+    <div class="progress-area">
+
+      <div class="progress-info">
+        <span>YOUR DAILY PROGRESS</span>
+        <span id="progressText">0 / 6</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+
+    <div class="ritual-list">
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Take a moment to breathe and slow down.</span>
+      </label>
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Give yourself time for proper rest.</span>
+      </label>
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Enjoy a nourishing meal and stay hydrated.</span>
+      </label>
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Move your body in a way you enjoy.</span>
+      </label>
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Spend time doing something you love.</span>
+      </label>
+
+      <label class="ritual-item">
+        <input type="checkbox" class="ritual">
+        <span>Make space for reflection or gratitude.</span>
+      </label>
+
+    </div>
+
+    <button type="button" id="resetRituals">
+      RESET TODAY'S CHECKLIST
+    </button>
+
+  </section>
+
+  <section class="reflection">
+
+    <div class="label">A Moment With Yourself</div>
+
+    <h2>
+      How would you like to care for yourself today?
+    </h2>
+
+    <p class="description">
+      Write something for yourself.
+      This space belongs to you.
+    </p>
+
+    <textarea
+      id="reflectionText"
+      placeholder="Today, I want to give myself..."
+    ></textarea>
+
+    <button type="button" id="saveReflection">
+      SAVE MY REFLECTION
+    </button>
+
+    <p id="saveMessage" aria-live="polite"></p>
+
+  </section>
+
+  <section class="closing">
+
+    <div class="label">A Gentle Reminder</div>
+
+    <h2>
+      You deserve care even on the days
+      when you feel you haven't achieved anything.
+    </h2>
+
+    <p>
+      Grow gently. Your journey is your own.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 ARCHIOVENIX · GROW INTO YOURSELF, NATURALLY.
+</footer>
+
+<script>
+const rituals = document.querySelectorAll(".ritual");
+
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+function updateProgress() {
+
+  const completed = document.querySelectorAll(
+    ".ritual:checked"
+  ).length;
+
+  const total = rituals.length;
+
+  progressText.textContent =
+    completed + " / " + total;
+
+  progressFill.style.width =
+    (completed / total * 100) + "%";
+
+  localStorage.setItem(
+    "archiovenix-rituals",
+    JSON.stringify(
+      Array.from(rituals).map(item => item.checked)
+    )
+  );
+}
+
+const savedRituals = JSON.parse(
+  localStorage.getItem("archiovenix-rituals") || "null"
+);
+
+if (Array.isArray(savedRituals)) {
+  rituals.forEach((item, index) => {
+    item.checked = savedRituals[index] === true;
+  });
+}
+
+rituals.forEach(item => {
+  item.addEventListener("change", updateProgress);
+});
+
+updateProgress();
+
+document.getElementById("resetRituals")
+.addEventListener("click", function() {
+
+  rituals.forEach(item => {
+    item.checked = false;
+  });
+
+  updateProgress();
+
+});
+
+const reflectionText =
+  document.getElementById("reflectionText");
+
+reflectionText.value =
+  localStorage.getItem("archiovenix-reflection") || "";
+
+document.getElementById("saveReflection")
+.addEventListener("click", function() {
+
+  localStorage.setItem(
+    "archiovenix-reflection",
+    reflectionText.value
+  );
+
+  document.getElementById("saveMessage").textContent =
+    "Your reflection has been saved on this device. ✿";
+
+});
+</script>
+
+</body>
+</html>
