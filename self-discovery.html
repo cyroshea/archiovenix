@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F4ED">
+<title>Self Discovery — Archiovenix</title>
+
+<style>
+:root {
+  --ivory:#F5F4ED;
+  --silver:#DCE5EA;
+  --emerald:#1F6B50;
+  --sage:#A8BBA8;
+  --forest:#243B36;
+  --muted:#78847C;
+  --white:#FFFFFF;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--ivory);
+  color:var(--forest);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+
+header {
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #dce2dc;
+}
+
+.logo {
+  font-family:Georgia,serif;
+  font-size:17px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.logo span {color:var(--emerald);}
+
+.back-home {
+  color:var(--emerald);
+  text-decoration:none;
+  font-size:12px;
+}
+
+main {
+  max-width:760px;
+  margin:auto;
+  padding:65px 7% 90px;
+}
+
+.eyebrow {
+  color:var(--emerald);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+h1,h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  line-height:1.25;
+}
+
+h1 {font-size:clamp(38px,8vw,58px);}
+h1 em {color:var(--emerald);}
+
+.description {
+  color:var(--muted);
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.primary-btn {
+  display:inline-block;
+  border:0;
+  background:var(--emerald);
+  color:white;
+  padding:15px 25px;
+  margin-top:30px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.primary-btn:hover {background:var(--forest);}
+
+.intro-note {
+  margin-top:40px;
+  padding:22px;
+  background:var(--silver);
+  color:var(--forest);
+  font-size:13px;
+}
+
+.hidden {display:none!important;}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  color:var(--emerald);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.progress-track {
+  height:5px;
+  background:#DCE5EA;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:40px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:var(--emerald);
+  transition:width .35s;
+}
+
+.question {
+  font-family:Georgia,serif;
+  font-size:clamp(25px,5vw,34px);
+  line-height:1.4;
+  margin-bottom:12px;
+}
+
+.question-sub {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:28px;
+}
+
+.options {
+  display:grid;
+  gap:12px;
+}
+
+.option {
+  width:100%;
+  padding:18px;
+  text-align:left;
+  border:1px solid #D5DED7;
+  background:rgba(255,255,255,.65);
+  color:var(--forest);
+  font-size:14px;
+  line-height:1.6;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.option:hover {
+  border-color:var(--emerald);
+}
+
+.option.selected {
+  background:var(--silver);
+  border:1.5px solid var(--emerald);
+}
+
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:32px;
+  gap:15px;
+}
+
+.nav-btn {
+  padding:13px 22px;
+  border:1px solid var(--emerald);
+  background:transparent;
+  color:var(--emerald);
+  cursor:pointer;
+  font-size:12px;
+}
+
+.nav-btn.next {
+  background:var(--emerald);
+  color:white;
+}
+
+.nav-btn:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.result-card {
+  background:white;
+  padding:28px;
+  margin-top:25px;
+  border:1px solid #DFE5DF;
+}
+
+.result-card h3 {
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:normal;
+  margin:12px 0;
+}
+
+.result-label {
+  color:var(--emerald);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.theme-item {
+  padding:18px 0;
+  border-bottom:1px solid #E5E9E4;
+}
+
+.theme-item h3 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.theme-item p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.reflection {
+  background:var(--silver);
+  padding:22px;
+  margin-top:25px;
+}
+
+.reflection h3 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  margin-bottom:10px;
+}
+
+.reflection p {
+  font-size:13px;
+  color:#56675E;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:var(--forest);
+  color:#C8D5CC;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+@media(max-width:480px) {
+  main {padding-top:48px;}
+  .result-card {padding:21px;}
+  .option {padding:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARCHIOVENIX<span>.</span></div>
+  <a class="back-home" href="index.html">← HOME</a>
+</header>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<div id="welcome">
+
+  <div class="eyebrow">✦ YOUR PERSONAL EXPLORATION</div>
+
+  <h1>
+    Let's get to<br>
+    know <em>you.</em>
+  </h1>
+
+  <p class="description">
+    Beneath the expectations, the labels, and
+    the noise of everyday life, there is a person
+    worth getting to know. That person is you.
+
+    <br><br>
+
+    This is a small journey to explore what matters
+    to you, what inspires you, and what makes
+    your story uniquely yours.
+  </p>
+
+  <div class="intro-note">
+    ❧ There are no right or wrong answers.
+    Choose what feels closest to your experience.
+    Take your time. This is your space.
+  </div>
+
+  <button class="primary-btn" onclick="startJourney()">
+    BEGIN EXPLORATION →
+  </button>
+
+</div>
+
+<!-- QUESTIONS -->
+
+<div id="assessment" class="hidden">
+
+  <div class="eyebrow">SELF DISCOVERY / REFLECTION</div>
+
+  <div class="progress-info">
+    <span id="questionNumber">QUESTION 01 / 06</span>
+    <span id="percentage">17%</span>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <h2 class="question" id="questionText"></h2>
+
+  <p class="question-sub">
+    Choose the answer that resonates with you most.
+  </p>
+
+  <div class="options" id="options"></div>
+
+  <div class="navigation">
+
+    <button class="nav-btn" id="backBtn"
+      onclick="previousQuestion()">
+      ← BACK
+    </button>
+
+    <button class="nav-btn next" id="nextBtn"
+      onclick="nextQuestion()" disabled>
+      NEXT →
+    </button>
+
+  </div>
+
+</div>
+
+<!-- RESULTS -->
+
+<div id="results" class="hidden">
+
+  <div class="eyebrow">YOUR PERSONAL REFLECTION</div>
+
+  <h1>
+    A little more<br>
+    <em>about you.</em>
+  </h1>
+
+  <p class="description">
+    Your answers offer a glimpse into what matters
+    to you. These are reflections, not labels.
+    You are always more than a collection of answers.
+  </p>
+
+  <div class="result-card">
+
+    <div class="result-label">YOUR EXPLORATION PROFILE</div>
+
+    <h3 id="profileTitle"></h3>
+
+    <p class="description" id="profileDescription"></p>
+
+    <div id="themes"></div>
+
+  </div>
+
+  <div class="reflection">
+    <h3>A thought to carry with you ❧</h3>
+    <p id="reflectionText"></p>
+  </div>
+
+  <button class="primary-btn" onclick="restartJourney()">
+    EXPLORE AGAIN ↻
+  </button>
+
+  <p class="description" style="font-size:11px">
+    Your reflection is saved on this device.
+    You can revisit or restart your exploration anytime.
+  </p>
+
+</div>
+
+</main>
+
+<footer>
+  ARCHIOVENIX · GROW INTO YOURSELF.
+</footer>
+
+<script>
+
+const questions = [
+
+{
+ text:"What makes a day feel meaningful to you?",
+ options:[
+  {text:"Learning something new and discovering ideas.",type:"curiosity"},
+  {text:"Spending meaningful time with people I care about.",type:"connection"},
+  {text:"Creating something or expressing my thoughts.",type:"creativity"},
+  {text:"Making progress towards something important.",type:"purpose"}
+ ]
+},
+
+{
+ text:"When facing a new challenge, what usually motivates you?",
+ options:[
+  {text:"The opportunity to understand something unfamiliar.",type:"curiosity"},
+  {text:"Knowing I can share the experience with others.",type:"connection"},
+  {text:"Finding my own unique way to approach it.",type:"creativity"},
+  {text:"The possibility of achieving something meaningful.",type:"purpose"}
+ ]
+},
+
+{
+ text:"Which environment helps you feel most like yourself?",
+ options:[
+  {text:"A place filled with ideas, books, and opportunities to learn.",type:"curiosity"},
+  {text:"A warm space where I feel understood and accepted.",type:"connection"},
+  {text:"A place where I can experiment and express myself freely.",type:"creativity"},
+  {text:"An environment that gives me direction and room to grow.",type:"purpose"}
+ ]
+},
+
+{
+ text:"What quality do you appreciate most in yourself?",
+ options:[
+  {text:"My willingness to keep learning.",type:"curiosity"},
+  {text:"My ability to understand and care for others.",type:"connection"},
+  {text:"My imagination and individual perspective.",type:"creativity"},
+  {text:"My determination to keep moving forward.",type:"purpose"}
+ ]
+},
+
+{
+ text:"What would you like to understand better about yourself?",
+ options:[
+  {text:"My interests and the things that genuinely fascinate me.",type:"curiosity"},
+  {text:"My emotions, relationships, and personal values.",type:"connection"},
+  {text:"My talents and ways of expressing my individuality.",type:"creativity"},
+  {text:"My aspirations and the direction I want to take.",type:"purpose"}
+ ]
+},
+
+{
+ text:"Imagine looking back on your life. What would make you feel fulfilled?",
+ options:[
+  {text:"Knowing I never stopped exploring and learning.",type:"curiosity"},
+  {text:"Knowing I built meaningful relationships and memories.",type:"connection"},
+  {text:"Knowing I lived authentically and expressed who I am.",type:"creativity"},
+  {text:"Knowing I pursued things that truly mattered to me.",type:"purpose"}
+ ]
+}
+
+];
+
+const profiles = {
+ curiosity:{
+  title:"The Curious Explorer",
+  description:"Your reflections suggest that learning, discovery, and understanding are meaningful parts of your life. You may feel energized when exploring new ideas and asking questions.",
+  suggestion:"Give yourself room to explore interests without needing to master everything."
+ },
+ connection:{
+  title:"The Thoughtful Connector",
+  description:"Your reflections suggest that meaningful relationships, understanding, and a sense of belonging are important to you. Human connection may play a significant role in how you experience life.",
+  suggestion:"Make space for relationships while remembering to understand and care for yourself, too."
+ },
+ creativity:{
+  title:"The Creative Individual",
+  description:"Your reflections suggest that self-expression, imagination, and individuality matter to you. You may enjoy finding personal meaning through creating or approaching things differently.",
+  suggestion:"Explore creative activities that allow you to express your perspective freely."
+ },
+ purpose:{
+  title:"The Purposeful Builder",
+  description:"Your reflections suggest that meaningful progress, direction, and personal aspirations are important to you. You may appreciate having something meaningful to work towards.",
+  suggestion:"Set small, realistic intentions that reflect what genuinely matters to you."
+ }
+};
+
+let current = 0;
+let answers = [];
+
+function startJourney(){
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("assessment").classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+
+  const q = questions[current];
+
+  document.getElementById("questionText").textContent=q.text;
+
+  document.getElementById("questionNumber").textContent=
+    "QUESTION "+String(current+1).padStart(2,"0")+" / 06";
+
+  const percent=Math.round(((current+1)/questions.length)*100);
+
+  document.getElementById("percentage").textContent=percent+"%";
+  document.getElementById("progress").style.width=percent+"%";
+
+  const container=document.getElementById("options");
+  container.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+
+    const button=document.createElement("button");
+    button.className="option";
+
+    button.textContent=String.fromCharCode(65+index)+". "+option.text;
+
+    if(answers[current]===index){
+      button.classList.add("selected");
+    }
+
+    button.onclick=()=>selectAnswer(index);
+
+    container.appendChild(button);
+
+  });
+
+  document.getElementById("backBtn").disabled=current===0;
+
+  document.getElementById("nextBtn").disabled=
+    answers[current]===undefined;
+
+  document.getElementById("nextBtn").textContent=
+    current===questions.length-1?"SEE MY REFLECTION →":"NEXT →";
+}
+
+function selectAnswer(index){
+
+  answers[current]=index;
+
+  document.querySelectorAll(".option").forEach((button,i)=>{
+    button.classList.toggle("selected",i===index);
+  });
+
+  document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+
+  if(answers[current]===undefined)return;
+
+  if(current<questions.length-1){
+    current++;
+    renderQuestion();
+    window.scrollTo(0,0);
+  }else{
+    showResults();
+  }
+
+}
+
+function previousQuestion(){
+
+  if(current>0){
+    current--;
+    renderQuestion();
+    window.scrollTo(0,0);
+  }
+
+}
+
+function showResults(){
+
+  const scores={
+    curiosity:0,
+    connection:0,
+    creativity:0,
+    purpose:0
+  };
+
+  answers.forEach((answer,index)=>{
+    const type=questions[index].options[answer].type;
+    scores[type]++;
+  });
+
+  const sorted=Object.entries(scores)
+    .sort((a,b)=>b[1]-a[1]);
+
+  const topType=sorted[0][0];
+  const topProfile=profiles[topType];
+
+  document.getElementById("assessment").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+
+  document.getElementById("profileTitle").textContent=topProfile.title;
+
+  document.getElementById("profileDescription").textContent=
+    topProfile.description;
+
+  document.getElementById("reflectionText").textContent=
+    topProfile.suggestion;
+
+  const themes=document.getElementById("themes");
+  themes.innerHTML="";
+
+  const names={
+    curiosity:"Curiosity & Learning",
+    connection:"Connection & Empathy",
+    creativity:"Creativity & Expression",
+    purpose:"Purpose & Direction"
+  };
+
+  sorted.forEach(([type,score])=>{
+
+    const item=document.createElement("div");
+    item.className="theme-item";
+
+    const heading=document.createElement("h3");
+    heading.textContent=names[type];
+
+    const detail=document.createElement("p");
+
+    detail.textContent=
+      score+" of 6 reflections resonated with this theme.";
+
+    item.appendChild(heading);
+    item.appendChild(detail);
+    themes.appendChild(item);
+
+  });
+
+  try {
+    localStorage.setItem("archiovenixSelfDiscovery",
+      JSON.stringify({
+        answers:answers,
+        scores:scores,
+        profile:topType,
+        date:new Date().toISOString()
+      })
+    );
+  } catch(error) {
+    console.warn("Local saving unavailable.",error);
+  }
+
+  window.scrollTo(0,0);
+}
+
+function restartJourney(){
+
+  current=0;
+  answers=[];
+
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+
+  window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
