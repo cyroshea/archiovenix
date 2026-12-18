@@ -7,36 +7,20 @@
 <meta name="theme-color" content="#F7F4EC">
 
 <title>Archiovenix — A Journey Into Yourself</title>
-
-<meta name="description" content="A personal sanctuary for self-discovery, meaningful growth, and becoming more of who you truly are.">
+<meta name="description" content="A personal sanctuary for self-discovery, meaningful growth and becoming more of who you truly are.">
 
 <style>
-
-/* =========================
-   COLOR PALETTE
-========================= */
-
 :root {
   --ivory: #F7F4EC;
   --silver: #E9EFEC;
-  --mist: #DCE5DF;
-
   --emerald: #385D4B;
   --sage: #8FA58F;
   --forest: #263D35;
-  --deep-forest: #1B302B;
-
+  --deep: #1B302B;
   --text: #35463D;
-  --muted: #7B827A;
-  --white: #FFFFFF;
-
-  --border: rgba(38,61,53,0.13);
-  --shadow: 0 18px 45px rgba(27,48,43,0.08);
+  --muted: #737F77;
+  --border: rgba(38,61,53,.12);
 }
-
-/* =========================
-   RESET
-========================= */
 
 * {
   margin: 0;
@@ -46,7 +30,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 30px;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -66,72 +50,80 @@ a {
   color: inherit;
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+/* NAVIGATION */
 
 header {
-  min-height: 78px;
-  padding: 18px 8%;
-
+  height: 78px;
+  padding: 0 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   background: var(--ivory);
   border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
 }
 
 .logo {
   color: var(--forest);
   font-family: Georgia, serif;
   font-size: 21px;
-  letter-spacing: 3px;
   font-weight: bold;
+  letter-spacing: 3px;
 }
 
 .logo span {
-  color: var(--emerald);
+  color: var(--sage);
 }
 
 nav {
   display: flex;
-  gap: 30px;
+  gap: 32px;
 }
 
 nav a {
   text-decoration: none;
   color: var(--forest);
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  transition: color 0.3s;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  transition: color .3s;
 }
 
 nav a:hover {
   color: var(--sage);
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* HERO - FULL BACKGROUND */
 
 .hero {
-  min-height: 650px;
-  padding: 85px 8%;
-
+  min-height: 720px;
+  padding: 100px 9%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 55px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  background: var(--silver);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(247,244,236,.97) 0%,
+      rgba(247,244,236,.91) 35%,
+      rgba(247,244,236,.66) 58%,
+      rgba(247,244,236,.12) 100%
+    ),
+    url("assets/hero-botanical.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .hero-content {
-  flex: 1;
-  max-width: 600px;
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 680px;
 }
 
 .eyebrow {
@@ -139,14 +131,14 @@ nav a:hover {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  margin-bottom: 27px;
+  margin-bottom: 30px;
 }
 
 h1 {
   color: var(--forest);
-  font-size: clamp(45px, 6vw, 76px);
+  font-size: clamp(48px, 7vw, 82px);
   line-height: 1.12;
-  letter-spacing: -2px;
+  letter-spacing: -2.5px;
 }
 
 h1 span {
@@ -155,63 +147,40 @@ h1 span {
 }
 
 .hero p {
-  max-width: 470px;
-  margin-top: 25px;
-  color: #65756E;
+  max-width: 475px;
+  margin-top: 27px;
+  color: #56665E;
   font-size: 15px;
-  line-height: 1.9;
+  line-height: 2;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-
-  margin-top: 35px;
-  padding: 16px 25px;
-
-  background: var(--emerald);
+  gap: 20px;
+  margin-top: 36px;
+  padding: 17px 28px;
+  background: var(--forest);
   color: white;
   text-decoration: none;
-
-  font-size: 11px;
-  letter-spacing: 1.5px;
-
-  transition: background 0.3s, transform 0.3s;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
 }
 
 .btn:hover {
-  background: var(--forest);
+  background: var(--emerald);
   transform: translateY(-3px);
 }
 
-/* HERO IMAGE */
-
-.hero-art {
-  flex: 0 1 43%;
-  max-width: 470px;
-  width: 100%;
+.btn span {
+  font-size: 17px;
 }
 
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: 490px;
-
-  object-fit: cover;
-  object-position: center;
-
-  border-radius: 190px 190px 8px 8px;
-
-  box-shadow: var(--shadow);
-}
-
-/* =========================
-   GENERAL SECTIONS
-========================= */
+/* GENERAL SECTIONS */
 
 section {
-  padding: 95px 9%;
+  padding: 100px 9%;
 }
 
 .section-label {
@@ -219,48 +188,43 @@ section {
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 h2 {
   color: var(--forest);
-  font-size: clamp(32px, 5vw, 47px);
+  font-size: clamp(34px, 5vw, 49px);
   line-height: 1.25;
 }
 
 .intro {
   max-width: 620px;
-  margin-top: 22px;
-
+  margin-top: 24px;
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.9;
+  line-height: 2;
 }
 
-/* =========================
-   ABOUT
-========================= */
+/* ABOUT */
 
 .about {
   background: var(--ivory);
 }
 
 .about-inner {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .about-decoration {
   color: var(--sage);
-  font-size: 34px;
+  font-size: 36px;
   margin-top: 30px;
 }
 
-/* =========================
-   JOURNEY
-========================= */
+/* JOURNEY */
 
 .features {
-  background: var(--silver);
+  background: #E9EFEC;
 }
 
 .feature-heading {
@@ -271,26 +235,24 @@ h2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
-  margin-top: 48px;
+  margin-top: 50px;
 }
 
 .feature {
   display: block;
   min-height: 245px;
   padding: 32px;
-
-  background: rgba(255,255,255,0.78);
+  background: rgba(255,255,255,.72);
   border: 1px solid var(--border);
-
-  color: inherit;
   text-decoration: none;
-
-  transition: transform 0.3s, box-shadow 0.3s;
+  color: inherit;
+  transition: .35s;
 }
 
 .feature:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow);
+  transform: translateY(-6px);
+  background: white;
+  box-shadow: 0 18px 40px rgba(27,48,43,.08);
 }
 
 .feature-top {
@@ -301,18 +263,18 @@ h2 {
 
 .number {
   color: var(--emerald);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
 .feature-icon {
-  color: var(--emerald);
-  font-size: 26px;
+  color: var(--sage);
+  font-size: 27px;
 }
 
 .feature h3 {
   color: var(--forest);
-  font-size: 25px;
+  font-size: 27px;
   margin: 25px 0 12px;
 }
 
@@ -323,23 +285,20 @@ h2 {
 }
 
 .feature-link {
-  margin-top: 22px;
+  margin-top: 23px;
   color: var(--emerald);
   font-size: 10px;
-  letter-spacing: 1.5px;
   font-weight: bold;
+  letter-spacing: 1.5px;
 }
 
-/* =========================
-   MANIFESTO
-========================= */
+/* MANIFESTO */
 
 .manifesto {
   text-align: center;
-  background: var(--forest);
+  background: var(--deep);
   color: var(--ivory);
-
-  padding: 110px 9%;
+  padding: 115px 9%;
 }
 
 .manifesto .section-label {
@@ -347,10 +306,10 @@ h2 {
 }
 
 .manifesto h2 {
-  max-width: 760px;
+  max-width: 780px;
   margin: auto;
   color: var(--ivory);
-  font-size: clamp(32px, 5vw, 49px);
+  font-size: clamp(34px, 5vw, 52px);
 }
 
 .manifesto h2 span {
@@ -359,33 +318,28 @@ h2 {
 }
 
 .manifesto p {
-  color: var(--mist);
-  margin-top: 27px;
-
+  color: #DCE5DF;
+  margin-top: 28px;
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .manifesto-flower {
   color: var(--sage);
-  font-size: 28px;
+  font-size: 30px;
   margin-top: 35px;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
-  padding: 40px 8%;
+  padding: 42px 8%;
   text-align: center;
-
-  background: var(--deep-forest);
+  background: #142720;
   color: #B8C6BD;
-
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 
 .footer-logo {
@@ -393,44 +347,21 @@ footer {
   font-family: Georgia, serif;
   font-size: 19px;
   letter-spacing: 3px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 footer p {
-  margin-top: 12px;
   color: #9EAEA4;
+  margin-top: 12px;
 }
 
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 900px) {
-
-  .hero {
-    gap: 30px;
-    padding: 70px 6%;
-  }
-
-  .hero-art img {
-    height: 410px;
-  }
-
-  h1 {
-    font-size: 52px;
-  }
-
-}
-
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 650px) {
 
   header {
-    min-height: 70px;
-    padding: 17px 6%;
+    height: 70px;
+    padding: 0 6%;
   }
 
   .logo {
@@ -439,7 +370,7 @@ footer p {
   }
 
   nav {
-    gap: 15px;
+    gap: 16px;
   }
 
   nav a {
@@ -447,152 +378,99 @@ footer p {
     letter-spacing: 1px;
   }
 
-  /* HERO MOBILE FIX */
-
   .hero {
-    min-height: auto;
-    padding: 65px 7% 45px;
+    min-height: 760px;
+    padding: 85px 7% 100px;
+    align-items: flex-start;
 
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 38px;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247,244,236,.97) 0%,
+        rgba(247,244,236,.92) 38%,
+        rgba(247,244,236,.72) 63%,
+        rgba(247,244,236,.32) 100%
+      ),
+      url("assets/hero-botanical.png");
 
-    overflow: hidden;
+    background-size: cover;
+    background-position: 58% center;
   }
 
   .hero-content {
-    width: 100%;
     max-width: 100%;
-    position: relative;
-    z-index: 2;
   }
 
   .eyebrow {
     font-size: 9px;
     letter-spacing: 2.5px;
-    margin-bottom: 23px;
+    margin-bottom: 27px;
   }
 
   h1 {
     font-size: clamp(43px, 11vw, 59px);
-    line-height: 1.12;
-    letter-spacing: -1.5px;
+    letter-spacing: -1.8px;
+    line-height: 1.14;
   }
 
   .hero p {
+    max-width: 100%;
     font-size: 14px;
     line-height: 1.9;
-    margin-top: 22px;
-    max-width: 100%;
+    color: #45574D;
+    margin-top: 24px;
   }
 
   .btn {
-    margin-top: 27px;
-    padding: 15px 19px;
-    font-size: 10px;
+    padding: 16px 21px;
+    font-size: 9px;
+    margin-top: 30px;
   }
-
-  /* IMAGE BELOW TEXT */
-
-  .hero-art {
-    display: block;
-    position: relative;
-
-    width: 100%;
-    max-width: 100%;
-    flex: none;
-
-    z-index: 1;
-  }
-
-  .hero-art img {
-    display: block;
-    width: 100%;
-    height: 310px;
-
-    object-fit: cover;
-    object-position: center;
-
-    border-radius: 140px 140px 8px 8px;
-  }
-
-  /* OTHER SECTIONS */
 
   section {
-    padding: 75px 7%;
+    padding: 78px 7%;
+  }
+
+  .intro {
+    font-size: 14px;
   }
 
   .feature-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-    margin-top: 35px;
+    margin-top: 36px;
   }
 
   .feature {
-    min-height: 220px;
+    min-height: 215px;
     padding: 27px;
   }
 
   .feature h3 {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .manifesto {
-    padding: 85px 7%;
+    padding: 90px 7%;
   }
 
   footer {
     padding: 35px 6%;
+    line-height: 2;
   }
-
-}
-
-/* =========================
-   SMALL PHONES
-========================= */
-
-@media (max-width: 380px) {
-
-  .logo {
-    font-size: 14px;
-    letter-spacing: 1.5px;
-  }
-
-  nav {
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 8px;
-  }
-
-  h1 {
-    font-size: 42px;
-  }
-
-  .hero-art img {
-    height: 270px;
-  }
-
 }
 
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
   }
-
 }
-
 </style>
 </head>
 
@@ -601,16 +479,12 @@ footer p {
 <!-- NAVIGATION -->
 
 <header>
-
-  <div class="logo">
-    ARCHIOVENIX<span>.</span>
-  </div>
+  <div class="logo">ARCHIOVENIX<span>.</span></div>
 
   <nav>
     <a href="#about">ABOUT</a>
     <a href="#journey">JOURNEY</a>
   </nav>
-
 </header>
 
 <main>
@@ -643,16 +517,6 @@ footer p {
 
   </div>
 
-  <div class="hero-art">
-
-    <img
-      src="assets/hero-botanical.png"
-      alt="Sunlight falling through lush botanical leaves in a peaceful garden"
-      loading="eager"
-    >
-
-  </div>
-
 </div>
 
 <!-- ABOUT -->
@@ -671,7 +535,6 @@ footer p {
     </h2>
 
     <p class="intro">
-
       Archiovenix is a personal growth space
       built around one simple belief:
       becoming better should never mean
@@ -688,7 +551,6 @@ footer p {
 
       Not to become perfect.
       But to become more fully yourself.
-
     </p>
 
     <div class="about-decoration">❧</div>
@@ -722,8 +584,6 @@ footer p {
 
   <div class="feature-grid">
 
-    <!-- 01 -->
-
     <a href="self-discovery.html" class="feature">
 
       <div class="feature-top">
@@ -744,8 +604,6 @@ footer p {
       </div>
 
     </a>
-
-    <!-- 02 -->
 
     <a href="personal-blueprint.html" class="feature">
 
@@ -768,8 +626,6 @@ footer p {
 
     </a>
 
-    <!-- 03 -->
-
     <a href="healthy-glow-up.html" class="feature">
 
       <div class="feature-top">
@@ -790,8 +646,6 @@ footer p {
       </div>
 
     </a>
-
-    <!-- 04 -->
 
     <a href="growth-journey.html" class="feature">
 
