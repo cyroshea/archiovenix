@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F4ED">
+
+<title>Personal Blueprint — Archiovenix</title>
+
+<style>
+:root {
+  --ivory: #F5F4ED;
+  --silver: #DCE5EA;
+  --mist: #AABFCB;
+  --emerald: #1F6B50;
+  --sage: #A8BBA8;
+  --forest: #243B36;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--forest);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  padding: 23px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dce3dc;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+header a {
+  color: var(--emerald);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.hero {
+  padding: 75px 8% 55px;
+  background: var(--silver);
+}
+
+.label {
+  color: var(--emerald);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 62px);
+  line-height: 1.2;
+  max-width: 650px;
+}
+
+.hero p {
+  color: #65736e;
+  max-width: 520px;
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+main {
+  padding: 65px 8%;
+}
+
+.intro {
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.intro h2 {
+  font-size: 34px;
+}
+
+.intro p {
+  color: #718078;
+  margin-top: 12px;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  background: white;
+  padding: 27px;
+  border: 1px solid #e1e7df;
+}
+
+.panel .symbol {
+  color: var(--emerald);
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.panel h3 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.panel p {
+  font-size: 13px;
+  color: #758079;
+}
+
+.workspace {
+  margin-top: 65px;
+  padding: 35px;
+  background: #E9EFEC;
+}
+
+.workspace h2 {
+  font-size: 32px;
+}
+
+.workspace > p {
+  color: #718078;
+  margin: 12px 0 25px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 20px 0 8px;
+  color: var(--forest);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd8d0;
+  background: white;
+  color: var(--forest);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  border-radius: 0;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 24px;
+  padding: 15px 24px;
+  border: none;
+  background: var(--emerald);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--forest);
+}
+
+#result {
+  display: none;
+  margin-top: 30px;
+  padding: 28px;
+  background: white;
+  border-left: 3px solid var(--emerald);
+}
+
+#result h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+#result p {
+  margin: 10px 0;
+  color: #65736e;
+  font-size: 14px;
+}
+
+.reflection {
+  margin-top: 55px;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.reflection h2 {
+  font-size: 30px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.reflection p {
+  color: #78847c;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+footer {
+  background: var(--forest);
+  color: #dce5ea;
+  text-align: center;
+  padding: 25px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 600px) {
+  .blueprint-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 60px 7%;
+  }
+
+  main {
+    padding: 50px 6%;
+  }
+
+  .workspace {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARCHIOVENIX</div>
+  <a href="index.html">← BACK HOME</a>
+</header>
+
+<section class="hero">
+  <div class="label">02 / Your Personal Blueprint ✿</div>
+
+  <h1>
+    A life shaped<br>
+    by your own potential.
+  </h1>
+
+  <p>
+    Understanding yourself is only the beginning.
+    Now, turn what you discover into meaningful
+    opportunities for growth.
+  </p>
+</section>
+
+<main>
+
+  <div class="intro">
+    <div class="label">Your Inner Foundation</div>
+    <h2>Build from within.</h2>
+    <p>
+      Your growth doesn't need to follow someone
+      else's timeline. Discover what you already
+      carry and decide what you want to nurture.
+    </p>
+  </div>
+
+  <div class="blueprint-grid">
+
+    <article class="panel">
+      <div class="symbol">❧</div>
+      <h3>Your Strengths</h3>
+      <p>
+        Recognize the qualities, abilities,
+        and personal strengths you can build upon.
+      </p>
+    </article>
+
+    <article class="panel">
+      <div class="symbol">✳</div>
+      <h3>Your Direction</h3>
+      <p>
+        Explore the interests, values,
+        and aspirations that give you direction.
+      </p>
+    </article>
+
+    <article class="panel">
+      <div class="symbol">❋</div>
+      <h3>Growth Opportunities</h3>
+      <p>
+        Identify areas you would like to explore
+        and develop at your own pace.
+      </p>
+    </article>
+
+    <article class="panel">
+      <div class="symbol">✧</div>
+      <h3>Your Next Chapter</h3>
+      <p>
+        Turn your intentions into small,
+        meaningful and achievable actions.
+      </p>
+    </article>
+
+  </div>
+
+  <section class="workspace">
+
+    <div class="label">Personal Reflection</div>
+
+    <h2>Let's create your blueprint.</h2>
+
+    <p>
+      Take a moment to reflect. There are no
+      perfect answers. Be honest with yourself.
+    </p>
+
+    <form id="blueprintForm">
+
+      <label for="strength">
+        01. What is one quality you appreciate about yourself?
+      </label>
+
+      <textarea id="strength"
+        placeholder="For example: I am curious, thoughtful, creative..."
+        required></textarea>
+
+      <label for="interest">
+        02. What would you love to explore or learn?
+      </label>
+
+      <textarea id="interest"
+        placeholder="Write about your interests and aspirations..."
+        required></textarea>
+
+      <label for="focus">
+        03. Which area would you like to develop?
+      </label>
+
+      <select id="focus" required>
+        <option value="">Choose your focus</option>
+        <option value="Confidence">Self-confidence</option>
+        <option value="Communication">Communication</option>
+        <option value="Creativity">Creativity</option>
+        <option value="Discipline">Consistency and discipline</option>
+        <option value="Wellbeing">Personal wellbeing</option>
+        <option value="Knowledge">Knowledge and learning</option>
+      </select>
+
+      <label for="goal">
+        04. What is one small step you want to take?
+      </label>
+
+      <textarea id="goal"
+        placeholder="Describe one realistic action..."
+        required></textarea>
+
+      <button type="submit">
+        CREATE MY BLUEPRINT →
+      </button>
+
+    </form>
+
+    <div id="result" aria-live="polite">
+      <h3>Your personal blueprint ✿</h3>
+      <p id="resultStrength"></p>
+      <p id="resultInterest"></p>
+      <p id="resultFocus"></p>
+      <p id="resultGoal"></p>
+
+      <button onclick="window.print()">
+        PRINT MY BLUEPRINT
+      </button>
+    </div>
+
+  </section>
+
+  <section class="reflection">
+    <div class="label">A Gentle Reminder</div>
+
+    <h2>
+      You don't have to have everything figured out
+      to begin growing.
+    </h2>
+
+    <p>Every small step is part of your becoming.</p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 ARCHIOVENIX · GROW INTO YOURSELF, NATURALLY.
+</footer>
+
+<script>
+document.getElementById("blueprintForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const strength = document.getElementById("strength").value;
+  const interest = document.getElementById("interest").value;
+  const focus = document.getElementById("focus").value;
+  const goal = document.getElementById("goal").value;
+
+  document.getElementById("resultStrength").textContent =
+    "YOUR STRENGTH: " + strength;
+
+  document.getElementById("resultInterest").textContent =
+    "YOUR INTERESTS: " + interest;
+
+  document.getElementById("resultFocus").textContent =
+    "YOUR GROWTH FOCUS: " + focus;
+
+  document.getElementById("resultGoal").textContent =
+    "YOUR FIRST STEP: " + goal;
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+
+});
+</script>
+
+</body>
+</html>
