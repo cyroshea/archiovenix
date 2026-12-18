@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171714">
+  <title>Archiovenix — Your Story, Your Identity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f1e8;
+      color: #25251f;
+      font-family: Georgia, serif;
+      line-height: 1.7;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #171714;
+      color: #f5f1e8;
+    }
+
+    .logo {
+      font-size: 20px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    header a {
+      color: #d6c49c;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 590px;
+      padding: 100px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #171714;
+      color: #f5f1e8;
+    }
+
+    .eyebrow {
+      color: #c9b78f;
+      letter-spacing: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.12;
+      max-width: 750px;
+      font-weight: normal;
+    }
+
+    h1 span {
+      color: #d4bd8c;
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin-top: 25px;
+      color: #c8c5bb;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 35px;
+      padding: 13px 25px;
+      background: #d4bd8c;
+      color: #171714;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-label {
+      color: #927a4e;
+      letter-spacing: 3px;
+      font-size: 11px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 45px);
+      font-weight: normal;
+      line-height: 1.25;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin-top: 20px;
+      color: #68665e;
+    }
+
+    .features {
+      background: #eae4d7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      padding: 30px 24px;
+      background: #f8f5ee;
+      border: 1px solid #d9d0bd;
+    }
+
+    .number {
+      color: #a58b59;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .feature h3 {
+      font-size: 22px;
+      font-weight: normal;
+      margin: 20px 0 12px;
+    }
+
+    .feature p {
+      color: #716e64;
+      font-size: 14px;
+    }
+
+    .manifesto {
+      text-align: center;
+      background: #171714;
+      color: #f5f1e8;
+      padding: 100px 8%;
+    }
+
+    .manifesto h2 {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .manifesto p {
+      color: #c9b78f;
+      margin-top: 22px;
+      font-style: italic;
+    }
+
+    footer {
+      background: #171714;
+      color: #aaa69a;
+      padding: 25px 8%;
+      text-align: center;
+      font-size: 12px;
+      border-top: 1px solid #38372f;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">ARCHIOVENIX</div>
+    <a href="#about">ABOUT</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Discover your individuality</div>
+
+      <h1>
+        Your life.<br>
+        Your identity.<br>
+        <span>Your story.</span>
+      </h1>
+
+      <p>
+        You don't need to become someone else.
+        Discover your potential, embrace your individuality,
+        and become the protagonist of your own life.
+      </p>
+
+      <a class="btn" href="#features">
+        DISCOVER YOURSELF →
+      </a>
+    </div>
+
+    <section id="about">
+      <div class="section-label">Our Philosophy</div>
+
+      <h2>You were never meant to be a copy.</h2>
+
+      <p class="intro">
+        Archiovenix is a personal development platform
+        that helps you understand who you are, recognize
+        your strengths, and grow without following toxic
+        beauty standards or unrealistic expectations.
+      </p>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-label">Your Journey</div>
+
+      <h2>Discover your own blueprint.</h2>
+
+      <div class="feature-grid">
+
+        <article class="feature">
+          <div class="number">01 / IDENTITY</div>
+          <h3>Self Discovery</h3>
+          <p>
+            Explore your values, interests, strengths,
+            motivations, and aspirations.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="number">02 / POTENTIAL</div>
+          <h3>Personal Blueprint</h3>
+          <p>
+            Understand your unique qualities and discover
+            opportunities for personal growth.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="number">03 / WELLNESS</div>
+          <h3>Healthy Glow Up</h3>
+          <p>
+            Develop healthy habits, confidence,
+            self-care, and a balanced lifestyle.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="number">04 / PROGRESS</div>
+          <h3>Growth Journey</h3>
+          <p>
+            Build meaningful goals and track your
+            progress at your own pace.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="section-label">The Archiovenix Principle</div>
+
+      <h2>
+        Your value is not determined by how closely
+        you resemble someone else.
+      </h2>
+
+      <p>Become the protagonist of your own story.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 ARCHIOVENIX. YOUR STORY, YOUR IDENTITY.
+  </footer>
+
+</body>
+</html>
