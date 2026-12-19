@@ -2,952 +2,1822 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102D20">
-  <meta name="description" content="Archiovenix is a personal growth space to understand yourself, find your direction, and grow at your own pace.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ARCHIOVENIX — Your story. Your identity. Your own way.">
-  <meta property="og:description" content="Understand who you are, discover what matters to you, and build a life that reflects your own values.">
-  <meta property="og:url" content="https://cyroshea.github.io/archiovenix/">
-  <link rel="canonical" href="https://cyroshea.github.io/archiovenix/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="theme-color" content="#102D20">
+  <meta name="description" content="Archiovenix — A personal growth space to understand yourself, discover your potential, and grow into your own story.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARCHIOVENIX — Your Story, Your Own Way">
+  <meta property="og:description" content="Discover yourself. Grow intentionally. Live authentically.">
+
+  <title>ARCHIOVENIX — Your Story, Your Own Way</title>
+
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <title>ARCHIOVENIX — Your story. Your identity. Your own way.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+
+    /* =====================================
+       01. ROOT & RESET
+    ===================================== */
+
     :root {
       --ivory: #F4F0E5;
-      --paper: #F8F5EC;
+      --paper: #FAF8F1;
       --forest: #102D20;
-      --forest-2: #183A2B;
+      --forest-light: #1D4430;
       --green: #526B46;
       --sage: #C3D0B8;
       --gold: #C5AA70;
       --ink: #1C3025;
       --muted: #687267;
-      --line: rgba(28, 48, 37, .2);
+      --white: #FFFFFF;
+
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
-      --page: min(1380px, calc(100% - 9vw));
-      --ease: cubic-bezier(.2, .7, .2, 1);
+
+      --page: min(1320px, calc(100% - 100px));
+      --transition: .35s ease;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
-    body {
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
       background: var(--ivory);
       color: var(--ink);
-      font: 15px/1.65 var(--sans);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    body.menu-open { overflow: hidden; }
-    img { display: block; width: 100%; max-width: 100%; }
-    a { color: inherit; }
-    button { font: inherit; }
-    a:focus-visible, button:focus-visible {
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
       outline: 2px solid var(--gold);
-      outline-offset: 4px;
+      outline-offset: 5px;
     }
-    h1, h2, h3, p, figure { margin-top: 0; }
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      letter-spacing: -.035em;
+
+    .container {
+      width: var(--page);
+      margin-inline: auto;
     }
-    .shell { width: var(--page); margin-inline: auto; }
+
     .eyebrow {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 11px;
-      font: 700 9px/1.5 var(--sans);
-      letter-spacing: .19em;
+      gap: 12px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
       text-transform: uppercase;
     }
+
     .eyebrow::before {
       content: "";
       width: 30px;
       height: 1px;
-      flex: 0 0 30px;
       background: currentColor;
     }
-    .section-title {
-      margin: 17px 0 0;
-      color: var(--ink);
-      font-size: clamp(2.8rem, 5.2vw, 5rem);
-      line-height: .94;
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(48px, 5.5vw, 76px);
+      font-weight: 500;
+      line-height: .96;
       letter-spacing: -.045em;
     }
-    .section-title em { color: var(--green); font-weight: 400; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+
+    .section-heading em {
+      color: var(--green);
+      font-weight: 400;
     }
 
-    /* Header */
-    .site-header {
+
+    /* =====================================
+       02. NAVIGATION
+    ===================================== */
+
+    .header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(244, 240, 229, .97);
-      border-bottom: 1px solid rgba(28, 48, 37, .12);
-      backdrop-filter: blur(12px);
+      z-index: 1000;
+      background: rgba(244, 240, 229, .96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(28,48,37,.12);
     }
-    .nav-inner {
+
+    .navbar {
       width: var(--page);
-      min-height: 64px;
+      min-height: 76px;
       margin: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
     }
-    .brand {
-      color: var(--ink);
-      font: 600 24px/1 var(--serif);
-      letter-spacing: .08em;
-      text-decoration: none;
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: .09em;
       white-space: nowrap;
     }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(18px, 3vw, 42px);
-    }
-    .nav-links a {
-      color: var(--ink);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover { color: var(--green); }
-    .nav-links .nav-cta {
-      min-width: 125px;
-      padding: 12px 17px;
-      border: 1px solid rgba(28, 48, 37, .7);
-      text-align: center;
-    }
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .menu-toggle span {
-      display: block;
-      width: 17px;
-      height: 1px;
-      margin: 5px auto;
-      background: currentColor;
+      gap: 35px;
     }
 
-    /* Hero */
+    .nav-links a {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-links .nav-button {
+      padding: 13px 20px;
+      border: 1px solid var(--ink);
+      transition: all var(--transition);
+    }
+
+    .nav-links .nav-button:hover {
+      background: var(--forest);
+      color: var(--ivory);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 19px;
+      height: 1px;
+      margin: 6px auto;
+      background: var(--ink);
+      transition: var(--transition);
+    }
+
+
+    /* =====================================
+       03. HERO
+    ===================================== */
+
     .hero {
       position: relative;
-      isolation: isolate;
-      min-height: clamp(570px, 42vw, 690px);
+      min-height: 690px;
+      min-height: min(760px, 85svh);
       display: flex;
       align-items: center;
       overflow: hidden;
       background: var(--forest);
       color: var(--ivory);
+      isolation: isolate;
     }
+
     .hero-image {
       position: absolute;
-      z-index: -2;
       inset: 0;
+      z-index: -2;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 48%;
     }
+
     .hero::after {
       content: "";
       position: absolute;
-      z-index: -1;
       inset: 0;
+      z-index: -1;
       background:
-        linear-gradient(90deg, rgba(10, 34, 24, .94) 0%, rgba(10, 34, 24, .78) 36%, rgba(10, 34, 24, .18) 76%, rgba(10, 34, 24, .06) 100%),
-        linear-gradient(0deg, rgba(10, 34, 24, .34), transparent 40%);
+        linear-gradient(
+          90deg,
+          rgba(10,31,22,.94) 0%,
+          rgba(10,31,22,.79) 38%,
+          rgba(10,31,22,.28) 75%,
+          rgba(10,31,22,.12) 100%
+        ),
+        linear-gradient(
+          0deg,
+          rgba(10,31,22,.45),
+          transparent 50%
+        );
     }
+
     .hero-content {
       width: var(--page);
       margin: auto;
-      padding: 90px 0 105px;
+      padding: 100px 0 120px;
     }
-    .hero .eyebrow { margin-bottom: 22px; color: #E2E7D9; }
+
+    .hero .eyebrow {
+      margin-bottom: 27px;
+      color: #D8E0D2;
+    }
+
     .hero h1 {
-      max-width: 760px;
-      margin: 0 0 22px;
-      color: var(--ivory);
-      font-size: clamp(4.1rem, 7.4vw, 7.5rem);
-      line-height: .83;
+      max-width: 820px;
+      margin-bottom: 28px;
+      font-family: var(--serif);
+      font-size: clamp(65px, 8.5vw, 116px);
+      font-weight: 500;
+      line-height: .84;
       letter-spacing: -.065em;
     }
-    .hero h1 em { color: #C5D3B9; font-weight: 400; }
-    .hero-copy {
-      max-width: 460px;
-      margin: 0;
-      color: rgba(248, 246, 237, .9);
-      font: 400 16px/1.55 var(--serif);
+
+    .hero h1 em {
+      color: #C5D3B9;
+      font-weight: 400;
     }
+
+    .hero-description {
+      max-width: 450px;
+      color: rgba(248,246,237,.9);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
     .hero-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 27px;
-      margin-top: 30px;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 35px;
     }
-    .button-light {
-      min-height: 48px;
+
+    .primary-button {
+      min-height: 54px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
-      padding: 0 22px;
+      gap: 17px;
+      padding: 0 24px;
       background: var(--ivory);
       color: var(--ink);
-      font-size: 8px;
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: .13em;
-      text-decoration: none;
-      transition: transform .2s var(--ease), background .2s ease;
-    }
-    .button-light:hover { transform: translateY(-2px); background: #fffdf5; }
-    .button-light span { font-size: 16px; }
-    .hero-text-link {
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(255,255,255,.75);
-      color: white;
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-decoration: none;
-    }
-    .hero-note {
-      position: absolute;
-      right: 4.5vw;
-      bottom: 22px;
-      color: rgba(255,255,255,.85);
-      font-size: 8px;
-      letter-spacing: .13em;
-      text-align: right;
+      transition: var(--transition);
     }
 
-    /* About / philosophy */
+    .primary-button:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .primary-button span {
+      font-size: 19px;
+    }
+
+    .secondary-button {
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255,255,255,.7);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 5%;
+      bottom: 27px;
+      color: rgba(255,255,255,.8);
+      font-size: 8px;
+      letter-spacing: .18em;
+    }
+
+
+    /* =====================================
+       04. ABOUT
+    ===================================== */
+
     .about {
-      padding: 58px 0 38px;
+      padding: 105px 0 90px;
       background: var(--ivory);
     }
-    .about-layout {
+
+    .about-grid {
       display: grid;
-      grid-template-columns: .86fr 1.14fr;
+      grid-template-columns: .95fr 1.05fr;
       align-items: center;
-      gap: 6vw;
+      gap: 9%;
     }
-    .about-copy .eyebrow { color: var(--ink); }
-    .about-copy .section-title { margin-top: 20px; }
-    .about-copy p {
-      max-width: 470px;
-      margin: 22px 0 0;
-      color: #3F493F;
-      font: 400 15px/1.45 var(--serif);
+
+    .about-content .eyebrow {
+      margin-bottom: 23px;
     }
-    .about-copy p + p { margin-top: 12px; }
-    .about-note {
+
+    .about-content h2 {
+      margin-bottom: 28px;
+    }
+
+    .about-content p {
+      max-width: 490px;
+      margin-bottom: 16px;
+      color: #4C584D;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .about-quote {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 20px;
+      gap: 15px;
+      margin-top: 29px;
       color: var(--ink);
-      font: italic 16px/1.35 var(--serif);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
     }
-    .about-note::before {
+
+    .about-quote::before {
       content: "";
-      width: 34px;
+      width: 35px;
       height: 1px;
-      flex: 0 0 34px;
       background: var(--gold);
+      flex-shrink: 0;
     }
-    .about-visual {
+
+    .about-image-wrap {
       position: relative;
-      margin: 0;
       min-width: 0;
     }
-    .about-visual img {
+
+    .about-image {
       width: 100%;
-      aspect-ratio: 1.24 / 1;
+      aspect-ratio: 1.12 / 1;
       object-fit: cover;
       object-position: center;
-      border-radius: 34% 34% 0 0;
+      border-radius: 45% 45% 2px 2px;
     }
-    .about-stamp {
+
+    .image-stamp {
       position: absolute;
-      top: -12px;
-      right: -22px;
-      width: 104px;
-      height: 104px;
-      display: grid;
-      place-content: center;
-      border: 1px solid rgba(28,48,37,.55);
+      top: 12px;
+      right: -30px;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ink);
       border-radius: 50%;
       background: var(--ivory);
-      color: var(--ink);
-      text-align: center;
       transform: rotate(9deg);
     }
-    .about-stamp span:first-child {
+
+    .image-stamp span {
       font-size: 7px;
-      letter-spacing: .2em;
+      letter-spacing: .16em;
     }
-    .about-stamp strong {
-      margin: 5px 0;
-      font: 500 20px/1 var(--serif);
+
+    .image-stamp strong {
+      margin: 4px 0;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
     }
-    .about-stamp span:last-child {
-      font-size: 7px;
-      letter-spacing: .15em;
-    }
+
+
+    /* =====================================
+       05. PRINCIPLES
+    ===================================== */
+
     .principles {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      margin-top: 32px;
-      border-top: 1px solid rgba(28,48,37,.08);
+      margin-top: 75px;
+      border-top: 1px solid rgba(28,48,37,.2);
     }
+
     .principle {
-      padding: 21px 24px 0 0;
+      padding: 28px 28px 0 0;
     }
+
     .principle + .principle {
-      padding-left: 24px;
-      border-left: 1px solid rgba(197,170,112,.8);
+      padding-left: 30px;
+      border-left: 1px solid var(--gold);
     }
+
     .principle-number {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .17em;
+    }
+
+    .principle h3 {
+      margin: 12px 0 6px;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    .principle p {
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+
+    /* =====================================
+       06. JOURNEY
+    ===================================== */
+
+    .journey {
+      padding: 105px 0;
+      background: var(--forest);
+      color: var(--ivory);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.5fr;
+      align-items: center;
+      gap: 8%;
+    }
+
+    .journey-intro .eyebrow {
+      color: #D4DFD0;
+    }
+
+    .journey-intro h2 {
+      margin: 24px 0;
+      font-family: var(--serif);
+      font-size: clamp(55px, 5.8vw, 78px);
+      font-weight: 500;
+      line-height: .9;
+      letter-spacing: -.05em;
+    }
+
+    .journey-intro h2 em {
+      color: #C5D3B9;
+      font-weight: 400;
+    }
+
+    .journey-intro p {
+      max-width: 370px;
+      color: rgba(248,246,237,.8);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    .journey-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,.7);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .journey-link span {
+      font-size: 19px;
+    }
+
+
+    /* =====================================
+       07. FOUR FEATURE CARDS
+    ===================================== */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      min-width: 0;
+      overflow: hidden;
+      background: var(--ivory);
       color: var(--ink);
+      border-radius: 5px;
+      transition: transform var(--transition),
+                  box-shadow var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px rgba(0,0,0,.2);
+    }
+
+    .feature-image-wrap {
+      overflow: hidden;
+      background: #E3E1D4;
+    }
+
+    .feature-image {
+      width: 100%;
+      aspect-ratio: 1.42 / 1;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .feature-card:hover .feature-image {
+      transform: scale(1.045);
+    }
+
+    .feature-content {
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 21px 17px;
+    }
+
+    .feature-number {
+      color: var(--green);
       font-size: 8px;
       font-weight: 700;
       letter-spacing: .16em;
     }
-    .principle h3 {
-      margin: 7px 0 3px;
-      color: var(--ink);
-      font-size: 25px;
+
+    .feature-content h3 {
+      margin: 9px 0 7px;
+      font-family: var(--serif);
+      font-size: clamp(25px, 2.5vw, 34px);
+      font-weight: 500;
       line-height: 1;
     }
-    .principle p {
-      margin: 0;
-      color: #566054;
-      font: 400 13px/1.5 var(--serif);
+
+    .feature-content p {
+      color: #596255;
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.4;
     }
 
-    /* Four paths */
-    .journey {
-      padding: 48px 0 50px;
-      background: var(--forest);
-      color: var(--ivory);
-    }
-    .journey-layout {
-      display: grid;
-      grid-template-columns: .82fr 1.55fr;
-      align-items: center;
-      gap: 5vw;
-    }
-    .journey-intro .eyebrow { color: #D5E0D1; }
-    .journey-intro h2 {
-      margin: 17px 0 17px;
-      color: var(--ivory);
-      font-size: clamp(2.9rem, 4.5vw, 4.8rem);
-      line-height: .92;
-    }
-    .journey-intro h2 em { color: #C5D3B9; font-weight: 400; }
-    .journey-intro p {
-      max-width: 340px;
-      margin: 0;
-      color: rgba(248,246,237,.83);
-      font: 400 15px/1.42 var(--serif);
-    }
-    .journey-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 20px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(255,255,255,.7);
-      color: white;
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-decoration: none;
-    }
-    .journey-link span { font-size: 16px; }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px 15px;
-    }
-    .feature {
-      min-width: 0;
-      min-height: 145px;
-      display: grid;
-      grid-template-columns: 36% 1fr;
-      overflow: hidden;
-      border: 1px solid rgba(244,240,229,.55);
-      border-radius: 8px;
-      background: var(--ivory);
-      color: var(--ink);
-      text-decoration: none;
-      transition: transform .25s var(--ease), box-shadow .25s ease;
-    }
-    .feature:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0,0,0,.18);
-    }
-    .feature img {
-      width: 100%;
-      height: 100%;
-      min-height: 145px;
-      object-fit: cover;
-    }
-    .feature-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 15px 15px 12px 18px;
-    }
-    .feature-number {
-      color: var(--ink);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: .13em;
-    }
-    .feature-heading {
-      display: block;
-      margin: 7px 0 5px;
-      color: var(--ink);
-      font: 500 clamp(1.45rem, 2vw, 2rem)/.98 var(--serif);
-      letter-spacing: -.035em;
-    }
-    .feature p {
-      margin: 0;
-      color: #4F594D;
-      font: 400 12px/1.35 var(--serif);
-    }
     .feature-arrow {
-      width: 22px;
-      height: 22px;
+      width: 29px;
+      height: 29px;
       display: grid;
       place-items: center;
       align-self: flex-end;
       margin-top: auto;
-      border: 1px solid rgba(28,48,37,.65);
+      border: 1px solid rgba(28,48,37,.6);
       border-radius: 50%;
-      color: var(--ink);
-      font-size: 13px;
-      line-height: 1;
+      font-size: 16px;
+      transition: all var(--transition);
     }
 
-    /* Closing banner */
+    .feature-card:hover .feature-arrow {
+      background: var(--forest);
+      color: white;
+    }
+
+
+    /* =====================================
+       08. MANIFESTO
+    ===================================== */
+
     .manifesto {
       position: relative;
-      isolation: isolate;
-      min-height: 310px;
-      display: grid;
-      place-content: center;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      padding: 65px 22px;
+      padding: 75px 25px;
       background: var(--forest);
+      color: var(--ivory);
       text-align: center;
+      isolation: isolate;
     }
+
     .manifesto-image {
       position: absolute;
-      z-index: -2;
       inset: 0;
+      z-index: -2;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 54%;
+      object-position: center 55%;
     }
+
     .manifesto::after {
       content: "";
       position: absolute;
-      z-index: -1;
       inset: 0;
-      background: rgba(12, 39, 27, .42);
-    }
-    .manifesto .eyebrow {
-      justify-content: center;
-      color: #F0EBDD;
-      font-size: 8px;
-    }
-    .manifesto .eyebrow::before { display: none; }
-    .manifesto h2 {
-      max-width: 820px;
-      margin: 16px auto 0;
-      color: var(--ivory);
-      font-size: clamp(2.8rem, 5.5vw, 5.3rem);
-      line-height: .9;
-      letter-spacing: -.045em;
-    }
-    .manifesto h2 em { font-weight: 400; }
-    .manifesto p {
-      margin: 15px 0 0;
-      color: rgba(255,255,255,.93);
-      font: italic 18px/1.4 var(--serif);
-    }
-    .manifesto-mark {
-      margin-top: 17px;
-      color: #E3D4AD;
-      font: 30px/1 var(--serif);
+      z-index: -1;
+      background: rgba(10,35,24,.57);
     }
 
-    /* Footer */
-    .footer {
-      padding: 22px 0 18px;
-      background: var(--ivory);
-      color: var(--ink);
+    .manifesto .eyebrow {
+      justify-content: center;
+      color: #E8E5D9;
     }
+
+    .manifesto .eyebrow::before {
+      display: none;
+    }
+
+    .manifesto h2 {
+      max-width: 850px;
+      margin-top: 23px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 82px);
+      font-weight: 500;
+      line-height: .94;
+      letter-spacing: -.045em;
+    }
+
+    .manifesto h2 em {
+      color: #D5DCC8;
+      font-weight: 400;
+    }
+
+    .manifesto p {
+      margin-top: 22px;
+      color: rgba(255,255,255,.9);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+    }
+
+    .manifesto-symbol {
+      margin-top: 22px;
+      color: #E1CEA0;
+      font-family: var(--serif);
+      font-size: 32px;
+    }
+
+
+    /* =====================================
+       09. FOOTER
+    ===================================== */
+
+    .footer {
+      padding: 42px 0 25px;
+      background: var(--ivory);
+    }
+
     .footer-main {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 25px;
-      padding: 0 5px 16px;
-      border-bottom: 1px solid rgba(197,170,112,.75);
+      gap: 30px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--gold);
     }
-    .footer-brand {
-      color: var(--ink);
-      font: 600 23px/1 var(--serif);
-      letter-spacing: .07em;
-    }
-    .footer-tagline {
-      margin: 5px 0 0;
-      color: #485449;
-      font-size: 8px;
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
       letter-spacing: .08em;
     }
+
+    .footer-tagline {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: .12em;
+    }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 20px;
+      gap: 23px;
     }
+
     .footer-links a {
-      color: var(--ink);
       font-size: 8px;
       font-weight: 700;
       letter-spacing: .1em;
-      text-decoration: none;
+      transition: color var(--transition);
     }
-    .footer-links a:hover { color: var(--green); }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
     .copyright {
       justify-self: end;
-      color: #485449;
+      color: var(--muted);
       font-size: 8px;
-      letter-spacing: .06em;
+      letter-spacing: .07em;
       text-align: right;
     }
 
-    @media (min-width: 1500px) {
-      .hero { min-height: 700px; }
+
+    /* =====================================
+       10. TABLET RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 1000px) {
+
+      :root {
+        --page: calc(100% - 64px);
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .about-grid {
+        gap: 7%;
+      }
+
+      .journey-grid {
+        grid-template-columns: .75fr 1.3fr;
+        gap: 5%;
+      }
+
+      .feature-grid {
+        gap: 14px;
+      }
+
+      .feature-content {
+        padding: 17px;
+      }
+
+      .feature-content h3 {
+        font-size: 27px;
+      }
+
+      .feature-content {
+        min-height: 175px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+      }
+
+      .copyright {
+        grid-column: 2;
+        grid-row: 1;
+      }
     }
-    @media (max-width: 900px) {
-      :root { --page: calc(100% - 8vw); }
-      .about-layout { gap: 5vw; }
-      .journey-layout { grid-template-columns: .72fr 1.5fr; gap: 3vw; }
-      .feature { grid-template-columns: 34% 1fr; }
-      .feature-content { padding: 13px 11px 11px 13px; }
-      .feature-heading { font-size: 1.55rem; }
-      .feature p { font-size: 11px; }
-      .footer-main { grid-template-columns: 1fr auto; }
-      .copyright { grid-column: 1 / -1; justify-self: start; text-align: left; }
-    }
-    @media (max-width: 680px) {
-      :root { --page: calc(100% - 40px); }
-      html { scroll-padding-top: 68px; }
-      .nav-inner { min-height: 66px; }
-      .brand { font-size: 21px; }
-      .menu-toggle { display: block; }
+
+
+    /* =====================================
+       11. MOBILE RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 700px) {
+
+      :root {
+        --page: calc(100% - 40px);
+      }
+
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .navbar {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .menu-toggle.active span:first-child {
+        transform: translateY(3.5px) rotate(45deg);
+      }
+
+      .menu-toggle.active span:last-child {
+        transform: translateY(-3.5px) rotate(-45deg);
+      }
+
       .nav-links {
         position: fixed;
-        top: 66px;
-        right: 0;
+        top: 68px;
         left: 0;
-        z-index: 110;
+        right: 0;
         display: none;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 10px 20px 20px;
+        padding: 12px 25px 24px;
         background: var(--ivory);
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--gold);
       }
-      .nav-links.is-open { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+      }
+
       .nav-links a {
-        padding: 14px 3px;
+        padding: 15px 0;
         border-bottom: 1px solid rgba(28,48,37,.12);
-        font-size: 9px;
+        font-size: 10px;
       }
-      .nav-links .nav-cta {
-        margin-top: 12px;
-        padding: 13px;
+
+      .nav-links .nav-button {
+        margin-top: 14px;
+        padding: 14px;
+        text-align: center;
         border: 1px solid var(--ink);
       }
-      .hero { min-height: min(720px, calc(100svh - 66px)); }
-      .hero-image { object-position: 62% center; }
+
+
+      /* MOBILE HERO */
+
+      .hero {
+        min-height: 720px;
+        min-height: min(760px, calc(100svh - 68px));
+      }
+
+      .hero-image {
+        object-position: 62% center;
+      }
+
       .hero::after {
         background:
-          linear-gradient(90deg, rgba(10,34,24,.91), rgba(10,34,24,.55) 75%, rgba(10,34,24,.25)),
-          linear-gradient(0deg, rgba(10,34,24,.48), transparent 65%);
+          linear-gradient(
+            90deg,
+            rgba(10,31,22,.92),
+            rgba(10,31,22,.67) 65%,
+            rgba(10,31,22,.35)
+          ),
+          linear-gradient(
+            0deg,
+            rgba(10,31,22,.48),
+            transparent 65%
+          );
       }
-      .hero-content { padding: 75px 0 100px; }
-      .hero .eyebrow { margin-bottom: 20px; font-size: 8px; letter-spacing: .14em; }
-      .hero h1 { font-size: clamp(3.55rem, 14.5vw, 5.1rem); line-height: .88; }
-      .hero-copy { max-width: 390px; font-size: 15px; }
-      .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 25px; }
-      .button-light { min-height: 46px; padding-inline: 16px; font-size: 8px; }
-      .hero-note { right: 20px; bottom: 16px; left: 20px; font-size: 7px; text-align: left; }
-      .about { padding: 65px 0 35px; }
-      .about-layout { grid-template-columns: 1fr; gap: 28px; }
-      .about-copy .section-title { font-size: clamp(3.2rem, 13vw, 4.5rem); }
-      .about-copy p { margin-top: 17px; font-size: 15px; }
-      .about-visual { margin: 0 7px 0 0; }
-      .about-visual img { aspect-ratio: 1.2 / 1; border-radius: 27% 27% 0 0; }
-      .about-stamp { top: -12px; right: -8px; width: 83px; height: 83px; }
-      .about-stamp strong { font-size: 17px; }
-      .principles { grid-template-columns: 1fr; margin-top: 27px; }
-      .principle, .principle + .principle {
-        padding: 17px 0;
+
+      .hero-content {
+        padding: 80px 0 100px;
+      }
+
+      .hero .eyebrow {
+        margin-bottom: 23px;
+        font-size: 8px;
+        letter-spacing: .14em;
+      }
+
+      .hero h1 {
+        font-size: clamp(57px, 12.5vw, 82px);
+        line-height: .9;
+      }
+
+      .hero-description {
+        max-width: 370px;
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 29px;
+      }
+
+      .primary-button {
+        min-height: 49px;
+        padding-inline: 17px;
+        font-size: 8px;
+      }
+
+      .hero-caption {
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+        font-size: 7px;
+        text-align: left;
+      }
+
+
+      /* MOBILE ABOUT */
+
+      .about {
+        padding: 75px 0 65px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .about-content .section-heading {
+        font-size: clamp(47px, 11.5vw, 66px);
+      }
+
+      .about-content p {
+        font-size: 17px;
+      }
+
+      .about-quote {
+        font-size: 18px;
+      }
+
+      .about-image-wrap {
+        margin: 0 10px 0 0;
+      }
+
+      .about-image {
+        aspect-ratio: 1.15 / 1;
+        border-radius: 36% 36% 2px 2px;
+      }
+
+      .image-stamp {
+        top: -15px;
+        right: -9px;
+        width: 90px;
+        height: 90px;
+      }
+
+      .image-stamp strong {
+        font-size: 20px;
+      }
+
+
+      /* MOBILE PRINCIPLES */
+
+      .principles {
+        grid-template-columns: 1fr;
+        margin-top: 55px;
+      }
+
+      .principle,
+      .principle + .principle {
+        padding: 21px 0;
         border-left: 0;
         border-bottom: 1px solid rgba(197,170,112,.65);
       }
-      .principle:last-child { border-bottom: 0; }
-      .principle h3 { font-size: 25px; }
-      .principle p { font-size: 13px; }
-      .journey { padding: 58px 0 62px; }
-      .journey-layout { grid-template-columns: 1fr; gap: 32px; }
-      .journey-intro h2 { max-width: 430px; font-size: clamp(3rem, 12vw, 4.3rem); }
-      .journey-intro p { max-width: 430px; font-size: 15px; }
-      .feature-grid { grid-template-columns: 1fr; gap: 12px; }
-      .feature { min-height: 138px; grid-template-columns: 36% 1fr; }
-      .feature img { min-height: 138px; }
-      .feature-content { padding: 13px 14px 11px 16px; }
-      .feature-heading { margin: 7px 0 5px; font-size: clamp(1.65rem, 7vw, 2rem); }
-      .feature p { font-size: 12px; }
-      .manifesto { min-height: 290px; padding: 65px 20px; }
-      .manifesto-image { object-position: 58% center; }
-      .manifesto h2 { font-size: clamp(2.8rem, 11.5vw, 4.2rem); }
-      .manifesto p { font-size: 17px; }
-      .footer { padding: 22px 0 17px; }
-      .footer-main { grid-template-columns: 1fr; gap: 16px; padding-inline: 0; }
-      .footer-brand { font-size: 22px; }
-      .footer-links { justify-content: flex-start; gap: 16px; }
-      .copyright { grid-column: auto; justify-self: start; font-size: 7px; }
-    }
-    @media (max-width: 360px) {
-      :root { --page: calc(100% - 32px); }
-      .brand { font-size: 19px; }
-      .hero h1 { font-size: 3.35rem; }
-      .feature { grid-template-columns: 33% 1fr; }
-      .feature-content { padding-left: 11px; }
-      .feature p { font-size: 11px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+
+      .principle:last-child {
+        border-bottom: 0;
       }
+
+      .principle h3 {
+        font-size: 29px;
+      }
+
+
+      /* MOBILE JOURNEY */
+
+      .journey {
+        padding: 75px 0;
+      }
+
+      .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .journey-intro h2 {
+        font-size: clamp(52px, 12vw, 72px);
+      }
+
+      .journey-intro p {
+        max-width: 430px;
+        font-size: 17px;
+      }
+
+
+      /* MOBILE FEATURE CARDS */
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .feature-image {
+        aspect-ratio: 1 / 1;
+      }
+
+      .feature-content {
+        min-height: 174px;
+        padding: 13px 12px;
+      }
+
+      .feature-number {
+        font-size: 7px;
+      }
+
+      .feature-content h3 {
+        font-size: clamp(20px, 5vw, 27px);
+        line-height: 1;
+      }
+
+      .feature-content p {
+        font-size: 13px;
+      }
+
+      .feature-arrow {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+      }
+
+
+      /* MOBILE MANIFESTO */
+
+      .manifesto {
+        min-height: 340px;
+        padding: 65px 20px;
+      }
+
+      .manifesto-image {
+        object-position: 58% center;
+      }
+
+      .manifesto h2 {
+        font-size: clamp(44px, 10.5vw, 65px);
+      }
+
+      .manifesto p {
+        font-size: 17px;
+      }
+
+
+      /* MOBILE FOOTER */
+
+      .footer {
+        padding: 30px 0 22px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .footer-links {
+        grid-column: auto;
+        grid-row: auto;
+        justify-content: flex-start;
+        gap: 17px;
+      }
+
+      .footer-links a {
+        font-size: 8px;
+      }
+
+      .copyright {
+        grid-column: auto;
+        grid-row: auto;
+        justify-self: start;
+        text-align: left;
+      }
+
     }
+
+
+    /* =====================================
+       12. SMALL MOBILE
+    ===================================== */
+
+    @media (max-width: 390px) {
+
+      :root {
+        --page: calc(100% - 32px);
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .hero h1 {
+        font-size: 55px;
+      }
+
+      .feature-grid {
+        gap: 10px;
+      }
+
+      .feature-content {
+        min-height: 185px;
+        padding: 11px 10px;
+      }
+
+      .feature-content h3 {
+        font-size: 20px;
+      }
+
+      .feature-content p {
+        font-size: 12px;
+      }
+
+      .manifesto h2 {
+        font-size: 43px;
+      }
+
+    }
+
+
+    /* =====================================
+       13. ACCESSIBILITY
+    ===================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+    }
+
   </style>
 </head>
 
-<body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <a class="brand" href="#home" aria-label="Archiovenix home">ARCHIOVENIX.</a>
 
-      <button class="menu-toggle" type="button" aria-label="Open navigation"
-        aria-expanded="false" aria-controls="primary-navigation">
-        <span></span><span></span>
+<body>
+
+  <!-- ===================================
+       HEADER
+  ==================================== -->
+
+  <header class="header">
+
+    <nav class="navbar container">
+
+      <a href="#home" class="logo">
+        ARCHIOVENIX.
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
       </button>
 
-      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+      <div class="nav-links" id="primary-navigation">
+
         <a href="#about">ABOUT</a>
+
         <a href="#problem">THE PROBLEM</a>
+
         <a href="#journey">EXPLORE</a>
+
         <a href="#philosophy">PHILOSOPHY</a>
-        <a class="nav-cta" href="#start">START HERE</a>
-      </nav>
-    </div>
+
+        <a href="#start" class="nav-button">
+          START HERE
+        </a>
+
+      </div>
+
+    </nav>
+
   </header>
 
+
   <main>
-    <!-- HERO: assets/images/hero-phoenix.webp -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <img class="hero-image"
-        src="assets/images/hero-phoenix.webp"
+
+    <!-- ===================================
+         HERO SECTION
+         IMAGE 01
+    ==================================== -->
+
+    <section class="hero" id="home">
+
+      <img
+        class="hero-image"
+        src="assets/images/hero-phoenix.png"
         alt=""
         fetchpriority="high"
-        decoding="async">
+        decoding="async"
+      >
+
       <div class="hero-content">
-        <div class="eyebrow">A personal development space</div>
-        <h1 id="hero-title">Become the<br>protagonist of<br><em>your own story.</em></h1>
-        <p class="hero-copy">
-          Understand who you are, discover what matters to you,
-          and build a life that reflects your own values —
-          not someone else's expectations.
-        </p>
-        <div class="hero-actions">
-          <a class="button-light" href="#journey">
-            EXPLORE YOUR GROWTH PATH <span aria-hidden="true">→</span>
-          </a>
-          <a class="hero-text-link" href="#about">GET TO KNOW ARCHIOVENIX</a>
+
+        <div class="eyebrow">
+          A PERSONAL DEVELOPMENT SPACE
         </div>
+
+        <h1>
+          Become the<br>
+          protagonist of<br>
+          <em>your own story.</em>
+        </h1>
+
+        <p class="hero-description">
+          Understand who you are, discover what matters
+          to you, and build a life that reflects your own
+          values — not someone else's expectations.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#journey" class="primary-button">
+            EXPLORE YOUR GROWTH PATH
+            <span>→</span>
+          </a>
+
+          <a href="#about" class="secondary-button">
+            GET TO KNOW ARCHIOVENIX
+          </a>
+
+        </div>
+
       </div>
-      <div class="hero-note">YOUR IDENTITY · YOUR DIRECTION · YOUR OWN PACE</div>
+
+      <div class="hero-caption">
+        YOUR IDENTITY · YOUR DIRECTION · YOUR OWN PACE
+      </div>
+
     </section>
 
-    <!-- ABOUT: assets/images/about-architecture.webp -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="shell">
-        <div class="about-layout">
-          <div class="about-copy">
-            <div class="eyebrow" id="problem">The heart of Archiovenix</div>
-            <h2 class="section-title" id="about-title">
-              There is no template<br>for a life that is <em>yours.</em>
-            </h2>
-            <p>
-              Archiovenix is a personal growth space built around one simple belief:
-              becoming better should never mean becoming someone else.
-            </p>
-            <p>
-              Here, you can explore your identity, recognize your strengths,
-              and develop your potential without the weight of unrealistic
-              expectations or constant comparison.
-            </p>
-            <div class="about-note">
-              Not to become perfect. But to become more fully yourself.
+
+    <!-- ===================================
+         ABOUT SECTION
+         IMAGE 02
+    ==================================== -->
+
+    <section class="about" id="about">
+
+      <div class="container">
+
+        <div class="about-grid">
+
+          <div class="about-content">
+
+            <div class="eyebrow" id="problem">
+              THE HEART OF ARCHIOVENIX
             </div>
+
+            <h2 class="section-heading">
+              There is no template<br>
+              for a life that is <em>yours.</em>
+            </h2>
+
+            <p>
+              Archiovenix is a personal growth space built
+              around one simple belief: becoming better
+              should never mean becoming someone else.
+            </p>
+
+            <p>
+              Here, you can explore your identity,
+              recognize your strengths, and develop
+              your potential without the weight of
+              unrealistic expectations or constant comparison.
+            </p>
+
+            <div class="about-quote">
+              Not to become perfect. But to become
+              more fully yourself.
+            </div>
+
           </div>
 
-          <figure class="about-visual">
+
+          <div class="about-image-wrap">
+
             <img
-              src="assets/images/about-architecture.webp"
-              alt="Sunlit ivory stone staircase and archway surrounded by lush green plants"
+              class="about-image"
+              src="assets/images/about-architecture.png"
+              alt="Sunlit ivory architecture surrounded by greenery"
               width="1200"
-              height="1000"
+              height="1100"
               loading="lazy"
-              decoding="async">
-            <div class="about-stamp" aria-label="Archiovenix, number one, established 2025">
+              decoding="async"
+            >
+
+            <div class="image-stamp">
               <span>ARCHIOVENIX</span>
               <strong>No. 01</strong>
               <span>EST. 2025</span>
             </div>
-          </figure>
+
+          </div>
+
         </div>
+
+
+        <!-- PRINCIPLES -->
 
         <div class="principles" id="philosophy">
+
           <article class="principle">
-            <div class="principle-number">01 / IDENTITY</div>
+
+            <div class="principle-number">
+              01 / IDENTITY
+            </div>
+
             <h3>Know Yourself</h3>
-            <p>Understand what makes you unique.</p>
+
+            <p>
+              Understand what makes you unique.
+            </p>
+
           </article>
+
+
           <article class="principle">
-            <div class="principle-number">02 / GROWTH</div>
+
+            <div class="principle-number">
+              02 / GROWTH
+            </div>
+
             <h3>Grow Intentionally</h3>
-            <p>Build habits that support your dreams.</p>
+
+            <p>
+              Build habits that support your dreams.
+            </p>
+
           </article>
+
+
           <article class="principle">
-            <div class="principle-number">03 / PURPOSE</div>
+
+            <div class="principle-number">
+              03 / PURPOSE
+            </div>
+
             <h3>Live Authentically</h3>
-            <p>Create a life that truly feels like you.</p>
+
+            <p>
+              Create a life that truly feels like you.
+            </p>
+
           </article>
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- FOUR PATHS: each card uses its own image asset -->
-    <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="shell journey-layout">
+
+    <!-- ===================================
+         JOURNEY SECTION
+    ==================================== -->
+
+    <section class="journey" id="journey">
+
+      <div class="container journey-grid">
+
+
+        <!-- JOURNEY INTRO -->
+
         <div class="journey-intro">
-          <div class="eyebrow">Four paths, one journey</div>
-          <h2 id="journey-title">Your growth,<br>in <em>your own rhythm.</em></h2>
+
+          <div class="eyebrow">
+            FOUR PATHS, ONE JOURNEY
+          </div>
+
+          <h2>
+            Your growth,<br>
+            in <em>your own rhythm.</em>
+          </h2>
+
           <p>
-            Every meaningful transformation begins with understanding.
-            Explore the four dimensions of your personal journey.
+            Every meaningful transformation begins
+            with understanding. Explore the four
+            dimensions of your personal journey.
           </p>
-          <a class="journey-link" href="self-discovery.html">
-            START EXPLORING <span aria-hidden="true">→</span>
+
+          <a href="self-discovery.html" class="journey-link">
+            START EXPLORING
+            <span>→</span>
           </a>
+
         </div>
+
+
+        <!-- FOUR FEATURE CARDS -->
 
         <div class="feature-grid">
-          <a class="feature" href="self-discovery.html">
-            <img
-              src="assets/images/self-discovery.webp"
-              alt="Antique mirror in a quiet botanical courtyard"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async">
-            <span class="feature-content">
-              <span class="feature-number">01 / IDENTITY</span>
-              <span class="feature-heading">Self Discovery</span>
-              <span class="feature-description">
-                Explore your values, passions, and inner self.
+
+
+          <!-- IMAGE 03 -->
+
+          <a href="self-discovery.html" class="feature-card">
+
+            <div class="feature-image-wrap">
+
+              <img
+                class="feature-image"
+                src="assets/images/self-discovery.png"
+                alt="Antique mirror in a peaceful botanical courtyard"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="feature-content">
+
+              <span class="feature-number">
+                01 / IDENTITY
               </span>
-              <span class="feature-arrow" aria-hidden="true">→</span>
-            </span>
+
+              <h3>Self Discovery</h3>
+
+              <p>
+                Explore your values, passions,
+                and inner self.
+              </p>
+
+              <span class="feature-arrow" aria-hidden="true">
+                →
+              </span>
+
+            </div>
+
           </a>
 
-          <a class="feature" href="personal-blueprint.html">
-            <img
-              src="assets/images/personal-blueprint.webp"
-              alt="Architectural drawings, a brass compass and botanical leaves on parchment"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async">
-            <span class="feature-content">
-              <span class="feature-number">02 / POTENTIAL</span>
-              <span class="feature-heading">Personal Blueprint</span>
-              <span class="feature-description">
-                Design a meaningful path for your future.
+
+          <!-- IMAGE 04 -->
+
+          <a href="personal-blueprint.html" class="feature-card">
+
+            <div class="feature-image-wrap">
+
+              <img
+                class="feature-image"
+                src="assets/images/personal-blueprint.png"
+                alt="Architectural drawings and a brass compass"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="feature-content">
+
+              <span class="feature-number">
+                02 / POTENTIAL
               </span>
-              <span class="feature-arrow" aria-hidden="true">→</span>
-            </span>
+
+              <h3>Personal Blueprint</h3>
+
+              <p>
+                Design a meaningful path
+                for your future.
+              </p>
+
+              <span class="feature-arrow" aria-hidden="true">
+                →
+              </span>
+
+            </div>
+
           </a>
 
-          <a class="feature" href="healthy-glow-up.html">
-            <img
-              src="assets/images/healthy-glow-up.webp"
-              alt="Minimal self-care bottle surrounded by fresh botanical leaves"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async">
-            <span class="feature-content">
-              <span class="feature-number">03 / WELLNESS</span>
-              <span class="feature-heading">Healthy Glow Up</span>
-              <span class="feature-description">
-                Nurture your mind, body, and confidence.
+
+          <!-- IMAGE 05 -->
+
+          <a href="healthy-glow-up.html" class="feature-card">
+
+            <div class="feature-image-wrap">
+
+              <img
+                class="feature-image"
+                src="assets/images/healthy-glow-up.png"
+                alt="Minimal self-care objects surrounded by botanical leaves"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="feature-content">
+
+              <span class="feature-number">
+                03 / WELLNESS
               </span>
-              <span class="feature-arrow" aria-hidden="true">→</span>
-            </span>
+
+              <h3>Healthy Glow Up</h3>
+
+              <p>
+                Nurture your mind, body,
+                and confidence.
+              </p>
+
+              <span class="feature-arrow" aria-hidden="true">
+                →
+              </span>
+
+            </div>
+
           </a>
 
-          <a class="feature" href="growth-journey.html">
-            <img
-              src="assets/images/growth-journey.webp"
-              alt="Young green plant growing among moss-covered stones"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async">
-            <span class="feature-content">
-              <span class="feature-number">04 / PROGRESS</span>
-              <span class="feature-heading">Growth Journey</span>
-              <span class="feature-description">
-                Track your progress and celebrate your growth.
+
+          <!-- IMAGE 06 -->
+
+          <a href="growth-journey.html" class="feature-card">
+
+            <div class="feature-image-wrap">
+
+              <img
+                class="feature-image"
+                src="assets/images/growth-journey.png"
+                alt="A young green plant growing among moss-covered stones"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+
+            </div>
+
+            <div class="feature-content">
+
+              <span class="feature-number">
+                04 / PROGRESS
               </span>
-              <span class="feature-arrow" aria-hidden="true">→</span>
-            </span>
+
+              <h3>Growth Journey</h3>
+
+              <p>
+                Track your progress and
+                celebrate your growth.
+              </p>
+
+              <span class="feature-arrow" aria-hidden="true">
+                →
+              </span>
+
+            </div>
+
           </a>
+
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- CLOSING: assets/images/closing-bloom.webp -->
-    <section class="manifesto" id="start" aria-labelledby="manifesto-title">
+
+    <!-- ===================================
+         CLOSING MANIFESTO
+         IMAGE 07
+    ==================================== -->
+
+    <section class="manifesto" id="start">
+
       <img
         class="manifesto-image"
-        src="assets/images/closing-bloom.webp"
+        src="assets/images/closing-bloom.png"
         alt=""
+        width="1600"
+        height="900"
         loading="lazy"
-        decoding="async">
-      <div class="eyebrow">A note to yourself</div>
-      <h2 id="manifesto-title">You don't have to <em>bloom</em><br>like anyone else.</h2>
-      <p>Grow at your own rhythm. Bloom in your own way.</p>
-      <div class="manifesto-mark" aria-hidden="true">— ❀ —</div>
+        decoding="async"
+      >
+
+      <div class="eyebrow">
+        A NOTE TO YOURSELF
+      </div>
+
+      <h2>
+        You don't have to <em>bloom</em><br>
+        like anyone else.
+      </h2>
+
+      <p>
+        Grow at your own rhythm.
+        Bloom in your own way.
+      </p>
+
+      <div class="manifesto-symbol" aria-hidden="true">
+        — ❀ —
+      </div>
+
     </section>
+
   </main>
 
+
+  <!-- ===================================
+       FOOTER
+  ==================================== -->
+
   <footer class="footer">
-    <div class="shell footer-main">
-      <div>
-        <div class="footer-brand">ARCHIOVENIX.</div>
-        <p class="footer-tagline">YOUR STORY. YOUR IDENTITY. YOUR OWN WAY.</p>
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div>
+
+          <div class="footer-logo">
+            ARCHIOVENIX.
+          </div>
+
+          <p class="footer-tagline">
+            YOUR STORY. YOUR IDENTITY. YOUR OWN WAY.
+          </p>
+
+        </div>
+
+
+        <nav class="footer-links" aria-label="Footer navigation">
+
+          <a href="#home">HOME</a>
+
+          <a href="#about">ABOUT</a>
+
+          <a href="#problem">THE PROBLEM</a>
+
+          <a href="#journey">EXPLORE</a>
+
+          <a href="#philosophy">PHILOSOPHY</a>
+
+        </nav>
+
+
+        <div class="copyright">
+
+          © <span id="year">2026</span>
+          ARCHIOVENIX. ALL RIGHTS RESERVED.
+
+        </div>
+
       </div>
 
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#problem">THE PROBLEM</a>
-        <a href="#journey">EXPLORE</a>
-        <a href="#philosophy">PHILOSOPHY</a>
-      </nav>
-
-      <div class="copyright">
-        © <span id="year">2026</span> ARCHIOVENIX. GROW INTO YOURSELF.
-      </div>
     </div>
+
   </footer>
 
+
+  <!-- ===================================
+       JAVASCRIPT
+  ==================================== -->
+
   <script>
-    (() => {
-      const toggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector("#primary-navigation");
-      const year = document.querySelector("#year");
 
-      if (year) year.textContent = new Date().getFullYear();
-      if (!toggle || !nav) return;
+    document.addEventListener("DOMContentLoaded", () => {
 
-      const closeMenu = () => {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open navigation");
-        document.body.classList.remove("menu-open");
-      };
+      const menuToggle =
+        document.querySelector(".menu-toggle");
 
-      toggle.addEventListener("click", () => {
-        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      const navigation =
+        document.querySelector("#primary-navigation");
+
+      const year =
+        document.querySelector("#year");
+
+
+      // AUTOMATIC COPYRIGHT YEAR
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+
+      // MOBILE NAVIGATION
+
+      if (!menuToggle || !navigation) return;
+
+
+      function closeMenu() {
+
+        navigation.classList.remove("open");
+
+        menuToggle.classList.remove("active");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          "Open navigation"
+        );
+
+      }
+
+
+      menuToggle.addEventListener("click", () => {
+
+        const isOpen =
+          menuToggle.getAttribute("aria-expanded") === "true";
+
 
         if (isOpen) {
+
           closeMenu();
+
         } else {
-          nav.classList.add("is-open");
-          toggle.setAttribute("aria-expanded", "true");
-          toggle.setAttribute("aria-label", "Close navigation");
-          document.body.classList.add("menu-open");
+
+          navigation.classList.add("open");
+
+          menuToggle.classList.add("active");
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            "true"
+          );
+
+          menuToggle.setAttribute(
+            "aria-label",
+            "Close navigation"
+          );
+
         }
+
       });
 
-      nav.querySelectorAll("a").forEach((link) => {
+
+      // CLOSE MENU AFTER CLICKING A LINK
+
+      navigation.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", closeMenu);
+
       });
 
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
+
+      // CLOSE MENU WITH ESCAPE
+
+      document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+
       });
+
+
+      // RESET MENU WHEN SCREEN BECOMES DESKTOP
 
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 680) closeMenu();
+
+        if (window.innerWidth > 700) {
+          closeMenu();
+        }
+
       });
-    })();
+
+    });
+
   </script>
+
 </body>
 </html>
