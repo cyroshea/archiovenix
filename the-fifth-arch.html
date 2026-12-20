@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#102D20">
+<title>ARCHIOVENIX — The Fifth Arch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --ivory: #F4F0E5;
+  --paper: #FAF8F1;
+  --forest: #102D20;
+  --deep: #0B2017;
+  --green: #526B46;
+  --sage: #C5D3B9;
+  --gold: #C5AA70;
+  --ink: #1C3025;
+  --muted: #626C60;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--ivory);
+  font-family: var(--sans);
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#game-canvas:active { cursor: grabbing; }
+
+/* TOP BAR */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  pointer-events: none;
+}
+
+.top-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(244, 240, 229, 0.28);
+  border-radius: 999px;
+  background: rgba(11, 32, 23, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.pill-btn:hover { background: rgba(16, 45, 32, 0.85); border-color: var(--gold); }
+.pill-btn:active { transform: scale(0.96); }
+.pill-btn.active { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+
+.stats-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(197, 170, 112, 0.4);
+  border-radius: 999px;
+  background: rgba(11, 32, 23, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+.stats-chip .gold { color: #E2CB96; }
+
+/* TITLE / INTRO OVERLAY */
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 32px 24px 52px;
+  text-align: center;
+  background: linear-gradient(0deg, rgba(10, 29, 21, 0.88) 0%, rgba(10, 29, 21, 0.36) 52%, rgba(10, 29, 21, 0.12) 100%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.title-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.secret-emblem {
+  width: 60px;
+  height: 42px;
+  color: #E2CB96;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+.title-screen h1 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 9.5vw, 84px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.title-screen h1 em { font-style: italic; font-weight: 400; color: #E2CB96; }
+
+.title-sub {
+  max-width: 440px;
+  font-family: var(--serif);
+  font-size: clamp(17px, 2.5vw, 20px);
+  line-height: 1.48;
+  color: rgba(244, 240, 229, 0.88);
+  margin-bottom: 28px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cta-primary {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+.cta-primary:hover { background: #FFFFFF; transform: translateY(-2px); }
+
+.cta-ghost {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(244, 240, 229, 0.55);
+  border-radius: 2px;
+  background: rgba(11, 32, 23, 0.45);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.cta-ghost:hover { background: rgba(16, 45, 32, 0.8); border-color: var(--gold); }
+
+/* MIRROR (CUSTOMIZER) PANEL */
+.mirror-panel {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  width: min(380px, 100%);
+  max-height: 54svh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  background: rgba(11, 32, 23, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(197, 170, 112, 0.35);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.mirror-panel.hidden { transform: translateY(105%); opacity: 0; pointer-events: none; }
+
+@media (min-width: 820px) {
+  .mirror-panel {
+    top: 70px;
+    right: 24px;
+    bottom: 24px;
+    max-height: none;
+    width: 340px;
+    border: 1px solid rgba(197, 170, 112, 0.35);
+    border-radius: 6px;
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.panel-head h2 {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1;
+}
+.panel-hint {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.mirror-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mirror-scroll::-webkit-scrollbar { width: 4px; }
+.mirror-scroll::-webkit-scrollbar-thumb { background: rgba(197, 170, 112, 0.45); border-radius: 4px; }
+
+.opt-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D7C28D;
+  margin-bottom: 7px;
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.seg-row.three { grid-template-columns: repeat(3, 1fr); }
+
+.seg-btn {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(244, 240, 229, 0.24);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ivory);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.seg-btn.active {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 240, 229, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.swatch.active {
+  transform: scale(1.14);
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.mirror-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 240, 229, 0.12);
+  display: flex;
+  gap: 8px;
+}
+.mirror-footer .cta-primary { flex: 1; min-height: 44px; padding: 0 12px; }
+
+/* PLAY HUD */
+.play-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.play-hud.hidden { opacity: 0; visibility: hidden; }
+
+.biome-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.biome-banner.show { opacity: 1; }
+.biome-banner .kicker {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #E2CB96;
+}
+.biome-banner .name {
+  font-family: var(--serif);
+  font-size: clamp(22px, 4vw, 32px);
+  font-style: italic;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.branch-cue {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 170, 112, 0.45);
+  background: rgba(11, 32, 23, 0.68);
+  backdrop-filter: blur(10px);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.branch-cue.show { opacity: 1; }
+.branch-cue .mid { color: #E2CB96; }
+
+/* SOFT DISCOVERY TOAST (NON-BLOCKING) */
+.discovery-toast {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  width: min(390px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: rgba(244, 240, 229, 0.96);
+  color: var(--ink);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.discovery-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast-kicker {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.toast-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.toast-read {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* BOTTOM CONTROLS */
+.controls-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+.ctrl-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 240, 229, 0.35);
+  background: rgba(11, 32, 23, 0.56);
+  backdrop-filter: blur(10px);
+  color: var(--ivory);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ctrl-btn:active { transform: scale(0.92); background: rgba(197, 170, 112, 0.3); border-color: var(--gold); }
+.ctrl-btn.jump { width: 46px; height: 46px; font-size: 15px; }
+
+/* SANCTUARY BAR */
+.sanctuary-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 35;
+  width: min(460px, calc(100% - 32px));
+  padding: 18px 22px;
+  border-radius: 5px;
+  border: 1px solid rgba(197, 170, 112, 0.45);
+  background: rgba(11, 32, 23, 0.84);
+  backdrop-filter: blur(16px);
+  text-align: center;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.sanctuary-hud.hidden { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+.sanctuary-hud h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  margin: 4px 0 6px;
+}
+.sanctuary-hud p {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  color: rgba(244, 240, 229, 0.86);
+  margin-bottom: 12px;
+}
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(244, 240, 229, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+  transition: width 0.6s ease;
+}
+.sanctuary-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 14px;
+}
+
+/* MODAL (FACT READER & ATLAS) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 22, 16, 0.72);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-backdrop.open { opacity: 1; visibility: visible; }
+
+.parchment-card {
+  width: min(520px, 100%);
+  max-height: 82svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(28, 48, 37, 0.14);
+}
+.card-domain {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.close-x {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(28, 48, 37, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.card-body {
+  padding: 22px;
+  overflow-y: auto;
+}
+.card-body h3 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 500;
+  line-height: 1.04;
+  margin-bottom: 14px;
+}
+.card-body p {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.56;
+  color: #364337;
+}
+.relic-note {
+  margin-top: 18px;
+  padding: 11px 14px;
+  background: rgba(82, 107, 70, 0.1);
+  border-left: 2px solid var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid rgba(28, 48, 37, 0.12);
+}
+
+/* ATLAS LIST */
+.atlas-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.atlas-item {
+  padding: 12px 14px;
+  border: 1px solid rgba(28, 48, 37, 0.16);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.atlas-item:hover { border-color: var(--gold); }
+.atlas-item.locked { opacity: 0.52; cursor: default; }
+.atlas-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 3px;
+}
+.atlas-item-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.key-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(28, 48, 37, 0.14);
+}
+.key-box textarea {
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid rgba(28, 48, 37, 0.28);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: monospace;
+  font-size: 11px;
+  resize: none;
+}
+.mini-btn {
+  padding: 8px 13px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mini-btn.dark { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+
+.fallback-error {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  background: var(--ivory);
+  color: var(--ink);
+}
+.fallback-error.show { display: flex; }
+
+@media (max-width: 560px) {
+  .top-bar { padding: 10px 12px; }
+  .pill-btn { padding: 0 10px; font-size: 8.5px; min-height: 34px; }
+  .stats-chip { padding: 0 10px; font-size: 8.5px; min-height: 34px; gap: 7px; }
+  .hide-sm { display: none; }
+  .branch-cue { font-size: 8.5px; gap: 9px; padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas" aria-label="The Fifth Arch interactive 3D world"></canvas>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="top-bar">
+  <div class="top-group">
+    <a href="./index.html" class="pill-btn" title="Back to Archiovenix">← Home</a>
+    <button id="btn-mode-mirror" class="pill-btn" type="button">Mirror</button>
+    <button id="btn-mode-sanctuary" class="pill-btn" type="button">Sanctuary</button>
+  </div>
+
+  <div class="top-group">
+    <button id="btn-atlas" class="stats-chip" type="button" title="Open The Atlas">
+      <span class="gold">✦ <span id="hud-found">0</span>/<span id="hud-total">24</span></span>
+      <span class="hide-sm"><span id="hud-dist">0</span>m</span>
+    </button>
+    <button id="btn-pace" class="pill-btn hide-sm" type="button">Stroll</button>
+    <button id="btn-lang" class="pill-btn" type="button">ID</button>
+    <button id="btn-sound" class="pill-btn" type="button">Sound: Off</button>
+  </div>
+</header>
+
+<!-- TITLE SCREEN -->
+<section class="title-screen" id="title-screen">
+  <svg class="secret-emblem" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+    <path d="M14 40V22C14 12.059 22.059 4 32 4C41.941 4 50 12.059 50 22V40" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M8 40H56" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M32 37V15" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M32 28Q23 24 19 14Q26 19 32 21" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M32 28Q41 24 45 14Q38 19 32 21" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M32 8.5L34.2 12L32 15.5L29.8 12Z" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="eyebrow">A Hidden Sanctuary · No Monsters · No Hurry</div>
+  <h1>The <em>Fifth</em> Arch</h1>
+  <p class="title-sub">
+    Walk through calm shifting courtyards, gather fragments of real-world wonder,
+    and rebuild the Phoenix Sanctuary at your own breathing pace.
+  </p>
+  <div class="btn-row">
+    <button id="btn-start-play" class="cta-primary" type="button">Begin Walking →</button>
+    <button id="btn-start-mirror" class="cta-ghost" type="button">The Brass Mirror</button>
+    <button id="btn-start-sanctuary" class="cta-ghost" type="button">View Sanctuary</button>
+  </div>
+</section>
+
+<!-- BRASS MIRROR (CUSTOMIZER) -->
+<aside class="mirror-panel hidden" id="mirror-panel" aria-label="Character customization">
+  <div class="panel-head">
+    <h2>The Brass Mirror</h2>
+    <span class="panel-hint">Drag to Rotate 360°</span>
+  </div>
+  <div class="mirror-scroll">
+    <div>
+      <div class="opt-label">Silhouette</div>
+      <div class="seg-row" id="opt-gender">
+        <button class="seg-btn" data-val="female" type="button">Female</button>
+        <button class="seg-btn" data-val="male" type="button">Male</button>
+      </div>
+    </div>
+    <div>
+      <div class="opt-label">Attire</div>
+      <div class="seg-row three" id="opt-outfit">
+        <button class="seg-btn" data-val="archivist" type="button">Archivist</button>
+        <button class="seg-btn" data-val="wanderer" type="button">Wanderer</button>
+        <button class="seg-btn" data-val="phoenix" type="button">Phoenix</button>
+      </div>
+    </div>
+    <div>
+      <div class="opt-label">Skin Tone</div>
+      <div class="swatch-row" id="opt-skin"></div>
+    </div>
+    <div>
+      <div class="opt-label">Eye Color (Zoom View)</div>
+      <div class="swatch-row" id="opt-eye"></div>
+    </div>
+    <div>
+      <div class="opt-label">Hairstyle</div>
+      <div class="seg-row" id="opt-hair-style">
+        <button class="seg-btn" data-val="short" type="button">Classic Short</button>
+        <button class="seg-btn" data-val="bob" type="button">Soft Waves</button>
+        <button class="seg-btn" data-val="bun" type="button">High Bun</button>
+        <button class="seg-btn" data-val="long" type="button">Swept Long</button>
+      </div>
+    </div>
+    <div>
+      <div class="opt-label">Hair Color</div>
+      <div class="swatch-row" id="opt-hair-color"></div>
+    </div>
+  </div>
+  <div class="mirror-footer">
+    <button id="btn-mirror-play" class="cta-primary" type="button">Enter Promenade →</button>
+    <button id="btn-mirror-zoom" class="cta-ghost" style="min-height:44px;padding:0 12px" type="button">Face</button>
+  </div>
+</aside>
+
+<!-- ACTIVE PROMENADE HUD -->
+<div class="play-hud hidden" id="play-hud">
+  <div class="biome-banner" id="biome-banner">
+    <div class="kicker" id="biome-kicker">ENTERING BIOME</div>
+    <div class="name" id="biome-name">Dawn Conservatory</div>
+  </div>
+
+  <div class="branch-cue" id="branch-cue">
+    <span id="cue-left">← Olive Loggia</span>
+    <span class="mid">↑ Quiet Rest</span>
+    <span id="cue-right">Amber Dusk →</span>
+  </div>
+
+  <div class="discovery-toast" id="discovery-toast" role="button" tabindex="0">
+    <div>
+      <div class="toast-kicker" id="toast-kicker">FRAGMENT DISCOVERED</div>
+      <div class="toast-title" id="toast-title">The Strength of the Keystone</div>
+    </div>
+    <span class="toast-read">Read</span>
+  </div>
+
+  <div class="controls-bar">
+    <button class="ctrl-btn" id="ctrl-left" type="button" aria-label="Move Left">←</button>
+    <button class="ctrl-btn jump" id="ctrl-jump" type="button" aria-label="Gentle Leap">↑</button>
+    <button class="ctrl-btn" id="ctrl-right" type="button" aria-label="Move Right">→</button>
+  </div>
+</div>
+
+<!-- SANCTUARY HUD -->
+<aside class="sanctuary-hud hidden" id="sanctuary-hud">
+  <div class="eyebrow" style="margin-bottom:2px">Drag to Orbit Monument</div>
+  <h2>Phoenix Sanctuary</h2>
+  <p id="sanctuary-quote">“Gather fragments along the arches to raise what endures.”</p>
+  <div class="progress-track"><div class="progress-fill" id="sanctuary-fill"></div></div>
+  <div class="sanctuary-meta">
+    <span id="sanctuary-stage">Stage 0 of 12</span>
+    <span id="sanctuary-count">0 / 24 Fragments</span>
+  </div>
+  <div class="btn-row">
+    <button id="btn-sanctuary-play" class="cta-primary" style="min-height:42px;padding:0 22px" type="button">Return to Path →</button>
+    <button id="btn-sanctuary-atlas" class="cta-ghost" style="min-height:42px;padding:0 18px" type="button">Open Atlas</button>
+  </div>
+</aside>
+
+<!-- FACT READER MODAL -->
+<div class="modal-backdrop" id="fact-modal" role="dialog" aria-modal="true" aria-labelledby="fact-title">
+  <div class="parchment-card">
+    <div class="card-header">
+      <span class="card-domain" id="fact-domain">ARCHITECTURE</span>
+      <button class="close-x" id="fact-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="card-body">
+      <h3 id="fact-title">The Strength of the Keystone</h3>
+      <p id="fact-text"></p>
+      <div class="relic-note" id="fact-relic">Sanctuary piece restored: Foundation Ring</div>
+    </div>
+    <div class="card-actions">
+      <button class="mini-btn" id="fact-lang-toggle" type="button">Bahasa Indonesia</button>
+      <button class="mini-btn dark" id="fact-continue" type="button">Continue Walking →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ATLAS & SAVE KEY MODAL -->
+<div class="modal-backdrop" id="atlas-modal" role="dialog" aria-modal="true" aria-label="The Living Atlas">
+  <div class="parchment-card">
+    <div class="card-header">
+      <span class="card-domain">THE ATLAS · COLLECTED KNOWLEDGE</span>
+      <button class="close-x" id="atlas-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="card-body">
+      <p style="font-size:15.5px;margin-bottom:10px">
+        Every discovery adds a verified real-world note and restores a stone or bronze piece inside your Phoenix Sanctuary.
+      </p>
+      <div class="atlas-grid" id="atlas-grid"></div>
+      <div class="key-box">
+        <div class="opt-label" style="color:var(--green)">Atlas Key (Portable Save Code)</div>
+        <textarea id="save-code-box" placeholder="Tap Export to generate a portable code, or paste a saved key here to restore."></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="mini-btn dark" id="btn-export-key" type="button">Export Key</button>
+          <button class="mini-btn" id="btn-import-key" type="button">Restore Key</button>
+        </div>
+        <div id="key-msg" style="font-size:11px;margin-top:6px;color:var(--green)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FALLBACK -->
+<div class="fallback-error" id="fallback-error">
+  <h2 style="font-family:var(--serif);font-size:34px;margin-bottom:12px">Unable to start 3D view</h2>
+  <p style="max-width:380px;margin-bottom:20px;font-family:var(--serif);font-size:18px">
+    The Fifth Arch needs an active connection once to load Three.js and WebGL enabled in your browser.
+  </p>
+  <a href="./index.html" class="mini-btn dark">← Back to Archiovenix</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  if (!window.THREE) {
+    document.getElementById("fallback-error").classList.add("show");
+    return;
+  }
+
+  /* =========================================================
+     1. DATA, PALETTES & PERSISTENCE
+     ========================================================= */
+  const STORAGE_KEY = "archiovenix_fifth_arch_v1";
+
+  const FALLBACK_FACTS = [
+    { id: "arch-01", domain: "Architecture", title: "The Strength of the Keystone", text_en: "A classical masonry arch stands without mortar by turning gravity outward until the central keystone locks every stone into calm equilibrium.", text_id: "Lengkungan batu klasik berdiri tanpa semen perekat dengan menyalurkan beban ke samping hingga batu kunci (keystone) mengunci semuanya dalam keseimbangan.", relic: "Foundation Ring" },
+    { id: "bot-01", domain: "Botany", title: "The Underground Wood-Wide Web", text_en: "Beneath quiet forests, fungi link tree roots to exchange soil minerals for sunlight sugars, letting ecosystems quietly sustain one another.", text_id: "Di bawah hutan yang tenang, jaringan jamur menghubungkan akar pohon untuk menukar mineral tanah dengan gula hasil cahaya matahari.", relic: "West Column Base" },
+    { id: "psy-01", domain: "Calm Science", title: "The Physiological Sigh", text_en: "Two soft nasal inhales followed by one long unhurried exhale invites your calming nervous system to ease acute tension within moments.", text_id: "Dua tarikan napas lembut lewat hidung lalu satu embusan panjang membantu saraf penenang meredakan ketegangan dalam hitungan detik.", relic: "East Column Base" },
+    { id: "sky-01", domain: "Physics & Sky", title: "Why Dawn Glows Gold", text_en: "Low morning sunlight passes through more atmosphere, scattering short blue light away so warmer amber and ivory hues reach your eyes softly.", text_id: "Cahaya fajar menembus atmosfer lebih tebal, menyebarkan cahaya biru sehingga rona amber dan gading lembut sampai ke matamu.", relic: "West Arch Span" },
+    { id: "arch-02", domain: "Craft", title: "Kintsugi & Visible Repair", text_en: "Traditional kintsugi mends broken ceramics with lacquer dusted in gold, honoring every repaired line as part of the vessel's enduring story.", text_id: "Seni kintsugi memperbaiki keramik retak dengan pernis berlapis emas, menghargai setiap jejak pemulihan sebagai bagian dari kisah hidupnya.", relic: "East Arch Span" },
+    { id: "bot-02", domain: "Botany", title: "The Scent After Rain", text_en": "Petrichor emerges when falling raindrops lift earthy geosmin and plant oils settled on warm stone, creating that unmistakable calm scent.", text_id: "Aroma petrichor muncul saat tetesan hujan mengangkat geosmin tanah dan minyak tumbuhan di atas batu hangat.", relic: "Central Keystone Arch" }
+  ];
+
+  const BIOMES = [
+    {
+      id: "dawn",
+      name: "Dawn Conservatory",
+      kicker: "FIRST LIGHT",
+      sky: 0x203a2d,
+      horizon: 0xb7bca4,
+      fog: 0x233c2e,
+      fogDensity: 0.0155,
+      ground: 0x2c4230,
+      stone: 0xd9d1be,
+      curb: 0xc5baa1,
+      tree: 0x2e4e34,
+      accent: 0xe3ba70,
+      sunColor: 0xffe4b3,
+      sunInt: 1.55,
+      hemiSky: 0xdbe3cd,
+      hemiGround: 0x1a2e20
+    },
+    {
+      id: "olive",
+      name: "Olive Loggia",
+      kicker: "MIDMORNING CALM",
+      sky: 0x6f846b,
+      horizon: 0xdde1cf,
+      fog: 0x87997f,
+      fogDensity: 0.0135,
+      ground: 0x4b633f,
+      stone: 0xe2dbc7,
+      curb: 0xc9be9f,
+      tree: 0x436038,
+      accent: 0xc5d3a7,
+      sunColor: 0xfff3d4,
+      sunInt: 1.7,
+      hemiSky: 0xe8ecda,
+      hemiGround: 0x2e4228
+    },
+    {
+      id: "dusk",
+      name: "Amber Dusk Cloister",
+      kicker: "GOLDEN STILLNESS",
+      sky: 0x192522,
+      horizon: 0xa47d54,
+      fog: 0x222c26,
+      fogDensity: 0.0165,
+      ground: 0x233126,
+      stone: 0xc9b99c,
+      curb: 0xa89674,
+      tree: 0x253827,
+      accent: 0xf0be6c,
+      sunColor: 0xffc67d,
+      sunInt: 1.38,
+      hemiSky: 0xb99c7c,
+      hemiGround: 0x121d16
+    }
+  ];
+
+  const SKIN_SWATCHES = ["#F3DEC8", "#E6C19F", "#CF9E78", "#B07C56", "#8A593A", "#5A3B28"];
+  const EYE_SWATCHES = ["#4B3627", "#875D34", "#467054", "#667F8C", "#314C6D", "#94773B"];
+  const HAIR_SWATCHES = ["#1B1816", "#4B3224", "#7C4E30", "#BB9563", "#989690", "#2A3E32", "#6A3024"];
+
+  const DEFAULT_STATE = {
+    gender: "female",
+    outfit: "archivist",
+    skin: SKIN_SWATCHES[1],
+    eye: EYE_SWATCHES[2],
+    hairStyle: "bob",
+    hairColor: HAIR_SWATCHES[1],
+    discovered: [],
+    distance: 0,
+    lang: "id",
+    pace: "stroll",
+    sound: false
+  };
+
+  let state = loadState();
+  let FACTS = FALLBACK_FACTS.slice();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_STATE);
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* Seeded PRNG (Daily Seed + Run Number) */
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  const todayStr = new Date().toISOString().slice(0, 10);
+  let rngState = hashSeed("ARCHIOVENIX-" + todayStr + "-" + (state.discovered.length + 1));
+  function rand() {
+    rngState = (Math.imul(1664525, rngState) + 1013904223) >>> 0;
+    return rngState / 4294967296;
+  }
+
+  /* Load full facts.json from assets/game/ */
+  fetch("assets/game/facts.json")
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        FACTS = data;
+        updateStatsHUD();
+      }
+    })
+    .catch(() => { updateStatsHUD(); });
+
+  /* =========================================================
+     2. WEB AUDIO AMBIENT SOUNDSCAPE
+     ========================================================= */
+  class AmbientAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+      this.master = null;
+      this.droneOscs = [];
+    }
+    init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.0001;
+      this.master.connect(this.ctx.destination);
+
+      /* Gentle wind (filtered brown-ish noise) */
+      const bufSize = this.ctx.sampleRate * 2;
+      const buffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+      const out = buffer.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < bufSize; i++) {
+        const w = Math.random() * 2 - 1;
+        out[i] = (last + 0.025 * w) / 1.025;
+        last = out[i];
+        out[i] *= 2.4;
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 260;
+      filter.Q.value = 0.8;
+      const lfo = this.ctx.createOscillator();
+      lfo.frequency.value = 0.08;
+      const lfoGain = this.ctx.createGain();
+      lfoGain.gain.value = 110;
+      lfo.connect(lfoGain).connect(filter.frequency);
+      const windGain = this.ctx.createGain();
+      windGain.gain.value = 0.16;
+      noise.connect(filter).connect(windGain).connect(this.master);
+      noise.start();
+      lfo.start();
+
+      /* Soft harmonic pad */
+      const freqs = [146.83, 220.0, 293.66]; // D3, A3, D4 calm open fifth
+      freqs.forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        g.gain.value = idx === 2 ? 0.015 : 0.026;
+        osc.connect(g).connect(this.master);
+        osc.start();
+        this.droneOscs.push(osc);
+      });
+    }
+    toggle() {
+      this.init();
+      if (!this.ctx) return false;
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      this.enabled = !this.enabled;
+      const t = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(this.enabled ? 0.55 : 0.0001, t, 0.35);
+      return this.enabled;
+    }
+    setChord(biomeIdx) {
+      if (!this.ctx || !this.droneOscs.length) return;
+      const chords = [
+        [146.83, 220.0, 293.66], // D open
+        [164.81, 246.94, 329.63], // E open sunlit
+        [130.81, 196.0, 246.94]  // Cmaj7 dusk
+      ];
+      const target = chords[biomeIdx % chords.length];
+      const t = this.ctx.currentTime;
+      this.droneOscs.forEach((osc, i) => osc.frequency.setTargetAtTime(target[i], t, 1.8));
+    }
+    chime(freq = 587.33, dur = 1.6, vol = 0.09) {
+      if (!this.ctx || !this.enabled) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = "sine";
+      osc2.type = "triangle";
+      osc.frequency.value = freq;
+      osc2.frequency.value = freq * 2.002;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      const g2 = this.ctx.createGain();
+      g2.gain.value = 0.25;
+      osc.connect(g);
+      osc2.connect(g2).connect(g);
+      g.connect(this.master);
+      osc.start(t);
+      osc2.start(t);
+      osc.stop(t + dur + 0.05);
+      osc2.stop(t + dur + 0.05);
+    }
+    playDiscovery() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => setTimeout(() => this.chime(n, 1.8, 0.08), i * 110));
+    }
+    playArchPass() {
+      this.chime(293.66, 2.2, 0.08);
+      setTimeout(() => this.chime(440.0, 2.4, 0.06), 160);
+    }
+    playStep() {
+      if (!this.ctx || !this.enabled) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(95 + Math.random() * 18, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.06);
+      g.gain.setValueAtTime(0.035, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      osc.connect(g).connect(this.master);
+      osc.start(t);
+      osc.stop(t + 0.08);
+    }
+  }
+  const audio = new AmbientAudio();
+
+  /* =========================================================
+     3. PROCEDURAL TEXTURES (NO EXTERNAL IMAGES)
+     ========================================================= */
+  function makeStoneTexture() {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#e6dfd0";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 4000; i++) {
+      const x = Math.random() * 256;
+      const y = Math.random() * 256;
+      const v = 180 + Math.floor(Math.random() * 55);
+      ctx.fillStyle = `rgba(${v},${v - 5},${v - 18},0.22)`;
+      ctx.fillRect(x, y, 2, 2);
+    }
+    ctx.strokeStyle = "rgba(85, 78, 64, 0.25)";
+    ctx.lineWidth = 2;
+    for (let y = 0; y < 256; y += 64) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+      const offset = (y / 64) % 2 === 0 ? 0 : 64;
+      for (let x = offset; x < 256; x += 128) {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 64); ctx.stroke();
+      }
+    }
+    /* Subtle moss near bottom */
+    const g = ctx.createLinearGradient(0, 190, 0, 256);
+    g.addColorStop(0, "rgba(70,95,60,0)");
+    g.addColorStop(1, "rgba(56,82,48,0.16)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 190, 256, 66);
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1.5, 1.5);
+    return tex;
+  }
+
+  function makeGrassTexture() {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#5c7054";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 4800; i++) {
+      const x = Math.random() * 256;
+      const y = Math.random() * 256;
+      const d = Math.floor(Math.random() * 48) - 24;
+      ctx.fillStyle = `rgba(${90 + d},${115 + d},${82 + d},0.28)`;
+      ctx.fillRect(x, y, 2, 4);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 4);
+    return tex;
+  }
+
+  function makeGlowTexture() {
+    const c = document.createElement("canvas");
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext("2d");
+    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255, 240, 200, 1)");
+    grad.addColorStop(0.32, "rgba(229, 196, 128, 0.5)");
+    grad.addColorStop(1, "rgba(229, 196, 128, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+
+  function makeSkyTexture(topHex, horizonHex) {
+    const c = document.createElement("canvas");
+    c.width = 4; c.height = 256;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    const top = "#" + new THREE.Color(topHex).getHexString();
+    const hor = "#" + new THREE.Color(horizonHex).getHexString();
+    g.addColorStop(0, top);
+    g.addColorStop(0.62, hor);
+    g.addColorStop(1, top);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 4, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  /* Expressive high-res painted eye canvas texture */
+  const eyeCanvas = document.createElement("canvas");
+  eyeCanvas.width = 128; eyeCanvas.height = 128;
+  const eyeTex = new THREE.CanvasTexture(eyeCanvas);
+  eyeTex.encoding = THREE.sRGBEncoding;
+
+  function updateEyeTexture(hex) {
+    const ctx = eyeCanvas.getContext("2d");
+    ctx.clearRect(0, 0, 128, 128);
+    /* Warm ivory sclera */
+    const sg = ctx.createRadialGradient(64, 64, 18, 64, 64, 62);
+    sg.addColorStop(0, "#FAF8F2");
+    sg.addColorStop(1, "#DED7CB");
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, 128, 128);
+
+    const base = new THREE.Color(hex);
+    const dark = base.clone().multiplyScalar(0.45);
+    const light = base.clone().lerp(new THREE.Color("#FFFFFF"), 0.25);
+
+    /* Iris base */
+    ctx.save();
+    ctx.beginPath(); ctx.arc(64, 64, 38, 0, Math.PI * 2); ctx.clip();
+    const ig = ctx.createRadialGradient(64, 54, 6, 64, 64, 40);
+    ig.addColorStop(0, "#" + light.getHexString());
+    ig.addColorStop(0.65, "#" + base.getHexString());
+    ig.addColorStop(1, "#" + dark.getHexString());
+    ctx.fillStyle = ig;
+    ctx.fillRect(24, 24, 80, 80);
+
+    /* Delicate radial iris fibers */
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 26; i++) {
+      const a = (i / 26) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(64 + Math.cos(a) * 14, 64 + Math.sin(a) * 14);
+      ctx.lineTo(64 + Math.cos(a) * 35, 64 + Math.sin(a) * 35);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* Outer limbal ring */
+    ctx.beginPath();
+    ctx.arc(64, 64, 37, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(18, 18, 18, 0.52)";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    /* Pupil */
+    ctx.beginPath();
+    ctx.arc(64, 64, 16, 0, Math.PI * 2);
+    ctx.fillStyle = "#131214";
+    ctx.fill();
+
+    /* Soft window catchlights */
+    ctx.beginPath();
+    ctx.arc(51, 50, 7.5, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 252, 244, 0.94)";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(76, 76, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 252, 244, 0.65)";
+    ctx.fill();
+
+    eyeTex.needsUpdate = true;
+  }
+
+  /* =========================================================
+     4. THREE.JS SCENE, RENDERER & LIGHTING
+     ========================================================= */
+  const canvas = document.getElementById("game-canvas");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const fog = new THREE.FogExp2(BIOMES[0].fog, BIOMES[0].fogDensity);
+  scene.fog = fog;
+  scene.background = makeSkyTexture(BIOMES[0].sky, BIOMES[0].horizon);
+
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 240);
+
+  const hemiLight = new THREE.HemisphereLight(BIOMES[0].hemiSky, BIOMES[0].hemiGround, 0.95);
+  scene.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight(BIOMES[0].sunColor, BIOMES[0].sunInt);
+  sunLight.position.set(14, 24, 12);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 1024;
+  sunLight.shadow.mapSize.height = 1024;
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 90;
+  sunLight.shadow.camera.left = -22;
+  sunLight.shadow.camera.right = 22;
+  sunLight.shadow.camera.top = 24;
+  sunLight.shadow.camera.bottom = -24;
+  sunLight.shadow.bias = -0.0006;
+  scene.add(sunLight);
+  scene.add(sunLight.target);
+
+  const rimLight = new THREE.DirectionalLight(0xe5c88c, 0.52);
+  rimLight.position.set(-10, 8, -18);
+  scene.add(rimLight);
+
+  /* Shared textures & materials */
+  const stoneTex = makeStoneTexture();
+  const grassTex = makeGrassTexture();
+  const glowTex = makeGlowTexture();
+
+  const matStone = new THREE.MeshStandardMaterial({ color: BIOMES[0].stone, map: stoneTex, roughness: 0.86, metalness: 0.04 });
+  const matCurb = new THREE.MeshStandardMaterial({ color: BIOMES[0].curb, roughness: 0.82, metalness: 0.05 });
+  const matGround = new THREE.MeshStandardMaterial({ color: BIOMES[0].ground, map: grassTex, roughness: 0.95, metalness: 0.0 });
+  const matTree = new THREE.MeshStandardMaterial({ color: BIOMES[0].tree, roughness: 0.88, metalness: 0.02 });
+  const matTrunk = new THREE.MeshStandardMaterial({ color: 0x4b3b2c, roughness: 0.92 });
+  const matBronze = new THREE.MeshStandardMaterial({ color: 0xc5aa70, roughness: 0.34, metalness: 0.78 });
+  const matDarkBronze = new THREE.MeshStandardMaterial({ color: 0x625034, roughness: 0.44, metalness: 0.68 });
+  const matLanternGlow = new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xe6b45c, emissiveIntensity: 1.4, roughness: 0.2 });
+
+  /* Shared Arch Geometry Builder */
+  function createArchGeo(totalW, totalH, archR, springY, depth) {
+    const s = new THREE.Shape();
+    s.moveTo(-totalW / 2, 0);
+    s.lineTo(-totalW / 2, totalH);
+    s.lineTo(totalW / 2, totalH);
+    s.lineTo(totalW / 2, 0);
+    s.lineTo(archR, 0);
+    s.lineTo(archR, springY);
+    s.absarc(0, springY, archR, 0, Math.PI, false);
+    s.lineTo(-archR, 0);
+    s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 20 });
+    g.translate(0, 0, -depth / 2);
+    return g;
+  }
+
+  const grandArchGeo = createArchGeo(9.6, 6.8, 3.65, 3.0, 0.9);
+  const sideArchGeo = createArchGeo(4.4, 4.9, 1.45, 2.55, 0.55);
+  const branchArchGeo = createArchGeo(2.85, 5.2, 1.05, 2.65, 0.68);
+  const pillarGeo = new THREE.CylinderGeometry(0.28, 0.34, 4.4, 12);
+  const cypressGeo = new THREE.ConeGeometry(0.95, 4.2, 7);
+  const oliveCrownGeo = new THREE.DodecahedronGeometry(1.35, 1);
+  const curbGeo = new THREE.BoxGeometry(0.45, 0.42, 11.05);
+  const roadGeo = new THREE.PlaneGeometry(7.6, 11.05);
+  roadGeo.rotateX(-Math.PI / 2);
+  const sideGroundGeo = new THREE.PlaneGeometry(52, 11.05);
+  sideGroundGeo.rotateX(-Math.PI / 2);
+
+  /* =========================================================
+     5. STYLIZED CHARACTER BUILDER (MODULAR & GOOD LOOKING)
+     ========================================================= */
+  const charMats = {
+    skin: new THREE.MeshStandardMaterial({ color: state.skin, roughness: 0.62, metalness: 0.02 }),
+    hair: new THREE.MeshStandardMaterial({ color: state.hairColor, roughness: 0.68, metalness: 0.05 }),
+    eyeIris: new THREE.MeshStandardMaterial({ map: eyeTex, roughness: 0.14, metalness: 0.02 }),
+    lash: new THREE.MeshStandardMaterial({ color: 0x221b18, roughness: 0.6 }),
+    lip: new THREE.MeshStandardMaterial({ color: 0xb97a6e, roughness: 0.55 }),
+    ivoryCloth: new THREE.MeshStandardMaterial({ color: 0xf1ebdc, roughness: 0.85, metalness: 0.03 }),
+    forestCloth: new THREE.MeshStandardMaterial({ color: 0x1e402f, roughness: 0.82, metalness: 0.04 }),
+    obsidianCloth: new THREE.MeshStandardMaterial({ color: 0x1d2621, roughness: 0.82, metalness: 0.08 }),
+    leather: new THREE.MeshStandardMaterial({ color: 0x5c3f28, roughness: 0.72, metalness: 0.06 }),
+    scarf: new THREE.MeshStandardMaterial({ color: 0xc8a463, roughness: 0.78, side: THREE.DoubleSide })
+  };
+
+  function buildCharacter() {
+    const root = new THREE.Group();
+    const bodyPivot = new THREE.Group();
+    root.add(bodyPivot);
+
+    /* Torso (smooth stylized Lathe) */
+    const torsoPts = [
+      new THREE.Vector2(0.01, 0.0),
+      new THREE.Vector2(0.155, 0.04),
+      new THREE.Vector2(0.145, 0.22),
+      new THREE.Vector2(0.19, 0.44),
+      new THREE.Vector2(0.16, 0.54),
+      new THREE.Vector2(0.065, 0.58)
+    ];
+    const torsoMesh = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 16), charMats.ivoryCloth);
+    torsoMesh.position.y = 0.86;
+    torsoMesh.castShadow = true;
+    bodyPivot.add(torsoMesh);
+
+    /* Neck */
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.068, 0.14, 12), charMats.skin);
+    neck.position.y = 1.46;
+    bodyPivot.add(neck);
+
+    /* Head Group */
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 1.63, 0);
+    bodyPivot.add(headGroup);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.168, 22, 18), charMats.skin);
+    head.scale.set(0.92, 1.07, 0.96);
+    head.castShadow = true;
+    headGroup.add(head);
+
+    /* Ears */
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), charMats.skin);
+      ear.position.set(side * 0.152, -0.01, -0.008);
+      ear.scale.set(0.55, 1.0, 0.8);
+      headGroup.add(ear);
+    });
+
+    /* Subtle nose */
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.055, 8), charMats.skin);
+    nose.position.set(0, -0.02, 0.164);
+    nose.rotation.x = Math.PI * 0.46;
+    headGroup.add(nose);
+
+    /* Eyes (facing +Z local so character walks facing -Z, rotated cleanly!) */
+    [-1, 1].forEach(side => {
+      const eyeMesh = new THREE.Mesh(new THREE.CircleGeometry(0.036, 20), charMats.eyeIris);
+      eyeMesh.position.set(side * 0.061, 0.018, 0.148);
+      eyeMesh.rotation.y = side * 0.24;
+      eyeMesh.rotation.x = -0.04;
+      headGroup.add(eyeMesh);
+
+      const lash = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.0055, 6, 12, Math.PI * 0.85), charMats.lash);
+      lash.position.set(side * 0.061, 0.02, 0.146);
+      lash.rotation.y = side * 0.24;
+      lash.rotation.z = Math.PI * 0.08;
+      headGroup.add(lash);
+
+      const brow = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.009, 0.012), charMats.hair);
+      brow.position.set(side * 0.064, 0.068, 0.142);
+      brow.rotation.y = side * 0.22;
+      brow.rotation.z = side * -0.09;
+      headGroup.add(brow);
+    });
+
+    /* Gentle serene mouth */
+    const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0055, 6, 12, Math.PI * 0.8), charMats.lip);
+    mouth.position.set(0, -0.068, 0.148);
+    mouth.rotation.z = Math.PI * 1.1;
+    mouth.rotation.x = 0.25;
+    headGroup.add(mouth);
+
+    /* Hair cap base */
+    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.178, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.59), charMats.hair);
+    hairCap.scale.set(0.95, 1.07, 1.0);
+    hairCap.position.set(0, 0.018, -0.01);
+    hairCap.rotation.x = -0.18;
+    hairCap.castShadow = true;
+    headGroup.add(hairCap);
+
+    /* Bangs (swept soft curtain locks) */
+    const bangL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), charMats.hair);
+    bangL.scale.set(1.25, 0.55, 0.7);
+    bangL.position.set(-0.075, 0.112, 0.115);
+    bangL.rotation.z = 0.35;
+    headGroup.add(bangL);
+    const bangR = bangL.clone();
+    bangR.position.x = 0.075;
+    bangR.rotation.z = -0.35;
+    headGroup.add(bangR);
+
+    /* 4 Swappable Hairstyles */
+    const hairGroups = {};
+    /* short */
+    hairGroups.short = new THREE.Group();
+    const backShort = new THREE.Mesh(new THREE.SphereGeometry(0.165, 14, 12), charMats.hair);
+    backShort.scale.set(0.96, 0.85, 0.88);
+    backShort.position.set(0, -0.015, -0.04);
+    hairGroups.short.add(backShort);
+    headGroup.add(hairGroups.short);
+
+    /* bob / soft waves */
+    hairGroups.bob = new THREE.Group();
+    const bobPts = [new THREE.Vector2(0.16, 0), new THREE.Vector2(0.20, 0.12), new THREE.Vector2(0.18, 0.25), new THREE.Vector2(0.14, 0.33)];
+    const bobBack = new THREE.Mesh(new THREE.LatheGeometry(bobPts, 14, Math.PI * 0.3, Math.PI * 1.4), charMats.hair);
+    bobBack.position.set(0, -0.21, -0.015);
+    bobBack.rotation.y = Math.PI;
+    bobBack.castShadow = true;
+    hairGroups.bob.add(bobBack);
+    headGroup.add(hairGroups.bob);
+
+    /* bun */
+    hairGroups.bun = new THREE.Group();
+    const bunBack = backShort.clone();
+    hairGroups.bun.add(bunBack);
+    const bunTop = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 12), charMats.hair);
+    bunTop.position.set(0, 0.145, -0.14);
+    bunTop.castShadow = true;
+    hairGroups.bun.add(bunTop);
+    const bunPin = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.005, 0.26, 6), matBronze);
+    bunPin.position.set(0, 0.145, -0.145);
+    bunPin.rotation.z = 1.15;
+    hairGroups.bun.add(bunPin);
+    headGroup.add(hairGroups.bun);
+
+    /* long (with gentle sway pivot!) */
+    hairGroups.long = new THREE.Group();
+    const longSway = new THREE.Group();
+    longSway.position.set(0, 0.04, -0.115);
+    const longMass = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.20, 0.46, 12), charMats.hair);
+    longMass.scale.set(1.02, 1, 0.55);
+    longMass.position.set(0, -0.23, -0.03);
+    longMass.castShadow = true;
+    longSway.add(longMass);
+    hairGroups.long.add(longSway);
+    headGroup.add(hairGroups.long);
+
+    /* Articulated Arms */
+    function makeArm(side) {
+      const shoulder = new THREE.Group();
+      shoulder.position.set(side * 0.215, 1.38, 0);
+      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.28, 10), charMats.ivoryCloth);
+      sleeve.position.y = -0.13;
+      sleeve.castShadow = true;
+      shoulder.add(sleeve);
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.26, 10), charMats.ivoryCloth);
+      forearm.position.y = -0.37;
+      shoulder.add(forearm);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), charMats.skin);
+      hand.position.y = -0.52;
+      shoulder.add(hand);
+      return { pivot: shoulder, sleeve, forearm };
+    }
+    const leftArm = makeArm(-1);
+    const rightArm = makeArm(1);
+    bodyPivot.add(leftArm.pivot, rightArm.pivot);
+
+    /* Articulated Legs + Boots */
+    function makeLeg(side) {
+      const hip = new THREE.Group();
+      hip.position.set(side * 0.095, 0.87, 0);
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.06, 0.42, 10), charMats.obsidianCloth);
+      thigh.position.y = -0.21;
+      thigh.castShadow = true;
+      hip.add(thigh);
+      const knee = new THREE.Group();
+      knee.position.y = -0.42;
+      const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.048, 0.34, 10), charMats.obsidianCloth);
+      shin.position.y = -0.17;
+      knee.add(shin);
+      const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.055, 0.14, 10), charMats.leather);
+      boot.position.y = -0.37;
+      knee.add(boot);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.065, 0.19), charMats.leather);
+      foot.position.set(0, -0.42, 0.045);
+      foot.castShadow = true;
+      knee.add(foot);
+      hip.add(knee);
+      return { hip, knee };
+    }
+    const leftLeg = makeLeg(-1);
+    const rightLeg = makeLeg(1);
+    bodyPivot.add(leftLeg.hip, rightLeg.hip);
+
+    /* 3 Distinct Outfit Attachments */
+    const outfitGroups = {};
+
+    /* 1. The Archivist (Ivory coat, belt, satchel strap & folio) */
+    outfitGroups.archivist = new THREE.Group();
+    const archSkirtPts = [new THREE.Vector2(0.27, 0.0), new THREE.Vector2(0.22, 0.28), new THREE.Vector2(0.155, 0.46)];
+    const archSkirt = new THREE.Mesh(new THREE.LatheGeometry(archSkirtPts, 16), charMats.ivoryCloth);
+    archSkirt.position.y = 0.48;
+    archSkirt.castShadow = true;
+    outfitGroups.archivist.add(archSkirt);
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.168, 0.065, 16), charMats.leather);
+    belt.position.y = 0.96;
+    outfitGroups.archivist.add(belt);
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.02), matBronze);
+    buckle.position.set(0, 0.96, 0.162);
+    outfitGroups.archivist.add(buckle);
+    const satchel = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.19, 0.08), charMats.leather);
+    satchel.position.set(0.14, 0.9, -0.17);
+    satchel.rotation.z = 0.14;
+    outfitGroups.archivist.add(satchel);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 6, 20), charMats.leather);
+    strap.position.set(0.0, 1.15, 0);
+    strap.rotation.y = Math.PI * 0.5;
+    strap.rotation.x = 0.65;
+    strap.scale.set(0.76, 1.1, 1);
+    outfitGroups.archivist.add(strap);
+    bodyPivot.add(outfitGroups.archivist);
+
+    /* 2. The Wanderer (Deep forest jacket + animated flowing gold scarf!) */
+    outfitGroups.wanderer = new THREE.Group();
+    const wHem = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.215, 0.26, 16), charMats.forestCloth);
+    wHem.position.y = 0.80;
+    wHem.castShadow = true;
+    outfitGroups.wanderer.add(wHem);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.036, 8, 18), charMats.scarf);
+    collar.position.y = 1.42;
+    collar.rotation.x = Math.PI * 0.52;
+    outfitGroups.wanderer.add(collar);
+    const scarfPivot = new THREE.Group();
+    scarfPivot.position.set(0.06, 1.40, -0.13);
+    const scarfSegs = [];
+    for (let i = 0; i < 4; i++) {
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.11 - i * 0.012, 0.18, 0.02), charMats.scarf);
+      seg.position.set(0, -0.09, 0);
+      const wrap = new THREE.Group();
+      wrap.position.set(0, i === 0 ? 0 : -0.16, 0);
+      wrap.add(seg);
+      if (i === 0) scarfPivot.add(wrap);
+      else scarfSegs[i - 1].add(wrap);
+      scarfSegs.push(wrap);
+    }
+    outfitGroups.wanderer.add(scarfPivot);
+    bodyPivot.add(outfitGroups.wanderer);
+
+    /* 3. The Phoenix (Obsidian & ivory tunic + antique-bronze wing mantle) */
+    outfitGroups.phoenix = new THREE.Group();
+    const pSkirt = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.31, 0), new THREE.Vector2(0.24, 0.30), new THREE.Vector2(0.16, 0.50)], 16), charMats.obsidianCloth);
+    pSkirt.position.y = 0.45;
+    pSkirt.castShadow = true;
+    outfitGroups.phoenix.add(pSkirt);
+    const shoulderArc = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.038, 8, 18, Math.PI * 1.15), matBronze);
+    shoulderArc.position.set(0, 1.40, -0.02);
+    shoulderArc.rotation.x = Math.PI * 0.48;
+    shoulderArc.rotation.z = -0.25;
+    outfitGroups.phoenix.add(shoulderArc);
+    const capePivot = new THREE.Group();
+    capePivot.position.set(0, 1.40, -0.14);
+    [-1, 1].forEach(side => {
+      const plume = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.72, 6), charMats.forestCloth);
+      plume.scale.set(1.2, 1, 0.18);
+      plume.position.set(side * 0.13, -0.36, -0.03);
+      plume.rotation.z = side * 0.16;
+      plume.rotation.x = Math.PI;
+      capePivot.add(plume);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.62, 0.02), matBronze);
+      trim.position.set(side * 0.17, -0.32, -0.05);
+      trim.rotation.z = side * 0.22;
+      capePivot.add(trim);
+    });
+    const crestPin = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), matBronze);
+    crestPin.position.set(0, 1.33, 0.165);
+    outfitGroups.phoenix.add(crestPin);
+    outfitGroups.phoenix.add(capePivot);
+    bodyPivot.add(outfitGroups.phoenix);
+
+    /* Character faces -Z in promenade by rotating inner bodyPivot 180 deg, OR keeping face +Z and rotating root.rotation.y! */
+    return {
+      root, bodyPivot, headGroup, torsoMesh, leftArm, rightArm, leftLeg, rightLeg,
+      hairGroups, longSway, outfitGroups, scarfSegs, capePivot
+    };
+  }
+
+  const heroChar = buildCharacter();
+  scene.add(heroChar.root);
+
+  function applyCharacterAppearance() {
+    charMats.skin.color.set(state.skin);
+    charMats.hair.color.set(state.hairColor);
+    updateEyeTexture(state.eye);
+
+    /* Silhouette scaling */
+    const isFemale = state.gender === "female";
+    heroChar.torsoMesh.scale.set(isFemale ? 0.94 : 1.08, 1.0, isFemale ? 0.94 : 1.04);
+    heroChar.leftArm.pivot.position.x = isFemale ? -0.205 : -0.232;
+    heroChar.rightArm.pivot.position.x = isFemale ? 0.205 : 0.232;
+
+    /* Outfit colors */
+    const topMat = state.outfit === "wanderer" ? charMats.forestCloth : (state.outfit === "phoenix" ? charMats.obsidianCloth : charMats.ivoryCloth);
+    heroChar.torsoMesh.material = topMat;
+    heroChar.leftArm.sleeve.material = topMat;
+    heroChar.rightArm.sleeve.material = topMat;
+    heroChar.leftArm.forearm.material = topMat;
+    heroChar.rightArm.forearm.material = topMat;
+
+    Object.keys(heroChar.outfitGroups).forEach(k => {
+      heroChar.outfitGroups[k].visible = (k === state.outfit);
+    });
+    Object.keys(heroChar.hairGroups).forEach(k => {
+      heroChar.hairGroups[k].visible = (k === state.hairStyle);
+    });
+  }
+  applyCharacterAppearance();
+
+  /* =========================================================
+     6. THREE DEDICATED AREAS IN ONE SCENE
+        - Promenade: x = 0
+        - Brass Mirror Terrace: x = -120
+        - Phoenix Sanctuary: x = +120
+     ========================================================= */
+
+  /* --- A. BRASS MIRROR TERRACE (x = -120) --- */
+  const mirrorGroup = new THREE.Group();
+  mirrorGroup.position.set(-120, 0, 0);
+  const mBase = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.75, 0.25, 28), matStone);
+  mBase.position.y = -0.12;
+  mBase.receiveShadow = true;
+  mirrorGroup.add(mBase);
+  const mRim = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.06, 8, 36), matBronze);
+  mRim.rotation.x = Math.PI * 0.5;
+  mRim.position.y = 0.01;
+  mirrorGroup.add(mRim);
+  const mArch = new THREE.Mesh(createArchGeo(4.8, 5.0, 1.85, 2.55, 0.55), matStone);
+  mArch.position.set(0, -0.05, -2.1);
+  mArch.castShadow = true;
+  mirrorGroup.add(mArch);
+  const mKeystone = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), matBronze);
+  mKeystone.position.set(0, 4.45, -1.78);
+  mirrorGroup.add(mKeystone);
+  const mFloor = new THREE.Mesh(new THREE.CircleGeometry(28, 32), matGround);
+  mFloor.rotation.x = -Math.PI * 0.5;
+  mFloor.position.y = -0.25;
+  mFloor.receiveShadow = true;
+  mirrorGroup.add(mFloor);
+  scene.add(mirrorGroup);
+
+  /* --- B. PHOENIX SANCTUARY (x = +120) --- */
+  const sanctGroup = new THREE.Group();
+  sanctGroup.position.set(120, 0, 0);
+  const sGround = new THREE.Mesh(new THREE.CircleGeometry(36, 36), matGround);
+  sGround.rotation.x = -Math.PI * 0.5;
+  sGround.position.y = -0.28;
+  sGround.receiveShadow = true;
+  sanctGroup.add(sGround);
+
+  const sanctParts = {};
+  /* 1. Foundation ring */
+  sanctParts.base = new THREE.Group();
+  const sStep1 = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 6.2, 0.35, 32), matStone);
+  sStep1.position.y = -0.1; sStep1.receiveShadow = true;
+  sanctParts.base.add(sStep1);
+  sanctGroup.add(sanctParts.base);
+
+  /* 2 & 3. Left & Right column bases */
+  sanctParts.colW = new THREE.Mesh(pillarGeo, matStone);
+  sanctParts.colW.position.set(-4.1, 2.2, 0); sanctParts.colW.castShadow = true;
+  sanctGroup.add(sanctParts.colW);
+  sanctParts.colE = new THREE.Mesh(pillarGeo, matStone);
+  sanctParts.colE.position.set(4.1, 2.2, 0); sanctParts.colE.castShadow = true;
+  sanctGroup.add(sanctParts.colE);
+
+  /* 4 & 5. Side arches */
+  sanctParts.archW = new THREE.Mesh(sideArchGeo, matStone);
+  sanctParts.archW.position.set(-4.1, 0, -2.2); sanctParts.archW.rotation.y = 0.65;
+  sanctGroup.add(sanctParts.archW);
+  sanctParts.archE = new THREE.Mesh(sideArchGeo, matStone);
+  sanctParts.archE.position.set(4.1, 0, -2.2); sanctParts.archE.rotation.y = -0.65;
+  sanctGroup.add(sanctParts.archE);
+
+  /* 6. Grand Keystone Arch */
+  sanctParts.centerArch = new THREE.Mesh(grandArchGeo, matStone);
+  sanctParts.centerArch.position.set(0, 0, -1.6); sanctParts.centerArch.castShadow = true;
+  sanctGroup.add(sanctParts.centerArch);
+
+  /* 7. Pedestal step */
+  sanctParts.step = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.4, 0.55, 24), matCurb);
+  sanctParts.step.position.y = 0.35;
+  sanctGroup.add(sanctParts.step);
+
+  /* 8. Braziers */
+  sanctParts.braziers = new THREE.Group();
+  [-2.6, 2.6].forEach(bx => {
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.22, 1.3, 12), matDarkBronze);
+    stand.position.set(bx, 0.72, 1.2);
+    sanctParts.braziers.add(stand);
+    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), matLanternGlow);
+    ember.position.set(bx, 1.48, 1.2);
+    sanctParts.braziers.add(ember);
+  });
+  const sPoint = new THREE.PointLight(0xffcb78, 1.8, 18);
+  sPoint.position.set(0, 3.2, 1.8);
+  sanctParts.braziers.add(sPoint);
+  sanctGroup.add(sanctParts.braziers);
+
+  /* 9. Bronze seal on plinth */
+  sanctParts.seal = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.9, 24), matDarkBronze);
+  sanctParts.seal.position.y = 1.0;
+  sanctGroup.add(sanctParts.seal);
+
+  /* 10. Sculpted Bronze Phoenix Body & Crest */
+  sanctParts.phoenixCore = new THREE.Group();
+  sanctParts.phoenixCore.position.set(0, 2.15, 0);
+  const pBodyPts = [new THREE.Vector2(0.05, 0), new THREE.Vector2(0.32, 0.35), new THREE.Vector2(0.42, 0.85), new THREE.Vector2(0.26, 1.35), new THREE.Vector2(0.14, 1.8), new THREE.Vector2(0.19, 2.05), new THREE.Vector2(0.02, 2.22)];
+  const pBody = new THREE.Mesh(new THREE.LatheGeometry(pBodyPts, 16), matBronze);
+  pBody.castShadow = true;
+  sanctParts.phoenixCore.add(pBody);
+  const pBeak = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.32, 6), matBronze);
+  pBeak.position.set(0, 1.98, 0.25); pBeak.rotation.x = Math.PI * 0.45;
+  sanctParts.phoenixCore.add(pBeak);
+  for (let i = 0; i < 3; i++) {
+    const crest = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.48, 5), matBronze);
+    crest.position.set(0, 2.22 - i * 0.05, -0.06 - i * 0.08);
+    crest.rotation.x = -0.55 - i * 0.25;
+    sanctParts.phoenixCore.add(crest);
+  }
+  sanctGroup.add(sanctParts.phoenixCore);
+
+  /* 11 & 12. Sweeping Bronze Wings */
+  function makeWing(side) {
+    const wg = new THREE.Group();
+    wg.position.set(side * 0.28, 3.15, -0.05);
+    for (let i = 0; i < 6; i++) {
+      const len = 1.45 + i * 0.36;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(len, 0.26 - i * 0.022, 0.08), matBronze);
+      blade.position.set(side * (len * 0.5), i * 0.32 - 0.15, -i * 0.04);
+      blade.rotation.z = side * (0.28 + i * 0.11);
+      blade.castShadow = true;
+      wg.add(blade);
+    }
+    return wg;
+  }
+  sanctParts.wingInner = new THREE.Group();
+  sanctParts.wingInner.add(makeWing(-1));
+  sanctParts.wingOuter = new THREE.Group();
+  sanctParts.wingOuter.add(makeWing(1));
+  sanctGroup.add(sanctParts.wingInner, sanctParts.wingOuter);
+
+  /* 13. Tail Ribbons */
+  sanctParts.tail = new THREE.Group();
+  [-0.35, 0, 0.35].forEach((ox, idx) => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(ox * 0.4, 2.35, -0.15),
+      new THREE.Vector3(ox, 1.5, -0.55),
+      new THREE.Vector3(ox * 1.6, 0.85, -1.15)
+    ]);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.045, 6, false), matBronze);
+    sanctParts.tail.add(tube);
+  });
+  sanctGroup.add(sanctParts.tail);
+
+  /* 14. Orbiting Lantern Ring */
+  sanctParts.lanternRing = new THREE.Group();
+  sanctParts.lanternRing.position.set(0, 3.6, 0);
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), matLanternGlow);
+    orb.position.set(Math.cos(a) * 5.2, Math.sin(a * 2) * 0.4, Math.sin(a) * 5.2);
+    sanctParts.lanternRing.add(orb);
+  }
+  sanctGroup.add(sanctParts.lanternRing);
+
+  scene.add(sanctGroup);
+
+  function updateSanctuaryBuild() {
+    const n = state.discovered.length;
+    sanctParts.base.visible = true;
+    sanctParts.colW.visible = n >= 1;
+    sanctParts.colE.visible = n >= 2;
+    sanctParts.archW.visible = n >= 3;
+    sanctParts.archE.visible = n >= 4;
+    sanctParts.centerArch.visible = n >= 5;
+    sanctParts.step.visible = n >= 6;
+    sanctParts.braziers.visible = n >= 8;
+    sanctParts.seal.visible = n >= 9;
+    sanctParts.phoenixCore.visible = n >= 10;
+    sanctParts.wingInner.visible = n >= 11;
+    sanctParts.wingOuter.visible = n >= 12;
+    sanctParts.tail.visible = n >= 14;
+    sanctParts.lanternRing.visible = n >= 18;
+
+    const stage = Math.min(12, Math.ceil((n / Math.max(1, FACTS.length)) * 12));
+    document.getElementById("sanctuary-fill").style.width = `${Math.min(100, (n / Math.max(1, FACTS.length)) * 100)}%`;
+    document.getElementById("sanctuary-stage").textContent = `Stage ${stage} of 12`;
+    document.getElementById("sanctuary-count").textContent = `${n} / ${FACTS.length} Fragments`;
+
+    const quotes = [
+      "“Gather fragments along the arches to raise what endures.”",
+      "“Every arch begins with one steady stone placed in trust.”",
+      "“From quiet understanding, strength takes lasting shape.”",
+      "“Every ending is an invitation to rebuild something truer.”"
+    ];
+    const qi = n === 0 ? 0 : (n < 6 ? 1 : (n < 12 ? 2 : 3));
+    document.getElementById("sanctuary-quote").textContent = quotes[qi];
+  }
+
+  /* --- C. PROMENADE SEGMENTS (CURATED MODULAR GENERATION) --- */
+  const SEG_LEN = 11.0;
+  const SEG_COUNT = 12;
+  const LANES = [-2.4, 0, 2.4];
+  const segments = [];
+  let activeBiomeIdx = 0;
+  let segSeq = 0;
+  let branchChoices = { left: 1, right: 2 };
+
+  function makeFragmentMesh() {
+    const g = new THREE.Group();
+    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), matBronze);
+    core.castShadow = true;
+    g.add(core);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.032, 6, 24), matBronze);
+    g.add(ring);
+    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0.72, depthWrite: false }));
+    spr.scale.set(2.1, 2.1, 1);
+    g.add(spr);
+    g.userData = { core, ring };
+    return g;
+  }
+
+  function makeSegment(index) {
+    const group = new THREE.Group();
+
+    const road = new THREE.Mesh(roadGeo, matStone);
+    road.receiveShadow = true;
+    group.add(road);
+
+    const gLeft = new THREE.Mesh(sideGroundGeo, matGround);
+    gLeft.position.set(-29.8, -0.14, 0);
+    gLeft.receiveShadow = true;
+    group.add(gLeft);
+
+    const gRight = new THREE.Mesh(sideGroundGeo, matGround);
+    gRight.position.set(29.8, -0.14, 0);
+    gRight.receiveShadow = true;
+    group.add(gRight);
+
+    const cL = new THREE.Mesh(curbGeo, matCurb); cL.position.set(-3.95, 0.14, 0); cL.receiveShadow = true;
+    const cR = new THREE.Mesh(curbGeo, matCurb); cR.position.set(3.95, 0.14, 0); cR.receiveShadow = true;
+    group.add(cL, cR);
+
+    /* Side colonnade / trees (toggleable per curated pattern) */
+    const grandArch = new THREE.Mesh(grandArchGeo, matStone);
+    grandArch.position.set(0, 0, -1.5);
+    grandArch.castShadow = true;
+    group.add(grandArch);
+
+    const tripleBranch = new THREE.Group();
+    [-2.4, 0, 2.4].forEach((bx, bi) => {
+      const ba = new THREE.Mesh(branchArchGeo, matStone);
+      ba.position.set(bx, 0, -1.5);
+      tripleBranch.add(ba);
+      const bulb = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), bi === 1 ? matBronze : matLanternGlow);
+      bulb.position.set(bx, 4.15, -1.1);
+      tripleBranch.add(bulb);
+    });
+    group.add(tripleBranch);
+
+    const foliage = new THREE.Group();
+    [-6.2, 6.2, -9.8, 9.8].forEach((tx, idx) => {
+      const tGroup = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.2, 7), matTrunk);
+      trunk.position.y = 1.0;
+      tGroup.add(trunk);
+      const isCypress = idx % 2 === 0;
+      const crown = new THREE.Mesh(isCypress ? cypressGeo : oliveCrownGeo, matTree);
+      crown.position.y = isCypress ? 3.5 : 2.9;
+      crown.castShadow = true;
+      tGroup.add(crown);
+      tGroup.position.set(tx, -0.1, (idx - 1.5) * 2.1);
+      foliage.add(tGroup);
+    });
+    group.add(foliage);
+
+    /* Side glowing bronze lanterns */
+    const lanterns = new THREE.Group();
+    [-4.05, 4.05].forEach(lx => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.55, 6), matDarkBronze);
+      post.position.set(lx, 0.9, 1.5);
+      lanterns.add(post);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), matLanternGlow);
+      orb.position.set(lx, 1.75, 1.5);
+      lanterns.add(orb);
+    });
+    group.add(lanterns);
+
+    /* Knowledge fragment pickup */
+    const fragment = makeFragmentMesh();
+    fragment.position.set(0, 1.35, -2.5);
+    group.add(fragment);
+
+    const seg = {
+      group, grandArch, tripleBranch, foliage, lanterns, fragment,
+      z: -index * SEG_LEN,
+      isBranch: false,
+      branchTriggered: false,
+      hasFragment: false,
+      fragCollected: false,
+      fragLane: 1
+    };
+    group.position.z = seg.z;
+    scene.add(group);
+    return seg;
+  }
+
+  function populateSegment(seg, seqIdx) {
+    seg.branchTriggered = false;
+    seg.fragCollected = false;
+
+    const isBranch = (seqIdx > 2 && seqIdx % 6 === 0);
+    seg.isBranch = isBranch;
+    seg.tripleBranch.visible = isBranch;
+    seg.grandArch.visible = !isBranch && (seqIdx % 2 === 0);
+    seg.lanterns.visible = isBranch || rand() > 0.35;
+
+    /* Foliage gentle variation */
+    seg.foliage.children.forEach((child, i) => {
+      child.visible = rand() > 0.15;
+      const s = 0.82 + rand() * 0.45;
+      child.scale.set(s, s, s);
+    });
+
+    /* Spawn curated discovery fragment every 2-3 segments */
+    const spawnFrag = !isBranch && seqIdx > 1 && (seqIdx % 2 === 1);
+    seg.hasFragment = spawnFrag;
+    seg.fragment.visible = spawnFrag;
+    if (spawnFrag) {
+      const laneIdx = Math.floor(rand() * 3);
+      seg.fragLane = laneIdx;
+      seg.fragment.position.set(LANES[laneIdx], rand() > 0.65 ? 2.1 : 1.35, 0);
+    }
+  }
+
+  for (let i = 0; i < SEG_COUNT; i++) {
+    const seg = makeSegment(i);
+    populateSegment(seg, segSeq++);
+    segments.push(seg);
+  }
+
+  /* Drifting Golden Dust Motes / Fireflies */
+  const moteCount = 90;
+  const motePos = new Float32Array(moteCount * 3);
+  for (let i = 0; i < moteCount; i++) {
+    motePos[i * 3] = (Math.random() - 0.5) * 26;
+    motePos[i * 3 + 1] = 0.8 + Math.random() * 5.8;
+    motePos[i * 3 + 2] = -Math.random() * 80 + 10;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+  const motePoints = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: glowTex, size: 0.48, transparent: true, opacity: 0.72, depthWrite: false }));
+  scene.add(motePoints);
+
+  /* Smooth Biome Blending */
+  const biomeCur = {
+    fog: new THREE.Color(BIOMES[0].fog),
+    ground: new THREE.Color(BIOMES[0].ground),
+    stone: new THREE.Color(BIOMES[0].stone),
+    curb: new THREE.Color(BIOMES[0].curb),
+    tree: new THREE.Color(BIOMES[0].tree),
+    sun: new THREE.Color(BIOMES[0].sunColor),
+    hemiSky: new THREE.Color(BIOMES[0].hemiSky),
+    hemiGround: new THREE.Color(BIOMES[0].hemiGround)
+  };
+
+  function setBiome(idx) {
+    activeBiomeIdx = idx % BIOMES.length;
+    const b = BIOMES[activeBiomeIdx];
+    scene.background = makeSkyTexture(b.sky, b.horizon);
+    audio.setChord(activeBiomeIdx);
+    const others = [0, 1, 2].filter(i => i !== activeBiomeIdx);
+    branchChoices = { left: others[0], right: others[1] };
+    document.getElementById("cue-left").textContent = "← " + BIOMES[branchChoices.left].name;
+    document.getElementById("cue-right").textContent = BIOMES[branchChoices.right].name + " →";
+
+    const banner = document.getElementById("biome-banner");
+    document.getElementById("biome-kicker").textContent = b.kicker;
+    document.getElementById("biome-name").textContent = b.name;
+    banner.classList.add("show");
+    clearTimeout(banner._t);
+    banner._t = setTimeout(() => banner.classList.remove("show"), 3200);
+  }
+
+  /* =========================================================
+     7. GAME MODES, CONTROLS & DISCOVERY LOGIC
+     ========================================================= */
+  let mode = "title"; // "title" | "mirror" | "play" | "sanctuary"
+  let paused = false;
+  let currentLane = 1; // 0=left, 1=center, 2=right
+  let charX = 0;
+  let jumpY = 0;
+  let jumpVel = 0;
+  let restCamTimer = 0;
+  let walkTime = 0;
+  let lastStepSign = 1;
+  let orbitAngle = 0;
+  let targetOrbit = 0;
+  let mirrorZoomFace = false;
+  let activeFact = null;
+  let distRun = 0;
+
+  const ui = {
+    title: document.getElementById("title-screen"),
+    mirror: document.getElementById("mirror-panel"),
+    playHud: document.getElementById("play-hud"),
+    sanctHud: document.getElementById("sanctuary-hud"),
+    branchCue: document.getElementById("branch-cue"),
+    toast: document.getElementById("discovery-toast"),
+    factModal: document.getElementById("fact-modal"),
+    atlasModal: document.getElementById("atlas-modal"),
+    btnMirror: document.getElementById("btn-mode-mirror"),
+    btnSanct: document.getElementById("btn-mode-sanctuary"),
+    btnPace: document.getElementById("btn-pace"),
+    btnLang: document.getElementById("btn-lang"),
+    btnSound: document.getElementById("btn-sound")
+  };
+
+  function setMode(next) {
+    mode = next;
+    paused = false;
+    ui.title.classList.toggle("hidden", next !== "title");
+    ui.mirror.classList.toggle("hidden", next !== "mirror");
+    ui.playHud.classList.toggle("hidden", next !== "play");
+    ui.sanctHud.classList.toggle("hidden", next !== "sanctuary");
+    ui.btnMirror.classList.toggle("active", next === "mirror");
+    ui.btnSanct.classList.toggle("active", next === "sanctuary");
+
+    if (next === "mirror") {
+      heroChar.root.position.set(-120, 0, 0);
+      heroChar.root.rotation.y = 0; // face camera (+Z)
+      heroChar.bodyPivot.rotation.set(0, 0, 0);
+      targetOrbit = 0;
+      orbitAngle = 0;
+      sunLight.position.set(-112, 14, 10);
+      sunLight.target.position.set(-120, 1.1, 0);
+    } else if (next === "sanctuary") {
+      updateSanctuaryBuild();
+      heroChar.root.position.set(120, 0.25, 4.4);
+      heroChar.root.rotation.y = Math.PI; // admire monument
+      heroChar.bodyPivot.rotation.set(0, 0, 0);
+      targetOrbit = 0.28;
+      orbitAngle = 0.28;
+      sunLight.position.set(134, 18, 12);
+      sunLight.target.position.set(120, 2.0, -0.5);
+    } else {
+      heroChar.root.position.set(charX, jumpY, 0);
+      heroChar.root.rotation.y = Math.PI; // third-person behind character looking down -Z!
+      sunLight.position.set(14, 24, 12);
+      sunLight.target.position.set(0, 0, -14);
+      if (next === "play") setBiome(activeBiomeIdx);
+    }
+  }
+
+  function updateStatsHUD() {
+    document.getElementById("hud-found").textContent = state.discovered.length;
+    document.getElementById("hud-total").textContent = FACTS.length;
+    document.getElementById("hud-dist").textContent = Math.floor(state.distance + distRun);
+    ui.btnPace.textContent = state.pace === "run" ? "Run" : "Stroll";
+    ui.btnLang.textContent = state.lang.toUpperCase();
+    updateSanctuaryBuild();
+  }
+
+  function pickNextFact() {
+    const undiscovered = FACTS.filter(f => !state.discovered.includes(f.id));
+    if (undiscovered.length > 0) {
+      return undiscovered[Math.floor(Math.random() * undiscovered.length)];
+    }
+    return FACTS[Math.floor(Math.random() * FACTS.length)];
+  }
+
+  function showDiscoveryToast(fact) {
+    activeFact = fact;
+    document.getElementById("toast-kicker").textContent = fact.domain.toUpperCase() + " · FRAGMENT";
+    document.getElementById("toast-title").textContent = fact.title;
+    ui.toast.classList.add("show");
+    clearTimeout(ui.toast._t);
+    ui.toast._t = setTimeout(() => ui.toast.classList.remove("show"), 5600);
+  }
+
+  function openFactModal(fact) {
+    if (!fact) return;
+    activeFact = fact;
+    paused = true;
+    ui.toast.classList.remove("show");
+    document.getElementById("fact-domain").textContent = fact.domain.toUpperCase();
+    document.getElementById("fact-title").textContent = fact.title;
+    document.getElementById("fact-text").textContent = state.lang === "id" ? fact.text_id : fact.text_en;
+    document.getElementById("fact-relic").textContent = "Sanctuary piece unlocked: " + (fact.relic || "Stone & Light");
+    document.getElementById("fact-lang-toggle").textContent = state.lang === "id" ? "Switch to English" : "Bahasa Indonesia";
+    ui.factModal.classList.add("open");
+  }
+
+  function closeFactModal() {
+    ui.factModal.classList.remove("open");
+    paused = false;
+  }
+
+  function openAtlasModal() {
+    paused = true;
+    const grid = document.getElementById("atlas-grid");
+    grid.innerHTML = "";
+    FACTS.forEach(f => {
+      const unlocked = state.discovered.includes(f.id);
+      const item = document.createElement("div");
+      item.className = "atlas-item" + (unlocked ? "" : " locked");
+      item.innerHTML = `<div class="atlas-item-top"><span>${f.domain}</span><span>${unlocked ? "✦ Discovered" : "Undiscovered"}</span></div><div class="atlas-item-title">${unlocked ? f.title : "??? — Walk the arches"}</div>`;
+      if (unlocked) {
+        item.addEventListener("click", () => {
+          ui.atlasModal.classList.remove("open");
+          openFactModal(f);
+        });
+      }
+      grid.appendChild(item);
+    });
+    document.getElementById("key-msg").textContent = "";
+    ui.atlasModal.classList.add("open");
+  }
+
+  function shiftLane(dir) {
+    if (mode !== "play" || paused) return;
+    currentLane = Math.max(0, Math.min(2, currentLane + dir));
+  }
+
+  function triggerJump() {
+    if (mode !== "play" || paused) return;
+    if (jumpY <= 0.02) {
+      jumpVel = 5.4;
+      audio.chime(392, 0.45, 0.03);
+    }
+  }
+
+  /* =========================================================
+     8. UI EVENT WIRING
+     ========================================================= */
+  document.getElementById("btn-start-play").addEventListener("click", () => setMode("play"));
+  document.getElementById("btn-start-mirror").addEventListener("click", () => setMode("mirror"));
+  document.getElementById("btn-start-sanctuary").addEventListener("click", () => setMode("sanctuary"));
+  document.getElementById("btn-mirror-play").addEventListener("click", () => setMode("play"));
+  document.getElementById("btn-sanctuary-play").addEventListener("click", () => setMode("play"));
+  document.getElementById("btn-sanctuary-atlas").addEventListener("click", openAtlasModal);
+  document.getElementById("btn-atlas").addEventListener("click", openAtlasModal);
+
+  ui.btnMirror.addEventListener("click", () => setMode(mode === "mirror" ? "play" : "mirror"));
+  ui.btnSanct.addEventListener("click", () => setMode(mode === "sanctuary" ? "play" : "sanctuary"));
+
+  ui.btnPace.addEventListener("click", () => {
+    state.pace = state.pace === "stroll" ? "run" : "stroll";
+    saveState();
+    updateStatsHUD();
+  });
+
+  ui.btnLang.addEventListener("click", () => {
+    state.lang = state.lang === "id" ? "en" : "id";
+    saveState();
+    updateStatsHUD();
+  });
+
+  ui.btnSound.addEventListener("click", () => {
+    const on = audio.toggle();
+    ui.btnSound.textContent = on ? "Sound: On" : "Sound: Off";
+  });
+
+  document.getElementById("btn-mirror-zoom").addEventListener("click", (e) => {
+    mirrorZoomFace = !mirrorZoomFace;
+    e.target.textContent = mirrorZoomFace ? "Full" : "Face";
+  });
+
+  document.getElementById("ctrl-left").addEventListener("click", () => shiftLane(-1));
+  document.getElementById("ctrl-right").addEventListener("click", () => shiftLane(1));
+  document.getElementById("ctrl-jump").addEventListener("click", triggerJump);
+  ui.toast.addEventListener("click", () => openFactModal(activeFact));
+  document.getElementById("fact-close").addEventListener("click", closeFactModal);
+  document.getElementById("fact-continue").addEventListener("click", closeFactModal);
+  document.getElementById("fact-lang-toggle").addEventListener("click", () => {
+    state.lang = state.lang === "id" ? "en" : "id";
+    saveState();
+    updateStatsHUD();
+    if (activeFact) openFactModal(activeFact);
+  });
+  document.getElementById("atlas-close").addEventListener("click", () => {
+    ui.atlasModal.classList.remove("open");
+    paused = false;
+  });
+
+  /* Atlas Key Export / Import */
+  document.getElementById("btn-export-key").addEventListener("click", () => {
+    const box = document.getElementById("save-code-box");
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    box.value = code;
+    box.select();
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    document.getElementById("key-msg").textContent = "Key generated & copied. Save it safely!";
+  });
+
+  document.getElementById("btn-import-key").addEventListener("click", () => {
+    const raw = document.getElementById("save-code-box").value.trim();
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if (parsed && Array.isArray(parsed.discovered)) {
+        state = Object.assign({}, DEFAULT_STATE, parsed);
+        saveState();
+        applyCharacterAppearance();
+        syncMirrorUI();
+        updateStatsHUD();
+        document.getElementById("key-msg").textContent = "Atlas progress restored!";
+      }
+    } catch (e) {
+      document.getElementById("key-msg").textContent = "Invalid Atlas Key. Please check the text.";
+    }
+  });
+
+  /* Mirror Swatches & Segment Controls */
+  function buildSwatches(containerId, list, key, autoZoom) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = "";
+    list.forEach(hex => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.style.background = hex;
+      b.dataset.val = hex;
+      b.addEventListener("click", () => {
+        state[key] = hex;
+        saveState();
+        applyCharacterAppearance();
+        syncMirrorUI();
+        if (autoZoom) {
+          mirrorZoomFace = true;
+          document.getElementById("btn-mirror-zoom").textContent = "Full";
+        }
+      });
+      el.appendChild(b);
+    });
+  }
+  buildSwatches("opt-skin", SKIN_SWATCHES, "skin", true);
+  buildSwatches("opt-eye", EYE_SWATCHES, "eye", true);
+  buildSwatches("opt-hair-color", HAIR_SWATCHES, "hairColor", true);
+
+  function bindSeg(containerId, key, zoomFace) {
+    document.querySelectorAll(`#${containerId} .seg-btn`).forEach(btn => {
+      btn.addEventListener("click", () => {
+        state[key] = btn.dataset.val;
+        saveState();
+        applyCharacterAppearance();
+        syncMirrorUI();
+        mirrorZoomFace = zoomFace;
+        document.getElementById("btn-mirror-zoom").textContent = zoomFace ? "Full" : "Face";
+      });
+    });
+  }
+  bindSeg("opt-gender", "gender", false);
+  bindSeg("opt-outfit", "outfit", false);
+  bindSeg("opt-hair-style", "hairStyle", true);
+
+  function syncMirrorUI() {
+    const match = (id, val) => {
+      document.querySelectorAll(`#${id} button`).forEach(b => {
+        b.classList.toggle("active", b.dataset.val === val);
+      });
+    };
+    match("opt-gender", state.gender);
+    match("opt-outfit", state.outfit);
+    match("opt-hair-style", state.hairStyle);
+    match("opt-skin", state.skin);
+    match("opt-eye", state.eye);
+    match("opt-hair-color", state.hairColor);
+  }
+  syncMirrorUI();
+
+  /* Keyboard Controls */
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") shiftLane(-1);
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") shiftLane(1);
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
+      if (mode === "play" && !paused) { e.preventDefault(); triggerJump(); }
+    }
+    if (e.key === "Escape") {
+      closeFactModal();
+      ui.atlasModal.classList.remove("open");
+    }
+  });
+
+  /* Touch / Pointer Drag & Swipe */
+  let ptrDown = false, ptrX = 0, ptrY = 0, swipeDone = false;
+  canvas.addEventListener("pointerdown", (e) => {
+    ptrDown = true; ptrX = e.clientX; ptrY = e.clientY; swipeDone = false;
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!ptrDown) return;
+    const dx = e.clientX - ptrX;
+    const dy = e.clientY - ptrY;
+    if (mode === "mirror" || mode === "sanctuary") {
+      targetOrbit -= dx * 0.008;
+      ptrX = e.clientX;
+    } else if (mode === "play" && !swipeDone) {
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
+        shiftLane(dx > 0 ? 1 : -1);
+        swipeDone = true;
+      } else if (dy < -30) {
+        triggerJump();
+        swipeDone = true;
+      }
+    }
+  });
+  window.addEventListener("pointerup", () => { ptrDown = false; });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); });
+
+  /* =========================================================
+     9. MAIN ANIMATION LOOP
+     ========================================================= */
+  const clock = new THREE.Clock();
+  updateStatsHUD();
+  setMode("title");
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+
+    /* Smooth biome color blending */
+    const b = BIOMES[activeBiomeIdx];
+    biomeCur.fog.lerp(new THREE.Color(b.fog), dt * 1.4);
+    fog.color.copy(biomeCur.fog);
+    fog.density += (b.fogDensity - fog.density) * dt * 1.4;
+    biomeCur.ground.lerp(new THREE.Color(b.ground), dt * 1.2); matGround.color.copy(biomeCur.ground);
+    biomeCur.stone.lerp(new THREE.Color(b.stone), dt * 1.2); matStone.color.copy(biomeCur.stone);
+    biomeCur.curb.lerp(new THREE.Color(b.curb), dt * 1.2); matCurb.color.copy(biomeCur.curb);
+    biomeCur.tree.lerp(new THREE.Color(b.tree), dt * 1.2); matTree.color.copy(biomeCur.tree);
+    biomeCur.sun.lerp(new THREE.Color(b.sunColor), dt * 1.2); sunLight.color.copy(biomeCur.sun);
+    sunLight.intensity += (b.sunInt - sunLight.intensity) * dt * 1.2;
+    biomeCur.hemiSky.lerp(new THREE.Color(b.hemiSky), dt * 1.2); hemiLight.color.copy(biomeCur.hemiSky);
+    biomeCur.hemiGround.lerp(new THREE.Color(b.hemiGround), dt * 1.2); hemiLight.groundColor.copy(biomeCur.hemiGround);
+
+    /* Dust mote drift */
+    const mp = moteGeo.attributes.position.array;
+    for (let i = 0; i < moteCount; i++) {
+      mp[i * 3 + 1] += Math.sin(t + i) * 0.0025;
+      if (mode === "play" && !paused) {
+        mp[i * 3 + 2] += dt * (state.pace === "run" ? 8.5 : 4.2);
+        if (mp[i * 3 + 2] > 12) mp[i * 3 + 2] = -75;
+      }
+    }
+    moteGeo.attributes.position.needsUpdate = true;
+
+    if (mode === "mirror") {
+      orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 8);
+      const dist = mirrorZoomFace ? 1.12 : 3.2;
+      const targetY = mirrorZoomFace ? 1.62 : 1.05;
+      const cx = -120 + Math.sin(orbitAngle) * dist;
+      const cz = Math.cos(orbitAngle) * dist;
+      camera.position.lerp(new THREE.Vector3(cx, targetY + (mirrorZoomFace ? 0.04 : 0.35), cz), Math.min(1, dt * 6));
+      camera.lookAt(-120, mirrorZoomFace ? 1.62 : 1.02, 0);
+
+      /* Gentle idle breathing */
+      heroChar.bodyPivot.position.y = Math.sin(t * 1.8) * 0.012;
+      heroChar.leftArm.pivot.rotation.x = 0.03 + Math.sin(t * 1.2) * 0.025;
+      heroChar.rightArm.pivot.rotation.x = -0.03 - Math.sin(t * 1.2) * 0.025;
+      heroChar.leftLeg.hip.rotation.x *= 0.85;
+      heroChar.rightLeg.hip.rotation.x *= 0.85;
+      heroChar.leftLeg.knee.rotation.x *= 0.85;
+      heroChar.rightLeg.knee.rotation.x *= 0.85;
+      heroChar.scarfSegs.forEach((sg, i) => { sg.rotation.x = 0.1 + Math.sin(t * 2 + i) * 0.06; });
+      heroChar.longSway.rotation.x = 0.05 + Math.sin(t * 1.6) * 0.03;
+      heroChar.capePivot.rotation.x = 0.05 + Math.sin(t * 1.4) * 0.03;
+    } else if (mode === "sanctuary") {
+      orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 6);
+      const dist = 12.2;
+      const cx = 120 + Math.sin(orbitAngle) * dist;
+      const cz = Math.cos(orbitAngle) * dist;
+      camera.position.lerp(new THREE.Vector3(cx, 4.4, cz), Math.min(1, dt * 5));
+      camera.lookAt(120, 2.55, -0.3);
+      sanctParts.lanternRing.rotation.y += dt * 0.25;
+      heroChar.bodyPivot.position.y = Math.sin(t * 1.5) * 0.01;
+    } else {
+      /* Title or Play promenade */
+      const isRunning = (mode === "play" && !paused);
+      const speed = isRunning ? (state.pace === "run" ? 9.6 : 5.4) : 2.1;
+      const swayFreq = isRunning ? (state.pace === "run" ? 8.2 : 5.2) : 2.6;
+
+      if (!paused) {
+        walkTime += dt * swayFreq;
+        const stepSign = Math.sin(walkTime) >= 0 ? 1 : -1;
+        if (isRunning && jumpY <= 0.02 && stepSign !== lastStepSign) {
+          audio.playStep();
+          lastStepSign = stepSign;
+        }
+        if (isRunning) {
+          distRun += dt * speed;
+          if (Math.floor(distRun) % 5 === 0) {
+            document.getElementById("hud-dist").textContent = Math.floor(state.distance + distRun);
+          }
+        }
+      }
+
+      /* Smooth horizontal lane glide & jump */
+      const targetX = mode === "play" ? LANES[currentLane] : 0;
+      const dx = targetX - charX;
+      charX += dx * Math.min(1, dt * 7.5);
+      if (jumpY > 0 || jumpVel !== 0) {
+        jumpY += jumpVel * dt;
+        jumpVel -= 14.2 * dt;
+        if (jumpY <= 0) { jumpY = 0; jumpVel = 0; }
+      }
+      heroChar.root.position.set(charX, jumpY, 0);
+      heroChar.root.rotation.z = -dx * 0.06;
+      heroChar.bodyPivot.position.y = jumpY > 0 ? 0 : Math.abs(Math.sin(walkTime)) * 0.055;
+
+      const stride = jumpY > 0 ? 0.2 : (state.pace === "run" ? 0.65 : 0.42);
+      const legA = Math.sin(walkTime) * stride;
+      heroChar.leftLeg.hip.rotation.x = legA;
+      heroChar.rightLeg.hip.rotation.x = -legA;
+      heroChar.leftLeg.knee.rotation.x = Math.max(0, -legA * 0.85);
+      heroChar.rightLeg.knee.rotation.x = Math.max(0, legA * 0.85);
+      heroChar.leftArm.pivot.rotation.x = -legA * 0.72;
+      heroChar.rightArm.pivot.rotation.x = legA * 0.72;
+      heroChar.scarfSegs.forEach((sg, i) => {
+        sg.rotation.x = 0.28 + (state.pace === "run" ? 0.35 : 0.14) + Math.sin(walkTime * 1.4 - i * 0.8) * 0.16;
+      });
+      heroChar.longSway.rotation.x = 0.16 + (state.pace === "run" ? 0.18 : 0.06) + Math.sin(walkTime) * 0.08;
+      heroChar.capePivot.rotation.x = 0.18 + (state.pace === "run" ? 0.22 : 0.08) + Math.sin(walkTime * 0.9) * 0.06;
+
+      /* Advance promenade segments */
+      let branchNear = false;
+      if (!paused) {
+        let minZ = Infinity;
+        segments.forEach(s => { if (s.z < minZ) minZ = s.z; });
+        segments.forEach(s => {
+          s.z += speed * dt;
+          if (s.z > 13.5) {
+            s.z = minZ - SEG_LEN;
+            minZ = s.z;
+            populateSegment(s, segSeq++);
+          }
+          s.group.position.z = s.z;
+
+          if (s.hasFragment && !s.fragCollected) {
+            s.fragment.userData.core.rotation.y += dt * 1.4;
+            s.fragment.userData.ring.rotation.x += dt * 1.1;
+            s.fragment.userData.ring.rotation.y -= dt * 0.7;
+            if (isRunning && Math.abs(s.z) < 1.15 && Math.abs(LANES[s.fragLane] - charX) < 1.05) {
+              s.fragCollected = true;
+              s.fragment.visible = false;
+              const fact = pickNextFact();
+              if (!state.discovered.includes(fact.id)) {
+                state.discovered.push(fact.id);
+              }
+              state.distance += distRun;
+              distRun = 0;
+              saveState();
+              updateStatsHUD();
+              audio.playDiscovery();
+              showDiscoveryToast(fact);
+            }
+          }
+
+          if (s.isBranch && s.z < -2 && s.z > -38) branchNear = true;
+          if (s.isBranch && !s.branchTriggered && s.z >= -0.6 && isRunning) {
+            s.branchTriggered = true;
+            audio.playArchPass();
+            if (currentLane === 0) setBiome(branchChoices.left);
+            else if (currentLane === 2) setBiome(branchChoices.right);
+            else {
+              /* Center arch = Rest Arch! Softly swing camera toward front/side to admire eyes & face */
+              restCamTimer = 4.2;
+            }
+          }
+        });
+      }
+      ui.branchCue.classList.toggle("show", mode === "play" && branchNear && !paused);
+
+      /* Dynamic Camera (smooth swing during Rest Arch!) */
+      if (mode === "title") {
+        camera.position.lerp(new THREE.Vector3(Math.sin(t * 0.25) * 1.6, 3.05, 7.6), Math.min(1, dt * 3));
+        camera.lookAt(0, 1.55, -14);
+      } else if (restCamTimer > 0) {
+        restCamTimer -= dt;
+        const swing = Math.sin(Math.min(1, (4.2 - restCamTimer) / 1.1) * Math.PI * 0.5);
+        const sideX = charX + 2.25 * swing;
+        const camZ = 4.2 - 6.9 * swing;
+        camera.position.lerp(new THREE.Vector3(sideX, 1.85, camZ), Math.min(1, dt * 3.5));
+        camera.lookAt(charX, 1.55, 0);
+      } else {
+        camera.position.lerp(new THREE.Vector3(charX * 0.65, 2.75, 5.45), Math.min(1, dt * 4.5));
+        camera.lookAt(charX * 0.45, 1.48, -8);
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
