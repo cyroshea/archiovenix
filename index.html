@@ -785,13 +785,28 @@ button {
   font-style: italic;
 }
 
+/* Secret Portal Emblem (Arch x Phoenix) */
+
 .manifesto-emblem {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-top: 28px;
+  margin-top: 24px;
+  padding: 10px 16px;
   color: #E1CEA0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  border-radius: 999px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.manifesto-emblem:focus-visible {
+  outline: 1px solid rgba(225, 206, 160, 0.72);
+  outline-offset: 6px;
 }
 
 .manifesto-emblem::before,
@@ -806,6 +821,23 @@ button {
   display: block;
   width: 56px;
   height: 38px;
+}
+
+/* Smooth transition veil when entering The Fifth Arch */
+
+.portal-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(197, 170, 112, 0.2) 0%, #0B2017 72%);
+  transition: opacity 0.42s ease;
+}
+
+.portal-veil.active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* FOOTER */
@@ -1718,9 +1750,14 @@ button {
     Become unmistakably yours.
   </p>
 
-  <!-- Minimalist Arch × Phoenix emblem -->
-  <div class="manifesto-emblem" aria-hidden="true">
-    <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Arch × Phoenix emblem (secret portal: 5 taps) -->
+  <div
+    class="manifesto-emblem"
+    id="phoenix-portal"
+    role="button"
+    tabindex="0"
+    aria-label="Arch and Phoenix emblem">
+    <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M14 40V22C14 12.059 22.059 4 32 4C41.941 4 50 12.059 50 22V40" stroke="currentColor" stroke-width="1.2"/>
       <path d="M8 40H56" stroke="currentColor" stroke-width="1"/>
       <path d="M32 37V15" stroke="currentColor" stroke-width="1.1"/>
@@ -1770,6 +1807,8 @@ button {
 
 </footer>
 
+<div class="portal-veil" id="portal-veil" aria-hidden="true"></div>
+
 <!-- JAVASCRIPT -->
 
 <script>
@@ -1778,6 +1817,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const navigation = document.querySelector("#primary-navigation");
   const header = document.querySelector(".header");
   const year = document.querySelector("#year");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (year) {
     year.textContent = new Date().getFullYear();
@@ -1831,7 +1871,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Gentle editorial reveal */
   const revealItems = document.querySelectorAll(".reveal");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealItems.length) {
     const observer = new IntersectionObserver(
@@ -1853,6 +1892,63 @@ document.addEventListener("DOMContentLoaded", function () {
     revealItems.forEach(function (el) {
       el.classList.add("is-visible");
     });
+  }
+
+  /* Secret Easter Egg: 5 taps on the Arch × Phoenix emblem opens The Fifth Arch */
+  const portal = document.getElementById("phoenix-portal");
+  const portalVeil = document.getElementById("portal-veil");
+
+  if (portal) {
+    let taps = 0;
+    let triggered = false;
+    let resetTimer = null;
+    let redirectTimer = null;
+
+    function resetPortal() {
+      clearTimeout(resetTimer);
+      clearTimeout(redirectTimer);
+      taps = 0;
+      triggered = false;
+      portal.style.transform = "";
+      portal.style.filter = "";
+      if (portalVeil) {
+        portalVeil.classList.remove("active");
+      }
+    }
+
+    function handlePortalTap() {
+      if (triggered) return;
+      taps += 1;
+      clearTimeout(resetTimer);
+
+      portal.style.transform = "scale(" + (1 + taps * 0.055) + ")";
+      portal.style.filter = "drop-shadow(0 0 " + (taps * 4.5) + "px rgba(225, 206, 160, 0.92))";
+
+      if (taps >= 5) {
+        triggered = true;
+        portal.style.transform = "scale(1.28)";
+        portal.style.filter = "drop-shadow(0 0 22px rgba(225, 206, 160, 0.96))";
+        if (portalVeil) {
+          portalVeil.classList.add("active");
+        }
+        redirectTimer = setTimeout(function () {
+          window.location.href = "./the-fifth-arch.html";
+        }, prefersReducedMotion ? 120 : 420);
+      } else {
+        resetTimer = setTimeout(resetPortal, 2200);
+      }
+    }
+
+    portal.addEventListener("click", handlePortalTap);
+    portal.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handlePortalTap();
+      }
+    });
+
+    /* Reset glow/veil if user navigates back from the game via browser cache */
+    window.addEventListener("pageshow", resetPortal);
   }
 });
 </script>
