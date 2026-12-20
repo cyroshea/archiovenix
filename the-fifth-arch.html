@@ -42,12 +42,11 @@ html, body {
   width: 100%;
   height: 100%;
   display: block;
-  touch-action: none;
-  cursor: grab;
+  touch-action: manipulation;
+  cursor: pointer;
 }
-#game-canvas:active { cursor: grabbing; }
 
-/* TOP BAR */
+/* TOP NAVIGATION */
 .top-bar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -65,7 +64,6 @@ html, body {
   align-items: center;
   gap: 6px;
   pointer-events: auto;
-  min-width: 0;
 }
 
 .pill-btn {
@@ -73,54 +71,51 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid rgba(244, 240, 229, 0.28);
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(244, 240, 229, 0.3);
   border-radius: 999px;
-  background: rgba(11, 32, 23, 0.62);
+  background: rgba(11, 32, 23, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
 }
-.pill-btn:hover { background: rgba(16, 45, 32, 0.88); border-color: var(--gold); }
-.pill-btn:active { transform: scale(0.96); }
+.pill-btn:hover { background: rgba(16, 45, 32, 0.9); border-color: var(--gold); }
+.pill-btn:active { transform: scale(0.95); }
 .pill-btn.active { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
 
 .stats-chip {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid rgba(197, 170, 112, 0.42);
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(197, 170, 112, 0.48);
   border-radius: 999px;
-  background: rgba(11, 32, 23, 0.62);
+  background: rgba(11, 32, 23, 0.68);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
-  flex-shrink: 0;
   cursor: pointer;
   pointer-events: auto;
 }
-.stats-chip .gold { color: #E2CB96; }
+.stats-chip .gold { color: #E8D29E; }
 
-/* TITLE / INTRO OVERLAY */
+/* TITLE OVERLAY */
 .title-screen {
   position: fixed;
   inset: 0;
@@ -129,28 +124,15 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 32px 24px 52px;
+  padding: 32px 24px 50px;
   text-align: center;
-  background: linear-gradient(0deg, rgba(10, 29, 21, 0.86) 0%, rgba(10, 29, 21, 0.34) 52%, rgba(10, 29, 21, 0.10) 100%);
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  background: linear-gradient(0deg, rgba(10, 29, 21, 0.88) 0%, rgba(10, 29, 21, 0.36) 50%, rgba(10, 29, 21, 0.08) 100%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 .title-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.secret-emblem {
-  width: 60px;
-  height: 42px;
-  color: #E2CB96;
-  margin-bottom: 14px;
-}
-
-.eyebrow {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--sage);
-  margin-bottom: 10px;
-}
+.secret-emblem { width: 60px; height: 42px; color: #E2CB96; margin-bottom: 12px; }
+.eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage); margin-bottom: 10px; }
 
 .title-screen h1 {
   font-family: var(--serif);
@@ -167,16 +149,11 @@ html, body {
   font-family: var(--serif);
   font-size: clamp(17px, 2.5vw, 20px);
   line-height: 1.48;
-  color: rgba(244, 240, 229, 0.9);
-  margin-bottom: 28px;
+  color: rgba(244, 240, 229, 0.92);
+  margin-bottom: 26px;
 }
 
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 .cta-primary {
   min-height: 48px;
@@ -197,10 +174,10 @@ html, body {
 
 .cta-ghost {
   min-height: 48px;
-  padding: 0 22px;
-  border: 1px solid rgba(244, 240, 229, 0.55);
+  padding: 0 20px;
+  border: 1px solid rgba(244, 240, 229, 0.52);
   border-radius: 2px;
-  background: rgba(11, 32, 23, 0.45);
+  background: rgba(11, 32, 23, 0.48);
   color: var(--ivory);
   font-family: var(--sans);
   font-size: 10px;
@@ -210,46 +187,41 @@ html, body {
   cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
-.cta-ghost:hover { background: rgba(16, 45, 32, 0.8); border-color: var(--gold); }
+.cta-ghost:hover { background: rgba(16, 45, 32, 0.85); border-color: var(--gold); }
 
-/* MIRROR (CUSTOMIZER) PANEL */
+/* BRASS MIRROR PANEL */
 .mirror-panel {
   position: fixed;
   right: 0;
   bottom: 0;
   z-index: 35;
-  width: min(380px, 100%);
-  max-height: 54svh;
+  width: min(400px, 100%);
+  max-height: 47svh;
   display: flex;
   flex-direction: column;
-  padding: 18px 20px 20px;
-  background: rgba(11, 32, 23, 0.88);
+  padding: 16px 18px 18px;
+  background: rgba(11, 32, 23, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(197, 170, 112, 0.35);
+  border-top: 1px solid rgba(197, 170, 112, 0.4);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 .mirror-panel.hidden { transform: translateY(105%); opacity: 0; pointer-events: none; }
 
 @media (min-width: 820px) {
   .mirror-panel {
-    top: 70px;
+    top: 68px;
     right: 24px;
     bottom: 24px;
     max-height: none;
-    width: 340px;
-    border: 1px solid rgba(197, 170, 112, 0.35);
+    width: 350px;
+    border: 1px solid rgba(197, 170, 112, 0.38);
     border-radius: 6px;
   }
 }
 
-.panel-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.panel-head h2 { font-family: var(--serif); font-size: 27px; font-weight: 500; line-height: 1; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.panel-head h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1; }
 .panel-hint { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
 
 .mirror-scroll {
@@ -258,25 +230,17 @@ html, body {
   padding-right: 4px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 .mirror-scroll::-webkit-scrollbar { width: 4px; }
 .mirror-scroll::-webkit-scrollbar-thumb { background: rgba(197, 170, 112, 0.45); border-radius: 4px; }
 
-.opt-label {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #D7C28D;
-  margin-bottom: 7px;
-}
-
+.opt-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #D7C28D; margin-bottom: 6px; }
 .seg-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .seg-row.three { grid-template-columns: repeat(3, 1fr); }
 
 .seg-btn {
-  min-height: 36px;
+  min-height: 35px;
   padding: 0 8px;
   border: 1px solid rgba(244, 240, 229, 0.24);
   border-radius: 3px;
@@ -293,8 +257,8 @@ html, body {
 
 .swatch-row { display: flex; flex-wrap: wrap; gap: 9px; }
 .swatch {
-  width: 30px;
-  height: 30px;
+  width: 29px;
+  height: 29px;
   border-radius: 50%;
   border: 2px solid rgba(244, 240, 229, 0.28);
   cursor: pointer;
@@ -303,13 +267,13 @@ html, body {
 .swatch.active { transform: scale(1.14); border-color: var(--ivory); box-shadow: 0 0 0 2px var(--gold); }
 
 .mirror-footer {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid rgba(244, 240, 229, 0.12);
   display: flex;
   gap: 8px;
 }
-.mirror-footer .cta-primary { flex: 1; min-height: 44px; padding: 0 12px; }
+.mirror-footer .cta-primary { flex: 1; min-height: 42px; padding: 0 12px; }
 
 /* PLAY HUD */
 .play-hud {
@@ -323,7 +287,7 @@ html, body {
 
 .biome-banner {
   position: absolute;
-  top: 64px;
+  top: 62px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -331,8 +295,8 @@ html, body {
   transition: opacity 0.6s ease;
 }
 .biome-banner.show { opacity: 1; }
-.biome-banner .kicker { font-size: 8px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #E2CB96; }
-.biome-banner .name { font-family: var(--serif); font-size: clamp(22px, 4vw, 32px); font-style: italic; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.biome-banner .kicker { font-size: 8.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #E8D29E; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
+.biome-banner .name { font-family: var(--serif); font-size: clamp(24px, 4.5vw, 34px); font-style: italic; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
 
 .branch-cue {
   position: absolute;
@@ -341,11 +305,11 @@ html, body {
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(197, 170, 112, 0.45);
-  background: rgba(11, 32, 23, 0.72);
+  border: 1px solid rgba(197, 170, 112, 0.55);
+  background: rgba(11, 32, 23, 0.78);
   backdrop-filter: blur(10px);
   font-size: 9.5px;
   font-weight: 600;
@@ -353,12 +317,11 @@ html, body {
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.4s ease;
 }
 .branch-cue.show { opacity: 1; }
-.branch-cue .mid { color: #E2CB96; }
+.branch-cue .gold { color: #E8D29E; }
 
-/* SOFT DISCOVERY TOAST */
 .discovery-toast {
   position: absolute;
   bottom: 92px;
@@ -372,7 +335,7 @@ html, body {
   padding: 13px 16px;
   border-radius: 4px;
   border: 1px solid var(--gold);
-  background: rgba(244, 240, 229, 0.96);
+  background: rgba(244, 240, 229, 0.97);
   color: var(--ink);
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
   opacity: 0;
@@ -388,53 +351,57 @@ html, body {
 /* BOTTOM CONTROLS */
 .controls-bar {
   position: absolute;
-  bottom: 18px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   pointer-events: auto;
 }
-.ctrl-btn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+.ctrl-pill {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
   border: 1px solid rgba(244, 240, 229, 0.35);
-  background: rgba(11, 32, 23, 0.56);
+  background: rgba(11, 32, 23, 0.64);
   backdrop-filter: blur(10px);
   color: var(--ivory);
-  font-size: 18px;
-  display: grid;
-  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
 }
-.ctrl-btn:active { transform: scale(0.92); background: rgba(197, 170, 112, 0.3); border-color: var(--gold); }
-.ctrl-btn.jump { width: 46px; height: 46px; font-size: 15px; }
+.ctrl-pill:active { transform: scale(0.94); background: rgba(197, 170, 112, 0.32); border-color: var(--gold); }
+.ctrl-pill.primary { background: rgba(244, 240, 229, 0.92); color: var(--ink); border-color: var(--ivory); }
 
-/* SANCTUARY BAR */
+/* SANCTUARY HUD */
 .sanctuary-hud {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 20px;
   transform: translateX(-50%);
   z-index: 35;
-  width: min(460px, calc(100% - 32px));
-  padding: 18px 22px;
+  width: min(460px, calc(100% - 28px));
+  padding: 16px 20px;
   border-radius: 5px;
   border: 1px solid rgba(197, 170, 112, 0.45);
-  background: rgba(11, 32, 23, 0.84);
+  background: rgba(11, 32, 23, 0.86);
   backdrop-filter: blur(16px);
   text-align: center;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .sanctuary-hud.hidden { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
-.sanctuary-hud h2 { font-family: var(--serif); font-size: 28px; font-weight: 500; margin: 4px 0 6px; }
-.sanctuary-hud p { font-family: var(--serif); font-size: 16px; font-style: italic; color: rgba(244, 240, 229, 0.86); margin-bottom: 12px; }
-.progress-track { width: 100%; height: 4px; background: rgba(244, 240, 229, 0.16); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.sanctuary-hud h2 { font-family: var(--serif); font-size: 27px; font-weight: 500; margin: 2px 0 4px; }
+.sanctuary-hud p { font-family: var(--serif); font-size: 15.5px; font-style: italic; color: rgba(244, 240, 229, 0.88); margin-bottom: 10px; }
+.progress-track { width: 100%; height: 4px; background: rgba(244, 240, 229, 0.16); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sage), var(--gold)); transition: width 0.6s ease; }
-.sanctuary-meta { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
+.sanctuary-meta { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
 
 /* MODAL */
 .modal-backdrop {
@@ -465,75 +432,42 @@ html, body {
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
-
-.card-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 14px; border-bottom: 1px solid rgba(28, 48, 37, 0.14); }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 13px; border-bottom: 1px solid rgba(28, 48, 37, 0.14); }
 .card-domain { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); }
 .close-x { width: 32px; height: 32px; border: 1px solid rgba(28, 48, 37, 0.35); border-radius: 50%; background: transparent; color: var(--ink); font-size: 16px; cursor: pointer; }
-.card-body { padding: 22px; overflow-y: auto; }
-.card-body h3 { font-family: var(--serif); font-size: clamp(28px, 5vw, 36px); font-weight: 500; line-height: 1.04; margin-bottom: 14px; }
+.card-body { padding: 20px; overflow-y: auto; }
+.card-body h3 { font-family: var(--serif); font-size: clamp(28px, 5vw, 35px); font-weight: 500; line-height: 1.05; margin-bottom: 12px; }
 .card-body p { font-family: var(--serif); font-size: 19px; line-height: 1.56; color: #364337; }
-.relic-note { margin-top: 18px; padding: 11px 14px; background: rgba(82, 107, 70, 0.1); border-left: 2px solid var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
-.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 22px 18px; border-top: 1px solid rgba(28, 48, 37, 0.12); }
+.relic-note { margin-top: 16px; padding: 11px 14px; background: rgba(82, 107, 70, 0.1); border-left: 2px solid var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px 16px; border-top: 1px solid rgba(28, 48, 37, 0.12); }
 
-.atlas-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.atlas-item { padding: 12px 14px; border: 1px solid rgba(28, 48, 37, 0.16); border-radius: 3px; background: var(--paper); cursor: pointer; transition: border-color 0.2s ease; }
+.atlas-grid { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.atlas-item { padding: 11px 14px; border: 1px solid rgba(28, 48, 37, 0.16); border-radius: 3px; background: var(--paper); cursor: pointer; transition: border-color 0.2s ease; }
 .atlas-item:hover { border-color: var(--gold); }
 .atlas-item.locked { opacity: 0.52; cursor: default; }
 .atlas-item-top { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 3px; }
-.atlas-item-title { font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.atlas-item-title { font-family: var(--serif); font-size: 19px; font-weight: 500; }
 
 .key-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(28, 48, 37, 0.14); }
-.key-box textarea { width: 100%; height: 54px; margin-top: 6px; padding: 8px; border: 1px solid rgba(28, 48, 37, 0.28); background: #FFFFFF; color: var(--ink); font-family: monospace; font-size: 11px; resize: none; }
+.key-box textarea { width: 100%; height: 52px; margin-top: 6px; padding: 8px; border: 1px solid rgba(28, 48, 37, 0.28); background: #FFFFFF; color: var(--ink); font-family: monospace; font-size: 11px; resize: none; }
 .mini-btn { padding: 8px 13px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block; }
 .mini-btn.dark { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
 
-/* DIAGNOSTIC / FALLBACK PANEL */
-.fallback-error {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
-  text-align: center;
-  background: var(--ivory);
-  color: var(--ink);
-}
-.fallback-error.show { display: flex; }
-.error-detail {
-  max-width: 440px;
-  width: 100%;
-  margin: 14px 0 20px;
-  padding: 12px;
-  background: #EFEADF;
-  border: 1px solid rgba(28, 48, 37, 0.25);
-  border-radius: 3px;
-  font-family: monospace;
-  font-size: 11px;
-  text-align: left;
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 160px;
-  overflow-y: auto;
-}
-
-@media (max-width: 580px) {
-  .top-bar { padding: 10px 8px; gap: 4px; }
-  .top-group { gap: 4px; }
-  .pill-btn { padding: 0 8px; font-size: 8px; min-height: 32px; letter-spacing: 0.08em; }
-  .stats-chip { padding: 0 8px; font-size: 8px; min-height: 32px; gap: 5px; }
+@media (max-width: 560px) {
+  .top-bar { padding: 10px 10px; gap: 4px; }
+  .top-group { gap: 5px; }
+  .pill-btn { padding: 0 9px; font-size: 8.5px; min-height: 34px; letter-spacing: 0.08em; }
+  .stats-chip { padding: 0 10px; font-size: 9px; min-height: 34px; gap: 6px; }
   .hide-sm { display: none; }
-  .branch-cue { font-size: 8.5px; gap: 9px; padding: 8px 12px; }
+  .branch-cue { font-size: 8.5px; gap: 8px; padding: 8px 12px; }
 }
 </style>
 </head>
 <body>
 
-<canvas id="game-canvas" aria-label="The Fifth Arch interactive 3D world"></canvas>
+<canvas id="game-canvas" aria-label="The Fifth Arch interactive 2D world"></canvas>
 
-<!-- TOP NAVIGATION BAR -->
+<!-- TOP BAR -->
 <header class="top-bar">
   <div class="top-group">
     <a href="./index.html" class="pill-btn" title="Back to Archiovenix">←<span class="hide-sm"> Home</span></a>
@@ -546,9 +480,8 @@ html, body {
       <span class="gold">✦ <span id="hud-found">0</span>/<span id="hud-total">24</span></span>
       <span class="hide-sm"><span id="hud-dist">0</span>m</span>
     </button>
-    <button id="btn-pace" class="pill-btn hide-sm" type="button">Stroll</button>
     <button id="btn-lang" class="pill-btn" type="button">ID</button>
-    <button id="btn-sound" class="pill-btn" type="button"><span class="hide-sm">Sound: </span><span id="sound-state">♪ Off</span></button>
+    <button id="btn-sound" class="pill-btn" type="button"><span id="sound-state">♪ Off</span></button>
   </div>
 </header>
 
@@ -565,8 +498,8 @@ html, body {
   <div class="eyebrow">A Hidden Sanctuary · No Monsters · No Hurry</div>
   <h1>The <em>Fifth</em> Arch</h1>
   <p class="title-sub">
-    Walk through calm shifting courtyards, gather fragments of real-world wonder,
-    and rebuild the Phoenix Sanctuary at your own breathing pace.
+    Stroll along sunlit limestone colonnades, leap for floating fragments of wonder,
+    and restore the Phoenix Sanctuary at your own breathing pace.
   </p>
   <div class="btn-row">
     <button id="btn-start-play" class="cta-primary" type="button">Begin Walking →</button>
@@ -579,7 +512,7 @@ html, body {
 <aside class="mirror-panel hidden" id="mirror-panel" aria-label="Character customization">
   <div class="panel-head">
     <h2>The Brass Mirror</h2>
-    <span class="panel-hint">Drag to Rotate 360°</span>
+    <span class="panel-hint">Tap Mirror to Pose</span>
   </div>
   <div class="mirror-scroll">
     <div>
@@ -602,7 +535,7 @@ html, body {
       <div class="swatch-row" id="opt-skin"></div>
     </div>
     <div>
-      <div class="opt-label">Eye Color (Zoom View)</div>
+      <div class="opt-label">Eye Color (Portrait Zoom)</div>
       <div class="swatch-row" id="opt-eye"></div>
     </div>
     <div>
@@ -621,7 +554,7 @@ html, body {
   </div>
   <div class="mirror-footer">
     <button id="btn-mirror-play" class="cta-primary" type="button">Enter Promenade →</button>
-    <button id="btn-mirror-zoom" class="cta-ghost" style="min-height:44px;padding:0 12px" type="button">Face</button>
+    <button id="btn-mirror-zoom" class="cta-ghost" style="min-height:42px;padding:0 14px" type="button">Portrait</button>
   </div>
 </aside>
 
@@ -633,9 +566,9 @@ html, body {
   </div>
 
   <div class="branch-cue" id="branch-cue">
-    <span id="cue-left">← Olive Loggia</span>
-    <span class="mid">↑ Quiet Rest</span>
-    <span id="cue-right">Amber Dusk →</span>
+    <span class="gold" id="cue-high">↑ Leap: Olive Loggia</span>
+    <span>·</span>
+    <span id="cue-low">Walk: Amber Dusk</span>
   </div>
 
   <div class="discovery-toast" id="discovery-toast" role="button" tabindex="0">
@@ -647,15 +580,15 @@ html, body {
   </div>
 
   <div class="controls-bar">
-    <button class="ctrl-btn" id="ctrl-left" type="button" aria-label="Move Left">←</button>
-    <button class="ctrl-btn jump" id="ctrl-jump" type="button" aria-label="Gentle Leap">↑</button>
-    <button class="ctrl-btn" id="ctrl-right" type="button" aria-label="Move Right">→</button>
+    <button class="ctrl-pill" id="ctrl-pace" type="button">Pace: Stroll</button>
+    <button class="ctrl-pill primary" id="ctrl-jump" type="button">↑ Zephyr Leap</button>
+    <button class="ctrl-pill" id="ctrl-rest" type="button">✦ Vista</button>
   </div>
 </div>
 
 <!-- SANCTUARY HUD -->
 <aside class="sanctuary-hud hidden" id="sanctuary-hud">
-  <div class="eyebrow" style="margin-bottom:2px">Drag to Orbit Monument</div>
+  <div class="eyebrow" style="margin-bottom:2px">Sacred Courtyard</div>
   <h2>Phoenix Sanctuary</h2>
   <p id="sanctuary-quote">“Gather fragments along the arches to raise what endures.”</p>
   <div class="progress-track"><div class="progress-fill" id="sanctuary-fill"></div></div>
@@ -713,1601 +646,1603 @@ html, body {
   </div>
 </div>
 
-<!-- DIAGNOSTIC FALLBACK -->
-<div class="fallback-error" id="fallback-error">
-  <h2 id="fallback-title" style="font-family:var(--serif);font-size:32px;margin-bottom:8px">Unable to start 3D view</h2>
-  <p id="fallback-msg" style="max-width:400px;font-family:var(--serif);font-size:17px">
-    Details below will help pinpoint what happened on this browser.
-  </p>
-  <pre class="error-detail" id="fallback-detail">Initializing...</pre>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-    <button type="button" class="mini-btn dark" onclick="location.reload()">Try Again</button>
-    <a href="./index.html" class="mini-btn">← Back to Archiovenix</a>
-  </div>
-</div>
-
 <script>
 (function () {
   "use strict";
 
-  var fatalShown = false;
-  function showDiagError(title, detail) {
-    if (fatalShown) return;
-    fatalShown = true;
-    var box = document.getElementById("fallback-error");
-    var tEl = document.getElementById("fallback-title");
-    var dEl = document.getElementById("fallback-detail");
-    if (tEl) tEl.textContent = title || "Unable to start 3D view";
-    if (dEl) dEl.textContent = String(detail || "Unknown error");
-    if (box) box.classList.add("show");
+  var canvas = document.getElementById("game-canvas");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, DPR = 1;
+
+  function resizeCanvas() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
 
-  window.addEventListener("error", function (e) {
-    var msg = (e && e.message) ? e.message : "Script error";
-    var loc = (e && e.lineno) ? (" (line " + e.lineno + ")") : "";
-    showDiagError("Game encountered an error", msg + loc);
-  });
+  /* 1. DATA & PERSISTENCE (Keeps existing save progress!) */
+  var STORAGE_KEY = "archiovenix_fifth_arch_v1";
 
-  window.addEventListener("unhandledrejection", function (e) {
-    var r = (e && e.reason) ? (e.reason.message || String(e.reason)) : "Promise rejection";
-    if (r && r.indexOf("facts.json") === -1) {
-      showDiagError("Game encountered an error", r);
-    }
-  });
-
-  /* Load Three.js r128 with 3 resilient CDN fallbacks */
-  var CDN_URLS = [
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
-    "https://unpkg.com/three@0.128.0/build/three.min.js",
-    "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+  var FALLBACK_FACTS = [
+    { id: "arch-01", domain: "Architecture", title: "The Strength of the Keystone", text_en: "A classical masonry arch stands without mortar by turning gravity outward until the central keystone locks every stone into calm equilibrium.", text_id: "Lengkungan batu klasik berdiri tanpa semen perekat dengan menyalurkan beban ke samping hingga batu kunci (keystone) mengunci semuanya dalam keseimbangan.", relic: "Foundation Dais" },
+    { id: "bot-01", domain: "Botany", title: "The Underground Wood-Wide Web", text_en: "Beneath quiet forests, fungi link tree roots to exchange soil minerals for sunlight sugars, letting ecosystems quietly sustain one another.", text_id: "Di bawah hutan yang tenang, jaringan jamur menghubungkan akar pohon untuk menukar mineral tanah dengan gula hasil cahaya matahari.", relic: "West Fluted Column" },
+    { id: "psy-01", domain: "Calm Science", title: "The Physiological Sigh", text_en: "Two soft nasal inhales followed by one long unhurried exhale invites your calming nervous system to ease acute tension within moments.", text_id: "Dua tarikan napas lembut lewat hidung lalu satu embusan panjang membantu saraf penenang meredakan ketegangan dalam hitungan detik.", relic: "East Fluted Column" },
+    { id: "sky-01", domain: "Physics & Sky", title: "Why Dawn Glows Gold", text_en: "Low morning sunlight passes through more atmosphere, scattering short blue light away so warmer amber and ivory hues reach your eyes softly.", text_id: "Cahaya fajar menembus atmosfer lebih tebal, menyebarkan cahaya biru sehingga rona amber dan gading lembut sampai ke matamu.", relic: "West Side Arch" },
+    { id: "arch-02", domain: "Craft", title: "Kintsugi & Visible Repair", text_en: "Traditional kintsugi mends broken ceramics with lacquer dusted in gold, honoring every repaired line as part of the vessel's enduring story.", text_id: "Seni kintsugi memperbaiki keramik retak dengan pernis berlapis emas, menghargai setiap jejak pemulihan sebagai bagian dari kisah hidupnya.", relic: "East Side Arch" },
+    { id: "bot-02", domain: "Botany", title: "The Scent After Rain", text_en: "Petrichor emerges when falling raindrops lift earthy geosmin and plant oils settled on warm stone, creating that unmistakable calm scent.", text_id: "Aroma petrichor muncul saat tetesan hujan mengangkat geosmin tanah dan minyak tumbuhan di atas batu hangat.", relic: "The Grand Fifth Arch" },
+    { id: "ast-01", domain: "Astronomy", title: "Light Across Time", text_en: "Light from distant stars travels across centuries before reaching a quiet evening garden, turning the night sky into a living archive.", text_id: "Cahaya bintang jauh menempuh perjalanan berabad-abad sebelum menyentuh taman malam, menjadikan langit sebagai arsip waktu yang hidup.", relic: "Carved Keystone Crest" },
+    { id: "bio-01", domain: "Resilience", title: "Olive Trees & Deep Roots", text_en: "Ancient olive trees survive centuries of drought by sending roots deep into limestone fissures, regenerating new shoots even after fire.", text_id: "Pohon zaitun purba bertahan berabad-abad dengan menembus celah batu kapur, menumbuhkan tunas baru bahkan setelah terbakar.", relic: "Twin Bronze Braziers" },
+    { id: "psy-02", domain: "Psychology", title: "The Spotlight Illusion", text_en: "Humans consistently overestimate how closely others scrutinize their awkward moments—most people are busy navigating their own inner world.", text_id: "Manusia sering melebih-lebihkan seberapa teliti orang lain memperhatikan kecanggungan kita—kebanyakan orang sibuk dengan dunianya sendiri.", relic: "Astrolabe Seal" },
+    { id: "geo-01", domain: "Earth Science", title: "How Sea Glass Smooths", text_en: "Rough shards tossed by ocean tides are tumbled against sand and stone for decades until sharp edges become frosted, luminous gems.", text_id: "Pecahan kaca kasar di ombak laut diasah pasir dan batu selama puluhan tahun hingga sudut tajamnya berubah menjadi permata lembut.", relic: "Phoenix Pedestal" },
+    { id: "mus-01", domain: "Acoustics", title: "Whispering Galleries", text_en: "Curved stone domes carry a quiet whisper seamlessly along the wall to the opposite side without needing volume or force.", text_id: "Kubah batu melengkung menghantarkan bisikan lembut di sepanjang dinding ke sisi seberang tanpa perlu suara keras.", relic: "Gilded Phoenix Core" },
+    { id: "bot-03", domain: "Botany", title: "Crown Shyness", text_en: "Certain tall forest trees leave delicate channels of open sky between their canopies so light reaches the forest floor below.", text_id: "Beberapa pohon hutan menyisakan celah langit halus di antara tajuk daunnya agar cahaya tetap menyentuh lantai hutan di bawah.", relic: "Rising Phoenix Wings" }
   ];
 
-  function loadThree(idx, done) {
-    if (window.THREE) { done(); return; }
-    if (idx >= CDN_URLS.length) {
-      showDiagError(
-        "Three.js library failed to load",
-        "Check your internet connection or try turning off strict ad-blockers, then tap Try Again."
-      );
-      return;
+  var BIOMES = [
+    {
+      id: "dawn",
+      name: "Dawn Conservatory",
+      kicker: "FIRST LIGHT",
+      skyTop: "#132E22",
+      skyMid: "#3E5D47",
+      skyHor: "#D8CEB4",
+      sunColor: "#FFF1CE",
+      rayColor: "rgba(255, 239, 196, 0.08)",
+      hillFar: "#2A4736",
+      hillNear: "#1E3829",
+      aqueduct: "rgba(218, 211, 190, 0.22)",
+      stoneTop: "#E7DFCC",
+      stoneFace: "#CFC3A7",
+      stoneLine: "rgba(88, 78, 60, 0.22)",
+      archMain: "#DED5C0",
+      archShadow: "#B6A98D",
+      foliage: "#2E4E36",
+      foliageLight: "#4C7050",
+      mote: "rgba(255, 234, 176, 0.85)"
+    },
+    {
+      id: "olive",
+      name: "Olive Loggia",
+      kicker: "SUNLIT CLARITY",
+      skyTop: "#4B6956",
+      skyMid: "#8FA387",
+      skyHor: "#F2EBD9",
+      sunColor: "#FFF9E4",
+      rayColor: "rgba(255, 250, 230, 0.11)",
+      hillFar: "#657E63",
+      hillNear: "#496348",
+      aqueduct: "rgba(244, 238, 222, 0.32)",
+      stoneTop: "#EFE8D6",
+      stoneFace: "#D7CCB2",
+      stoneLine: "rgba(96, 86, 66, 0.20)",
+      archMain: "#E8E0CD",
+      archShadow: "#C2B598",
+      foliage: "#43623B",
+      foliageLight: "#6B8B5C",
+      mote: "rgba(255, 246, 210, 0.9)"
+    },
+    {
+      id: "dusk",
+      name: "Amber Dusk Cloister",
+      kicker: "GOLDEN STILLNESS",
+      skyTop: "#111E1D",
+      skyMid: "#3B3E36",
+      skyHor: "#C99662",
+      sunColor: "#FFD28E",
+      rayColor: "rgba(255, 200, 128, 0.09)",
+      hillFar: "#252D28",
+      hillNear: "#18211C",
+      aqueduct: "rgba(205, 172, 132, 0.22)",
+      stoneTop: "#D5C3A5",
+      stoneFace: "#B29D7D",
+      stoneLine: "rgba(56, 44, 30, 0.28)",
+      archMain: "#CBB89A",
+      archShadow: "#968265",
+      foliage: "#223426",
+      foliageLight: "#3B523B",
+      mote: "rgba(255, 206, 130, 0.9)"
     }
-    var s = document.createElement("script");
-    s.src = CDN_URLS[idx];
-    s.async = true;
-    var finished = false;
-    var timer = setTimeout(function () {
-      if (finished) return;
-      finished = true;
-      loadThree(idx + 1, done);
-    }, 6500);
-    s.onload = function () {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      if (window.THREE) done();
-      else loadThree(idx + 1, done);
-    };
-    s.onerror = function () {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      loadThree(idx + 1, done);
-    };
-    document.head.appendChild(s);
+  ];
+
+  var SKIN_SWATCHES = ["#F3DEC8", "#E6C19F", "#CF9E78", "#B07C56", "#8A593A", "#5A3B28"];
+  var EYE_SWATCHES = ["#4B3627", "#875D34", "#467054", "#667F8C", "#314C6D", "#94773B"];
+  var HAIR_SWATCHES = ["#1B1816", "#4B3224", "#7C4E30", "#BB9563", "#989690", "#2A3E32", "#6A3024"];
+
+  var DEFAULT_STATE = {
+    gender: "female",
+    outfit: "archivist",
+    skin: SKIN_SWATCHES[1],
+    eye: EYE_SWATCHES[2],
+    hairStyle: "bob",
+    hairColor: HAIR_SWATCHES[1],
+    discovered: [],
+    distance: 0,
+    lang: "id",
+    pace: "stroll"
+  };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return Object.assign({}, DEFAULT_STATE, parsed);
+      }
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_STATE);
   }
 
-  function createSafeRenderer(canvasEl, isMobile) {
-    var attempts = [
-      { canvas: canvasEl, antialias: !isMobile, powerPreference: "default", failIfMajorPerformanceCaveat: false },
-      { canvas: canvasEl, antialias: false, failIfMajorPerformanceCaveat: false }
-    ];
-    var lastErr = null;
-    for (var i = 0; i < attempts.length; i++) {
-      try {
-        return new THREE.WebGLRenderer(attempts[i]);
-      } catch (e) {
-        lastErr = e;
-      }
-    }
-    throw lastErr || new Error("WebGL context could not be created. Close unused tabs and reload.");
+  var state = loadState();
+  if (!Array.isArray(state.discovered)) state.discovered = [];
+  var FACTS = FALLBACK_FACTS.slice();
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  function bootGame() {
-    var isMobile = window.innerWidth < 700;
-    var canvas = document.getElementById("game-canvas");
+  /* 2. GENTLE AMBIENT AUDIO */
+  var audio = {
+    ctx: null,
+    enabled: false,
+    master: null,
+    droneOscs: [],
+    init: function () {
+      if (this.ctx) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.0001;
+      this.master.connect(this.ctx.destination);
 
-    /* Check basic WebGL availability */
-    var renderer = createSafeRenderer(canvas, isMobile);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    if ("sRGBEncoding" in THREE) renderer.outputEncoding = THREE.sRGBEncoding;
-    if ("ACESFilmicToneMapping" in THREE) renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    /* 1. DATA & PERSISTENCE */
-    var STORAGE_KEY = "archiovenix_fifth_arch_v1";
-
-    var FALLBACK_FACTS = [
-      { id: "arch-01", domain: "Architecture", title: "The Strength of the Keystone", text_en: "A classical masonry arch stands without mortar by turning gravity outward until the central keystone locks every stone into calm equilibrium.", text_id: "Lengkungan batu klasik berdiri tanpa semen perekat dengan menyalurkan beban ke samping hingga batu kunci (keystone) mengunci semuanya dalam keseimbangan.", relic: "Foundation Ring" },
-      { id: "bot-01", domain: "Botany", title: "The Underground Wood-Wide Web", text_en: "Beneath quiet forests, fungi link tree roots to exchange soil minerals for sunlight sugars, letting ecosystems quietly sustain one another.", text_id: "Di bawah hutan yang tenang, jaringan jamur menghubungkan akar pohon untuk menukar mineral tanah dengan gula hasil cahaya matahari.", relic: "West Column Base" },
-      { id: "psy-01", domain: "Calm Science", title: "The Physiological Sigh", text_en: "Two soft nasal inhales followed by one long unhurried exhale invites your calming nervous system to ease acute tension within moments.", text_id: "Dua tarikan napas lembut lewat hidung lalu satu embusan panjang membantu saraf penenang meredakan ketegangan dalam hitungan detik.", relic: "East Column Base" },
-      { id: "sky-01", domain: "Physics & Sky", title: "Why Dawn Glows Gold", text_en: "Low morning sunlight passes through more atmosphere, scattering short blue light away so warmer amber and ivory hues reach your eyes softly.", text_id: "Cahaya fajar menembus atmosfer lebih tebal, menyebarkan cahaya biru sehingga rona amber dan gading lembut sampai ke matamu.", relic: "West Arch Span" },
-      { id: "arch-02", domain: "Craft", title: "Kintsugi & Visible Repair", text_en: "Traditional kintsugi mends broken ceramics with lacquer dusted in gold, honoring every repaired line as part of the vessel's enduring story.", text_id: "Seni kintsugi memperbaiki keramik retak dengan pernis berlapis emas, menghargai setiap jejak pemulihan sebagai bagian dari kisah hidupnya.", relic: "East Arch Span" },
-      { id: "bot-02", domain: "Botany", title: "The Scent After Rain", text_en: "Petrichor emerges when falling raindrops lift earthy geosmin and plant oils settled on warm stone, creating that unmistakable calm scent.", text_id: "Aroma petrichor muncul saat tetesan hujan mengangkat geosmin tanah dan minyak tumbuhan di atas batu hangat.", relic: "Central Keystone Arch" }
-    ];
-
-    var BIOMES = [
-      { id: "dawn", name: "Dawn Conservatory", kicker: "FIRST LIGHT", sky: 0x203a2d, horizon: 0xb7bca4, fog: 0x233c2e, fogDensity: 0.0155, ground: 0x2c4230, stone: 0xd9d1be, curb: 0xc5baa1, tree: 0x2e4e34, sunColor: 0xffe4b3, sunInt: 1.55, hemiSky: 0xdbe3cd, hemiGround: 0x1a2e20 },
-      { id: "olive", name: "Olive Loggia", kicker: "MIDMORNING CALM", sky: 0x6f846b, horizon: 0xdde1cf, fog: 0x87997f, fogDensity: 0.0135, ground: 0x4b633f, stone: 0xe2dbc7, curb: 0xc9be9f, tree: 0x436038, sunColor: 0xfff3d4, sunInt: 1.7, hemiSky: 0xe8ecda, hemiGround: 0x2e4228 },
-      { id: "dusk", name: "Amber Dusk Cloister", kicker: "GOLDEN STILLNESS", sky: 0x192522, horizon: 0xa47d54, fog: 0x222c26, fogDensity: 0.0165, ground: 0x233126, stone: 0xc9b99c, curb: 0xa89674, tree: 0x253827, sunColor: 0xffc67d, sunInt: 1.38, hemiSky: 0xb99c7c, hemiGround: 0x121d16 }
-    ];
-
-    var SKIN_SWATCHES = ["#F3DEC8", "#E6C19F", "#CF9E78", "#B07C56", "#8A593A", "#5A3B28"];
-    var EYE_SWATCHES = ["#4B3627", "#875D34", "#467054", "#667F8C", "#314C6D", "#94773B"];
-    var HAIR_SWATCHES = ["#1B1816", "#4B3224", "#7C4E30", "#BB9563", "#989690", "#2A3E32", "#6A3024"];
-
-    var DEFAULT_STATE = {
-      gender: "female",
-      outfit: "archivist",
-      skin: SKIN_SWATCHES[1],
-      eye: EYE_SWATCHES[2],
-      hairStyle: "bob",
-      hairColor: HAIR_SWATCHES[1],
-      discovered: [],
-      distance: 0,
-      lang: "id",
-      pace: "stroll"
-    };
-
-    function loadState() {
-      try {
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            return Object.assign({}, DEFAULT_STATE, parsed);
-          }
-        }
-      } catch (e) {}
-      return Object.assign({}, DEFAULT_STATE);
-    }
-
-    var state = loadState();
-    if (!Array.isArray(state.discovered)) state.discovered = [];
-    var FACTS = FALLBACK_FACTS.slice();
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    /* Seeded PRNG */
-    function hashSeed(str) {
-      var h = 2166136261 >>> 0;
-      for (var i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
+      var bufSize = this.ctx.sampleRate * 2;
+      var buffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+      var out = buffer.getChannelData(0);
+      var last = 0;
+      for (var i = 0; i < bufSize; i++) {
+        var w = Math.random() * 2 - 1;
+        out[i] = (last + 0.025 * w) / 1.025;
+        last = out[i];
+        out[i] *= 2.2;
       }
-      return h >>> 0;
-    }
-    var todayStr = new Date().toISOString().slice(0, 10);
-    var rngState = hashSeed("ARCHIOVENIX-" + todayStr + "-" + (state.discovered.length + 1));
-    function rand() {
-      rngState = (Math.imul(1664525, rngState) + 1013904223) >>> 0;
-      return rngState / 4294967296;
-    }
+      var noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+      var filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 260;
+      filter.Q.value = 0.8;
+      var windGain = this.ctx.createGain();
+      windGain.gain.value = 0.14;
+      noise.connect(filter).connect(windGain).connect(this.master);
+      noise.start();
 
-    /* 2. AMBIENT AUDIO */
-    var audio = {
-      ctx: null,
-      enabled: false,
-      master: null,
-      droneOscs: [],
-      init: function () {
-        if (this.ctx) return;
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        this.ctx = new AC();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = 0.0001;
-        this.master.connect(this.ctx.destination);
-
-        var bufSize = this.ctx.sampleRate * 2;
-        var buffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-        var out = buffer.getChannelData(0);
-        var last = 0;
-        for (var i = 0; i < bufSize; i++) {
-          var w = Math.random() * 2 - 1;
-          out[i] = (last + 0.025 * w) / 1.025;
-          last = out[i];
-          out[i] *= 2.4;
-        }
-        var noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-        noise.loop = true;
-        var filter = this.ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 260;
-        filter.Q.value = 0.8;
-        var lfo = this.ctx.createOscillator();
-        lfo.frequency.value = 0.08;
-        var lfoGain = this.ctx.createGain();
-        lfoGain.gain.value = 110;
-        lfo.connect(lfoGain).connect(filter.frequency);
-        var windGain = this.ctx.createGain();
-        windGain.gain.value = 0.16;
-        noise.connect(filter).connect(windGain).connect(this.master);
-        noise.start();
-        lfo.start();
-
-        var freqs = [146.83, 220.0, 293.66];
-        var self = this;
-        freqs.forEach(function (f, idx) {
-          var osc = self.ctx.createOscillator();
-          var g = self.ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = f;
-          g.gain.value = idx === 2 ? 0.015 : 0.026;
-          osc.connect(g).connect(self.master);
-          osc.start();
-          self.droneOscs.push(osc);
-        });
-      },
-      toggle: function () {
-        this.init();
-        if (!this.ctx) return false;
-        if (this.ctx.state === "suspended") this.ctx.resume();
-        this.enabled = !this.enabled;
-        var t = this.ctx.currentTime;
-        this.master.gain.cancelScheduledValues(t);
-        this.master.gain.setTargetAtTime(this.enabled ? 0.55 : 0.0001, t, 0.35);
-        return this.enabled;
-      },
-      setChord: function (biomeIdx) {
-        if (!this.ctx || !this.droneOscs.length) return;
-        var chords = [
-          [146.83, 220.0, 293.66],
-          [164.81, 246.94, 329.63],
-          [130.81, 196.0, 246.94]
-        ];
-        var target = chords[biomeIdx % chords.length];
-        var t = this.ctx.currentTime;
-        this.droneOscs.forEach(function (osc, i) {
-          osc.frequency.setTargetAtTime(target[i], t, 1.8);
-        });
-      },
-      chime: function (freq, dur, vol) {
-        if (!this.ctx || !this.enabled) return;
-        var t = this.ctx.currentTime;
-        var osc = this.ctx.createOscillator();
-        var osc2 = this.ctx.createOscillator();
-        var g = this.ctx.createGain();
+      var self = this;
+      [146.83, 220.0, 293.66].forEach(function (f, idx) {
+        var osc = self.ctx.createOscillator();
+        var g = self.ctx.createGain();
         osc.type = "sine";
-        osc2.type = "triangle";
-        osc.frequency.value = freq || 587.33;
-        osc2.frequency.value = (freq || 587.33) * 2.002;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol || 0.09, t + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 1.6));
-        var g2 = this.ctx.createGain();
-        g2.gain.value = 0.25;
-        osc.connect(g);
-        osc2.connect(g2).connect(g);
-        g.connect(this.master);
-        osc.start(t);
-        osc2.start(t);
-        osc.stop(t + (dur || 1.6) + 0.05);
-        osc2.stop(t + (dur || 1.6) + 0.05);
-      },
-      playDiscovery: function () {
-        var self = this;
-        [523.25, 659.25, 783.99, 1046.5].forEach(function (n, i) {
-          setTimeout(function () { self.chime(n, 1.8, 0.08); }, i * 110);
-        });
-      },
-      playArchPass: function () {
-        var self = this;
-        this.chime(293.66, 2.2, 0.08);
-        setTimeout(function () { self.chime(440.0, 2.4, 0.06); }, 160);
-      },
-      playStep: function () {
-        if (!this.ctx || !this.enabled) return;
-        var t = this.ctx.currentTime;
-        var osc = this.ctx.createOscillator();
-        var g = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(95 + Math.random() * 18, t);
-        osc.frequency.exponentialRampToValueAtTime(42, t + 0.06);
-        g.gain.setValueAtTime(0.035, t);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-        osc.connect(g).connect(this.master);
-        osc.start(t);
-        osc.stop(t + 0.08);
-      }
+        osc.frequency.value = f;
+        g.gain.value = idx === 2 ? 0.015 : 0.024;
+        osc.connect(g).connect(self.master);
+        osc.start();
+        self.droneOscs.push(osc);
+      });
+    },
+    toggle: function () {
+      this.init();
+      if (!this.ctx) return false;
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      this.enabled = !this.enabled;
+      var t = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(this.enabled ? 0.52 : 0.0001, t, 0.35);
+      return this.enabled;
+    },
+    setChord: function (biomeIdx) {
+      if (!this.ctx || !this.droneOscs.length) return;
+      var chords = [
+        [146.83, 220.0, 293.66],
+        [164.81, 246.94, 329.63],
+        [130.81, 196.0, 246.94]
+      ];
+      var target = chords[biomeIdx % chords.length];
+      var t = this.ctx.currentTime;
+      this.droneOscs.forEach(function (osc, i) { osc.frequency.setTargetAtTime(target[i], t, 1.8); });
+    },
+    chime: function (freq, dur, vol) {
+      if (!this.ctx || !this.enabled) return;
+      var t = this.ctx.currentTime;
+      var osc = this.ctx.createOscillator();
+      var g = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq || 587.33;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 1.6));
+      osc.connect(g).connect(this.master);
+      osc.start(t);
+      osc.stop(t + (dur || 1.6) + 0.05);
+    },
+    playDiscovery: function () {
+      var self = this;
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (n, i) {
+        setTimeout(function () { self.chime(n, 1.8, 0.075); }, i * 110);
+      });
+    },
+    playArchPass: function () {
+      var self = this;
+      this.chime(293.66, 2.2, 0.075);
+      setTimeout(function () { self.chime(440.0, 2.4, 0.055); }, 160);
+    },
+    playStep: function () {
+      if (!this.ctx || !this.enabled) return;
+      var t = this.ctx.currentTime;
+      var osc = this.ctx.createOscillator();
+      var g = this.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(92 + Math.random() * 16, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.06);
+      g.gain.setValueAtTime(0.03, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      osc.connect(g).connect(this.master);
+      osc.start(t);
+      osc.stop(t + 0.08);
+    }
+  };
+
+  /* 3. COLOR BLENDING HELPERS */
+  function parseHex(hex) {
+    var h = hex.replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function mixHex(a, b, t) {
+    var c1 = parseHex(a), c2 = parseHex(b);
+    var r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+    var g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+    var bl = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+    return "rgb(" + r + "," + g + "," + bl + ")";
+  }
+  function shadeHex(hex, amt) {
+    var c = parseHex(hex);
+    var r = Math.max(0, Math.min(255, Math.round(c[0] + amt)));
+    var g = Math.max(0, Math.min(255, Math.round(c[1] + amt)));
+    var b = Math.max(0, Math.min(255, Math.round(c[2] + amt)));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  /* 4. WORLD ENTITIES (2D SIDE-SCROLLING PROMENADE) */
+  var ARCH_SPACING = 340;
+  var arches = [];
+  var motes = [];
+  var sparkles = [];
+  var scrollX = 0;
+  var distRun = 0;
+  var activeBiomeIdx = 0;
+  var prevBiomeIdx = 0;
+  var biomeBlend = 1;
+  var branchChoices = { high: 1, low: 2 };
+  var archSeq = 0;
+
+  for (var mi = 0; mi < 48; mi++) {
+    motes.push({
+      x: Math.random() * 1600,
+      y: Math.random(),
+      r: 1.2 + Math.random() * 2.4,
+      speed: 8 + Math.random() * 16,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function spawnArch(worldX, seq) {
+    var isBranch = (seq > 1 && seq % 5 === 0);
+    var hasFrag = !isBranch && (seq >= 1);
+    var fragHigh = (seq % 2 === 0);
+    return {
+      x: worldX,
+      seq: seq,
+      isBranch: isBranch,
+      branchDone: false,
+      hasFrag: hasFrag,
+      fragHigh: fragHigh,
+      fragCollected: false,
+      treeType: seq % 2 === 0 ? "cypress" : "olive",
+      vineSeed: (seq * 37) % 10
     };
+  }
 
-    /* 3. PROCEDURAL TEXTURES */
-    function makeStoneTexture() {
-      var c = document.createElement("canvas");
-      c.width = 256; c.height = 256;
-      var ctx = c.getContext("2d");
-      ctx.fillStyle = "#e6dfd0";
-      ctx.fillRect(0, 0, 256, 256);
-      for (var i = 0; i < 3200; i++) {
-        var x = Math.random() * 256;
-        var y = Math.random() * 256;
-        var v = 180 + Math.floor(Math.random() * 55);
-        ctx.fillStyle = "rgba(" + v + "," + (v - 5) + "," + (v - 18) + ",0.22)";
-        ctx.fillRect(x, y, 2, 2);
-      }
-      ctx.strokeStyle = "rgba(85, 78, 64, 0.25)";
-      ctx.lineWidth = 2;
-      for (var y2 = 0; y2 < 256; y2 += 64) {
-        ctx.beginPath(); ctx.moveTo(0, y2); ctx.lineTo(256, y2); ctx.stroke();
-        var offset = (y2 / 64) % 2 === 0 ? 0 : 64;
-        for (var x2 = offset; x2 < 256; x2 += 128) {
-          ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2, y2 + 64); ctx.stroke();
-        }
-      }
-      var g = ctx.createLinearGradient(0, 190, 0, 256);
-      g.addColorStop(0, "rgba(70,95,60,0)");
-      g.addColorStop(1, "rgba(56,82,48,0.16)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 190, 256, 66);
-      var tex = new THREE.CanvasTexture(c);
-      if ("sRGBEncoding" in THREE) tex.encoding = THREE.sRGBEncoding;
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(1.5, 1.5);
-      return tex;
+  for (var ai = 0; ai < 8; ai++) {
+    arches.push(spawnArch(280 + ai * ARCH_SPACING, archSeq++));
+  }
+
+  function emitSparkles(x, y, count) {
+    for (var i = 0; i < count; i++) {
+      var a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+      var sp = 35 + Math.random() * 95;
+      sparkles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 25,
+        life: 1.0,
+        size: 2 + Math.random() * 3
+      });
+    }
+  }
+
+  /* 5. PAINTERLY 2D DRAWING FUNCTIONS */
+  function getCurBiome() {
+    var a = BIOMES[prevBiomeIdx];
+    var b = BIOMES[activeBiomeIdx];
+    var t = biomeBlend;
+    return {
+      skyTop: mixHex(a.skyTop, b.skyTop, t),
+      skyMid: mixHex(a.skyMid, b.skyMid, t),
+      skyHor: mixHex(a.skyHor, b.skyHor, t),
+      sunColor: mixHex(a.sunColor, b.sunColor, t),
+      rayColor: b.rayColor,
+      hillFar: mixHex(a.hillFar, b.hillFar, t),
+      hillNear: mixHex(a.hillNear, b.hillNear, t),
+      aqueduct: b.aqueduct,
+      stoneTop: mixHex(a.stoneTop, b.stoneTop, t),
+      stoneFace: mixHex(a.stoneFace, b.stoneFace, t),
+      stoneLine: b.stoneLine,
+      archMain: mixHex(a.archMain, b.archMain, t),
+      archShadow: mixHex(a.archShadow, b.archShadow, t),
+      foliage: mixHex(a.foliage, b.foliage, t),
+      foliageLight: mixHex(a.foliageLight, b.foliageLight, t),
+      mote: b.mote
+    };
+  }
+
+  function drawSkyAndAtmosphere(b, time) {
+    var skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.84);
+    skyGrad.addColorStop(0, b.skyTop);
+    skyGrad.addColorStop(0.54, b.skyMid);
+    skyGrad.addColorStop(1, b.skyHor);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Celestial Sun / Moon Orb */
+    var sunX = W * 0.72;
+    var sunY = H * 0.25 + Math.sin(time * 0.25) * 6;
+    var halo = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, Math.min(W, H) * 0.36);
+    halo.addColorStop(0, "rgba(255, 246, 214, 0.55)");
+    halo.addColorStop(0.35, "rgba(255, 234, 180, 0.16)");
+    halo.addColorStop(1, "rgba(255, 234, 180, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, Math.min(W, H) * 0.36, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = b.sunColor;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, Math.min(W, H) * 0.042, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Diagonal Volumetric Sunbeams */
+    ctx.save();
+    for (var ri = 0; ri < 4; ri++) {
+      var rx = W * (0.28 + ri * 0.18) + Math.sin(time * 0.3 + ri) * 18;
+      var rw = 55 + ri * 22;
+      ctx.fillStyle = b.rayColor;
+      ctx.beginPath();
+      ctx.moveTo(rx, 0);
+      ctx.lineTo(rx + rw, 0);
+      ctx.lineTo(rx - 140 + rw * 1.4, H * 0.8);
+      ctx.lineTo(rx - 140, H * 0.8);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawParallaxHills(b, sx) {
+    /* Far ridge */
+    ctx.fillStyle = b.hillFar;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var x = 0; x <= W + 40; x += 40) {
+      var wx = x + sx * 0.08;
+      var y = H * 0.55 + Math.sin(wx * 0.0028) * 34 + Math.cos(wx * 0.0065) * 16;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+
+    /* Distant classical aqueduct silhouettes */
+    var aqSpan = 110;
+    var aqOffset = (sx * 0.18) % aqSpan;
+    var aqBaseY = H * 0.64;
+    ctx.fillStyle = b.aqueduct;
+    for (var ax = -aqOffset - aqSpan; ax < W + aqSpan; ax += aqSpan) {
+      ctx.fillRect(ax, aqBaseY - 46, aqSpan, 10);
+      ctx.fillRect(ax + 8, aqBaseY - 36, 14, 48);
+      ctx.beginPath();
+      ctx.arc(ax + aqSpan * 0.55, aqBaseY - 22, 32, Math.PI, 0, false);
+      ctx.lineTo(ax + aqSpan * 0.55 + 32, aqBaseY - 36);
+      ctx.lineTo(ax + aqSpan * 0.55 - 32, aqBaseY - 36);
+      ctx.closePath();
+      ctx.fill();
     }
 
-    function makeGrassTexture() {
-      var c = document.createElement("canvas");
-      c.width = 256; c.height = 256;
-      var ctx = c.getContext("2d");
-      ctx.fillStyle = "#5c7054";
-      ctx.fillRect(0, 0, 256, 256);
-      for (var i = 0; i < 3600; i++) {
-        var x = Math.random() * 256;
-        var y = Math.random() * 256;
-        var d = Math.floor(Math.random() * 48) - 24;
-        ctx.fillStyle = "rgba(" + (90 + d) + "," + (115 + d) + "," + (82 + d) + ",0.28)";
-        ctx.fillRect(x, y, 2, 4);
-      }
-      var tex = new THREE.CanvasTexture(c);
-      if ("sRGBEncoding" in THREE) tex.encoding = THREE.sRGBEncoding;
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(4, 4);
-      return tex;
+    /* Near rolling olive hills + cypress silhouettes */
+    ctx.fillStyle = b.hillNear;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var x2 = 0; x2 <= W + 30; x2 += 30) {
+      var wx2 = x2 + sx * 0.26;
+      var y2 = H * 0.63 + Math.sin(wx2 * 0.004 + 1.2) * 24 + Math.cos(wx2 * 0.009) * 12;
+      ctx.lineTo(x2, y2);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+
+    /* Distant cypress spires along hill */
+    var cSpan = 190;
+    var cOff = (sx * 0.26) % cSpan;
+    for (var cx = -cOff - 60; cx < W + 120; cx += cSpan) {
+      var hillY = H * 0.63 + Math.sin((cx + sx * 0.26) * 0.004 + 1.2) * 24;
+      ctx.fillStyle = b.hillNear;
+      ctx.beginPath();
+      ctx.moveTo(cx, hillY - 44);
+      ctx.quadraticCurveTo(cx + 11, hillY - 12, cx + 7, hillY + 8);
+      ctx.lineTo(cx - 7, hillY + 8);
+      ctx.quadraticCurveTo(cx - 11, hillY - 12, cx, hillY - 44);
+      ctx.fill();
+    }
+  }
+
+  function drawClassicalArch(b, screenX, groundY, arch, time) {
+    var archW = 196;
+    var archH = Math.min(285, H * 0.43);
+    var topY = groundY - archH;
+    var colW = 28;
+    var innerR = (archW - colW * 2) * 0.5;
+    var springY = topY + archH * 0.36;
+
+    /* Background garden cypress or olive tree beside the arch */
+    var treeX = screenX + archW * 0.5 + 68;
+    if (arch.treeType === "cypress") {
+      ctx.fillStyle = "#3E2E20";
+      ctx.fillRect(treeX - 3, groundY - 34, 6, 34);
+      ctx.fillStyle = b.foliage;
+      ctx.beginPath();
+      ctx.moveTo(treeX, groundY - 175);
+      ctx.quadraticCurveTo(treeX + 24, groundY - 95, treeX + 16, groundY - 26);
+      ctx.lineTo(treeX - 16, groundY - 26);
+      ctx.quadraticCurveTo(treeX - 24, groundY - 95, treeX, groundY - 175);
+      ctx.fill();
+      ctx.fillStyle = b.foliageLight;
+      ctx.beginPath();
+      ctx.moveTo(treeX - 2, groundY - 170);
+      ctx.quadraticCurveTo(treeX - 18, groundY - 95, treeX - 12, groundY - 28);
+      ctx.lineTo(treeX - 2, groundY - 28);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = "#483626";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(treeX, groundY);
+      ctx.quadraticCurveTo(treeX - 6, groundY - 42, treeX + 4, groundY - 76);
+      ctx.stroke();
+      ctx.fillStyle = b.foliage;
+      ctx.beginPath();
+      ctx.arc(treeX - 14, groundY - 88, 28, 0, Math.PI * 2);
+      ctx.arc(treeX + 16, groundY - 84, 25, 0, Math.PI * 2);
+      ctx.arc(treeX, groundY - 104, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = b.foliageLight;
+      ctx.beginPath();
+      ctx.arc(treeX - 8, groundY - 102, 20, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    function makeGlowTexture() {
-      var c = document.createElement("canvas");
-      c.width = 64; c.height = 64;
-      var ctx = c.getContext("2d");
-      var grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, "rgba(255, 240, 200, 1)");
-      grad.addColorStop(0.32, "rgba(229, 196, 128, 0.5)");
-      grad.addColorStop(1, "rgba(229, 196, 128, 0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 64, 64);
-      return new THREE.CanvasTexture(c);
-    }
+    /* Outer Limestone Arch Silhouette with Cutout */
+    ctx.save();
+    ctx.fillStyle = b.archMain;
+    ctx.beginPath();
+    ctx.moveTo(screenX - archW * 0.5, groundY);
+    ctx.lineTo(screenX - archW * 0.5, topY);
+    ctx.lineTo(screenX + archW * 0.5, topY);
+    ctx.lineTo(screenX + archW * 0.5, groundY);
+    ctx.lineTo(screenX + innerR, groundY);
+    ctx.lineTo(screenX + innerR, springY);
+    ctx.arc(screenX, springY, innerR, 0, Math.PI, true);
+    ctx.lineTo(screenX - innerR, groundY);
+    ctx.closePath();
+    ctx.fill();
 
-    function makeSkyTexture(topHex, horizonHex) {
-      var c = document.createElement("canvas");
-      c.width = 64; c.height = 256;
-      var ctx = c.getContext("2d");
-      var g = ctx.createLinearGradient(0, 0, 0, 256);
-      var top = "#" + new THREE.Color(topHex).getHexString();
-      var hor = "#" + new THREE.Color(horizonHex).getHexString();
-      g.addColorStop(0, top);
-      g.addColorStop(0.62, hor);
-      g.addColorStop(1, top);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 64, 256);
-      var tex = new THREE.CanvasTexture(c);
-      if ("sRGBEncoding" in THREE) tex.encoding = THREE.sRGBEncoding;
-      tex.generateMipmaps = false;
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      return tex;
-    }
+    /* Inner depth bevel shadow */
+    ctx.strokeStyle = b.archShadow;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(screenX - innerR, groundY);
+    ctx.lineTo(screenX - innerR, springY);
+    ctx.arc(screenX, springY, innerR, Math.PI, 0, false);
+    ctx.lineTo(screenX + innerR, groundY);
+    ctx.stroke();
 
-    var BIOME_SKIES = BIOMES.map(function (b) { return makeSkyTexture(b.sky, b.horizon); });
+    /* Cornice & Pediment Trim */
+    ctx.fillStyle = b.archShadow;
+    ctx.fillRect(screenX - archW * 0.5 - 6, topY - 8, archW + 12, 9);
+    ctx.fillStyle = b.stoneTop;
+    ctx.fillRect(screenX - archW * 0.5 - 8, topY - 13, archW + 16, 6);
 
-    var eyeCanvas = document.createElement("canvas");
-    eyeCanvas.width = 128; eyeCanvas.height = 128;
-    var eyeTex = new THREE.CanvasTexture(eyeCanvas);
-    if ("sRGBEncoding" in THREE) eyeTex.encoding = THREE.sRGBEncoding;
+    /* Column Bases & Capitals */
+    [-1, 1].forEach(function (side) {
+      var cx = screenX + side * (archW * 0.5 - colW * 0.5);
+      ctx.fillStyle = b.archShadow;
+      ctx.fillRect(cx - colW * 0.62, groundY - 10, colW * 1.24, 10);
+      ctx.fillRect(cx - colW * 0.58, springY - 6, colW * 1.16, 6);
+    });
 
-    function updateEyeTexture(hex) {
-      var ctx = eyeCanvas.getContext("2d");
-      ctx.clearRect(0, 0, 128, 128);
-      var sg = ctx.createRadialGradient(64, 64, 18, 64, 64, 62);
-      sg.addColorStop(0, "#FAF8F2");
-      sg.addColorStop(1, "#DED7CB");
-      ctx.fillStyle = sg;
-      ctx.fillRect(0, 0, 128, 128);
+    /* Golden Keystone Diamond */
+    var ky = springY - innerR - 15;
+    ctx.fillStyle = "#C5AA70";
+    ctx.beginPath();
+    ctx.moveTo(screenX, ky - 11);
+    ctx.lineTo(screenX + 8, ky);
+    ctx.lineTo(screenX, ky + 11);
+    ctx.lineTo(screenX - 8, ky);
+    ctx.closePath();
+    ctx.fill();
 
-      var base = new THREE.Color(hex || "#467054");
-      var dark = base.clone().multiplyScalar(0.45);
-      var light = base.clone().lerp(new THREE.Color("#FFFFFF"), 0.25);
+    /* Hanging Brass Lantern inside the Arch */
+    var sway = Math.sin(time * 1.8 + arch.seq) * 0.08;
+    var lanTopY = springY - innerR + 2;
+    var lanY = lanTopY + 28;
+    var lanX = screenX + Math.sin(sway) * 24;
+    ctx.strokeStyle = "#7D6742";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(screenX, lanTopY);
+    ctx.lineTo(lanX, lanY);
+    ctx.stroke();
 
-      ctx.save();
-      ctx.beginPath(); ctx.arc(64, 64, 38, 0, Math.PI * 2); ctx.clip();
-      var ig = ctx.createRadialGradient(64, 54, 6, 64, 64, 40);
-      ig.addColorStop(0, "#" + light.getHexString());
-      ig.addColorStop(0.65, "#" + base.getHexString());
-      ig.addColorStop(1, "#" + dark.getHexString());
-      ctx.fillStyle = ig;
-      ctx.fillRect(24, 24, 80, 80);
+    var lGlow = ctx.createRadialGradient(lanX, lanY + 6, 2, lanX, lanY + 6, 36);
+    lGlow.addColorStop(0, "rgba(255, 232, 168, 0.7)");
+    lGlow.addColorStop(1, "rgba(255, 232, 168, 0)");
+    ctx.fillStyle = lGlow;
+    ctx.beginPath();
+    ctx.arc(lanX, lanY + 6, 36, 0, Math.PI * 2);
+    ctx.fill();
 
-      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.fillStyle = "#FFE6A3";
+    ctx.beginPath();
+    ctx.arc(lanX, lanY + 6, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Crossroad Archway Portal Indicator */
+    if (arch.isBranch) {
+      var highY = groundY - 148;
+      ctx.strokeStyle = "rgba(229, 198, 130, 0.78)";
       ctx.lineWidth = 1.5;
-      for (var i = 0; i < 26; i++) {
-        var a = (i / 26) * Math.PI * 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(screenX, highY, 22, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#E8D29E";
+      ctx.font = "700 9px 'DM Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("↑ " + BIOMES[branchChoices.high].name.toUpperCase(), screenX, highY - 30);
+    }
+    ctx.restore();
+  }
+
+  function drawFragment(screenX, fragY, time) {
+    var bob = Math.sin(time * 3.1) * 7;
+    var y = fragY + bob;
+
+    /* Aura glow */
+    var grad = ctx.createRadialGradient(screenX, y, 2, screenX, y, 42);
+    grad.addColorStop(0, "rgba(255, 242, 194, 0.85)");
+    grad.addColorStop(0.45, "rgba(197, 170, 112, 0.28)");
+    grad.addColorStop(1, "rgba(197, 170, 112, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(screenX, y, 42, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Outer rotating astrolabe ring */
+    ctx.save();
+    ctx.translate(screenX, y);
+    ctx.rotate(time * 0.9);
+    ctx.strokeStyle = "#E2CB96";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 18, 11, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.rotate(-time * 1.7);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 11, 18, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    /* Inner diamond crystal */
+    ctx.fillStyle = "#FFF5D6";
+    ctx.beginPath();
+    ctx.moveTo(screenX, y - 10);
+    ctx.lineTo(screenX + 7, y);
+    ctx.lineTo(screenX, y + 10);
+    ctx.lineTo(screenX - 7, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawPromenadeFloor(b, groundY, sx) {
+    /* Top limestone walkway surface */
+    ctx.fillStyle = b.stoneTop;
+    ctx.fillRect(0, groundY, W, 16);
+
+    /* Stone slab joints */
+    var slabW = 84;
+    var off = sx % slabW;
+    ctx.strokeStyle = b.stoneLine;
+    ctx.lineWidth = 1.2;
+    for (var x = -off - slabW; x < W + slabW; x += slabW) {
+      ctx.beginPath();
+      ctx.moveTo(x, groundY);
+      ctx.lineTo(x - 12, groundY + 16);
+      ctx.stroke();
+    }
+
+    /* Deep terrace cliff face below */
+    var wallGrad = ctx.createLinearGradient(0, groundY + 16, 0, H);
+    wallGrad.addColorStop(0, b.stoneFace);
+    wallGrad.addColorStop(1, "#0B2017");
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, groundY + 16, W, H - (groundY + 16));
+
+    /* Subtle horizontal masonry courses */
+    ctx.strokeStyle = "rgba(11, 32, 23, 0.16)";
+    for (var row = 0; row < 4; row++) {
+      var ry = groundY + 34 + row * 28;
+      if (ry < H) {
         ctx.beginPath();
-        ctx.moveTo(64 + Math.cos(a) * 14, 64 + Math.sin(a) * 14);
-        ctx.lineTo(64 + Math.cos(a) * 35, 64 + Math.sin(a) * 35);
+        ctx.moveTo(0, ry);
+        ctx.lineTo(W, ry);
         ctx.stroke();
       }
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.arc(64, 64, 37, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(18, 18, 18, 0.52)";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      ctx.beginPath(); ctx.arc(64, 64, 16, 0, Math.PI * 2);
-      ctx.fillStyle = "#131214"; ctx.fill();
-
-      ctx.beginPath(); ctx.arc(51, 50, 7.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 252, 244, 0.94)"; ctx.fill();
-      ctx.beginPath(); ctx.arc(76, 76, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 252, 244, 0.65)"; ctx.fill();
-
-      eyeTex.needsUpdate = true;
     }
-
-    /* 4. SCENE & LIGHTING */
-    var scene = new THREE.Scene();
-    var fog = new THREE.FogExp2(BIOMES[0].fog, BIOMES[0].fogDensity);
-    scene.fog = fog;
-    scene.background = BIOME_SKIES[0];
-
-    var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 240);
-
-    var hemiLight = new THREE.HemisphereLight(BIOMES[0].hemiSky, BIOMES[0].hemiGround, 0.95);
-    scene.add(hemiLight);
-
-    var sunLight = new THREE.DirectionalLight(BIOMES[0].sunColor, BIOMES[0].sunInt);
-    sunLight.position.set(14, 24, 12);
-    sunLight.castShadow = true;
-    var sMapSize = isMobile ? 512 : 1024;
-    sunLight.shadow.mapSize.width = sMapSize;
-    sunLight.shadow.mapSize.height = sMapSize;
-    sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 90;
-    sunLight.shadow.camera.left = -22;
-    sunLight.shadow.camera.right = 22;
-    sunLight.shadow.camera.top = 24;
-    sunLight.shadow.camera.bottom = -24;
-    sunLight.shadow.bias = -0.0006;
-    scene.add(sunLight);
-    scene.add(sunLight.target);
-
-    var rimLight = new THREE.DirectionalLight(0xe5c88c, 0.52);
-    rimLight.position.set(-10, 8, -18);
-    scene.add(rimLight);
-
-    var stoneTex = makeStoneTexture();
-    var grassTex = makeGrassTexture();
-    var glowTex = makeGlowTexture();
-
-    var matStone = new THREE.MeshStandardMaterial({ color: BIOMES[0].stone, map: stoneTex, roughness: 0.86, metalness: 0.04 });
-    var matCurb = new THREE.MeshStandardMaterial({ color: BIOMES[0].curb, roughness: 0.82, metalness: 0.05 });
-    var matGround = new THREE.MeshStandardMaterial({ color: BIOMES[0].ground, map: grassTex, roughness: 0.95, metalness: 0.0 });
-    var matTree = new THREE.MeshStandardMaterial({ color: BIOMES[0].tree, roughness: 0.88, metalness: 0.02 });
-    var matTrunk = new THREE.MeshStandardMaterial({ color: 0x4b3b2c, roughness: 0.92 });
-    var matBronze = new THREE.MeshStandardMaterial({ color: 0xc5aa70, roughness: 0.34, metalness: 0.78 });
-    var matDarkBronze = new THREE.MeshStandardMaterial({ color: 0x625034, roughness: 0.44, metalness: 0.68 });
-    var matLanternGlow = new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xe6b45c, emissiveIntensity: 1.4, roughness: 0.2 });
-
-    function createArchGeo(totalW, totalH, archR, springY, depth) {
-      var s = new THREE.Shape();
-      s.moveTo(-totalW / 2, 0);
-      s.lineTo(-totalW / 2, totalH);
-      s.lineTo(totalW / 2, totalH);
-      s.lineTo(totalW / 2, 0);
-      s.lineTo(archR, 0);
-      s.lineTo(archR, springY);
-      s.absarc(0, springY, archR, 0, Math.PI, false);
-      s.lineTo(-archR, 0);
-      s.closePath();
-      var g = new THREE.ExtrudeGeometry(s, { depth: depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1, curveSegments: 18 });
-      g.translate(0, 0, -depth / 2);
-      return g;
-    }
-
-    var grandArchGeo = createArchGeo(9.6, 6.8, 3.65, 3.0, 0.9);
-    var sideArchGeo = createArchGeo(4.4, 4.9, 1.45, 2.55, 0.55);
-    var branchArchGeo = createArchGeo(2.85, 5.2, 1.05, 2.65, 0.68);
-    var pillarGeo = new THREE.CylinderGeometry(0.28, 0.34, 4.4, 12);
-    var cypressGeo = new THREE.ConeGeometry(0.95, 4.2, 7);
-    var oliveCrownGeo = new THREE.DodecahedronGeometry(1.35, 1);
-    var curbGeo = new THREE.BoxGeometry(0.45, 0.42, 11.05);
-    var roadGeo = new THREE.PlaneGeometry(7.6, 11.05);
-    roadGeo.rotateX(-Math.PI / 2);
-    var sideGroundGeo = new THREE.PlaneGeometry(52, 11.05);
-    sideGroundGeo.rotateX(-Math.PI / 2);
-
-    /* 5. STYLIZED CHARACTER */
-    var charMats = {
-      skin: new THREE.MeshStandardMaterial({ color: state.skin, roughness: 0.62, metalness: 0.02 }),
-      hair: new THREE.MeshStandardMaterial({ color: state.hairColor, roughness: 0.68, metalness: 0.05 }),
-      eyeIris: new THREE.MeshStandardMaterial({ map: eyeTex, roughness: 0.14, metalness: 0.02 }),
-      lash: new THREE.MeshStandardMaterial({ color: 0x221b18, roughness: 0.6 }),
-      lip: new THREE.MeshStandardMaterial({ color: 0xb97a6e, roughness: 0.55 }),
-      ivoryCloth: new THREE.MeshStandardMaterial({ color: 0xf1ebdc, roughness: 0.85, metalness: 0.03 }),
-      forestCloth: new THREE.MeshStandardMaterial({ color: 0x1e402f, roughness: 0.82, metalness: 0.04 }),
-      obsidianCloth: new THREE.MeshStandardMaterial({ color: 0x1d2621, roughness: 0.82, metalness: 0.08 }),
-      leather: new THREE.MeshStandardMaterial({ color: 0x5c3f28, roughness: 0.72, metalness: 0.06 }),
-      scarf: new THREE.MeshStandardMaterial({ color: 0xc8a463, roughness: 0.78, side: THREE.DoubleSide })
-    };
-
-    function buildCharacter() {
-      var root = new THREE.Group();
-      var bodyPivot = new THREE.Group();
-      root.add(bodyPivot);
-
-      var torsoPts = [
-        new THREE.Vector2(0.01, 0.0),
-        new THREE.Vector2(0.155, 0.04),
-        new THREE.Vector2(0.145, 0.22),
-        new THREE.Vector2(0.19, 0.44),
-        new THREE.Vector2(0.16, 0.54),
-        new THREE.Vector2(0.065, 0.58)
-      ];
-      var torsoMesh = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 14), charMats.ivoryCloth);
-      torsoMesh.position.y = 0.86;
-      torsoMesh.castShadow = true;
-      bodyPivot.add(torsoMesh);
-
-      var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.068, 0.14, 10), charMats.skin);
-      neck.position.y = 1.46;
-      bodyPivot.add(neck);
-
-      var headGroup = new THREE.Group();
-      headGroup.position.set(0, 1.63, 0);
-      bodyPivot.add(headGroup);
-
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.168, 20, 16), charMats.skin);
-      head.scale.set(0.92, 1.07, 0.96);
-      head.castShadow = true;
-      headGroup.add(head);
-
-      [-1, 1].forEach(function (side) {
-        var ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), charMats.skin);
-        ear.position.set(side * 0.152, -0.01, -0.008);
-        ear.scale.set(0.55, 1.0, 0.8);
-        headGroup.add(ear);
-      });
-
-      var nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.055, 8), charMats.skin);
-      nose.position.set(0, -0.02, 0.164);
-      nose.rotation.x = Math.PI * 0.46;
-      headGroup.add(nose);
-
-      [-1, 1].forEach(function (side) {
-        var eyeMesh = new THREE.Mesh(new THREE.CircleGeometry(0.036, 18), charMats.eyeIris);
-        eyeMesh.position.set(side * 0.061, 0.018, 0.148);
-        eyeMesh.rotation.y = side * 0.24;
-        eyeMesh.rotation.x = -0.04;
-        headGroup.add(eyeMesh);
-
-        var lash = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.0055, 6, 12, Math.PI * 0.85), charMats.lash);
-        lash.position.set(side * 0.061, 0.02, 0.146);
-        lash.rotation.y = side * 0.24;
-        lash.rotation.z = Math.PI * 0.08;
-        headGroup.add(lash);
-
-        var brow = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.009, 0.012), charMats.hair);
-        brow.position.set(side * 0.064, 0.068, 0.142);
-        brow.rotation.y = side * 0.22;
-        brow.rotation.z = side * -0.09;
-        headGroup.add(brow);
-      });
-
-      var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0055, 6, 12, Math.PI * 0.8), charMats.lip);
-      mouth.position.set(0, -0.068, 0.148);
-      mouth.rotation.z = Math.PI * 1.1;
-      mouth.rotation.x = 0.25;
-      headGroup.add(mouth);
-
-      var hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.178, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.59), charMats.hair);
-      hairCap.scale.set(0.95, 1.07, 1.0);
-      hairCap.position.set(0, 0.018, -0.01);
-      hairCap.rotation.x = -0.18;
-      hairCap.castShadow = true;
-      headGroup.add(hairCap);
-
-      var bangL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), charMats.hair);
-      bangL.scale.set(1.25, 0.55, 0.7);
-      bangL.position.set(-0.075, 0.112, 0.115);
-      bangL.rotation.z = 0.35;
-      headGroup.add(bangL);
-      var bangR = bangL.clone();
-      bangR.position.x = 0.075;
-      bangR.rotation.z = -0.35;
-      headGroup.add(bangR);
-
-      var hairGroups = {};
-      hairGroups.short = new THREE.Group();
-      var backShort = new THREE.Mesh(new THREE.SphereGeometry(0.165, 12, 10), charMats.hair);
-      backShort.scale.set(0.96, 0.85, 0.88);
-      backShort.position.set(0, -0.015, -0.04);
-      hairGroups.short.add(backShort);
-      headGroup.add(hairGroups.short);
-
-      hairGroups.bob = new THREE.Group();
-      var bobPts = [new THREE.Vector2(0.16, 0), new THREE.Vector2(0.20, 0.12), new THREE.Vector2(0.18, 0.25), new THREE.Vector2(0.14, 0.33)];
-      var bobBack = new THREE.Mesh(new THREE.LatheGeometry(bobPts, 14, Math.PI * 0.3, Math.PI * 1.4), charMats.hair);
-      bobBack.position.set(0, -0.21, -0.015);
-      bobBack.rotation.y = Math.PI;
-      bobBack.castShadow = true;
-      hairGroups.bob.add(bobBack);
-      headGroup.add(hairGroups.bob);
-
-      hairGroups.bun = new THREE.Group();
-      hairGroups.bun.add(backShort.clone());
-      var bunTop = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), charMats.hair);
-      bunTop.position.set(0, 0.145, -0.14);
-      bunTop.castShadow = true;
-      hairGroups.bun.add(bunTop);
-      var bunPin = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.005, 0.26, 6), matBronze);
-      bunPin.position.set(0, 0.145, -0.145);
-      bunPin.rotation.z = 1.15;
-      hairGroups.bun.add(bunPin);
-      headGroup.add(hairGroups.bun);
-
-      hairGroups.long = new THREE.Group();
-      var longSway = new THREE.Group();
-      longSway.position.set(0, 0.04, -0.115);
-      var longMass = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.20, 0.46, 12), charMats.hair);
-      longMass.scale.set(1.02, 1, 0.55);
-      longMass.position.set(0, -0.23, -0.03);
-      longMass.castShadow = true;
-      longSway.add(longMass);
-      hairGroups.long.add(longSway);
-      headGroup.add(hairGroups.long);
-
-      function makeArm(side) {
-        var shoulder = new THREE.Group();
-        shoulder.position.set(side * 0.215, 1.38, 0);
-        var sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.28, 10), charMats.ivoryCloth);
-        sleeve.position.y = -0.13; sleeve.castShadow = true;
-        shoulder.add(sleeve);
-        var forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.26, 10), charMats.ivoryCloth);
-        forearm.position.y = -0.37;
-        shoulder.add(forearm);
-        var hand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), charMats.skin);
-        hand.position.y = -0.52;
-        shoulder.add(hand);
-        return { pivot: shoulder, sleeve: sleeve, forearm: forearm };
-      }
-      var leftArm = makeArm(-1);
-      var rightArm = makeArm(1);
-      bodyPivot.add(leftArm.pivot, rightArm.pivot);
-
-      function makeLeg(side) {
-        var hip = new THREE.Group();
-        hip.position.set(side * 0.095, 0.87, 0);
-        var thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.06, 0.42, 10), charMats.obsidianCloth);
-        thigh.position.y = -0.21; thigh.castShadow = true;
-        hip.add(thigh);
-        var knee = new THREE.Group();
-        knee.position.y = -0.42;
-        var shin = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.048, 0.34, 10), charMats.obsidianCloth);
-        shin.position.y = -0.17;
-        knee.add(shin);
-        var boot = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.055, 0.14, 10), charMats.leather);
-        boot.position.y = -0.37;
-        knee.add(boot);
-        var foot = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.065, 0.19), charMats.leather);
-        foot.position.set(0, -0.42, 0.045); foot.castShadow = true;
-        knee.add(foot);
-        hip.add(knee);
-        return { hip: hip, knee: knee };
-      }
-      var leftLeg = makeLeg(-1);
-      var rightLeg = makeLeg(1);
-      bodyPivot.add(leftLeg.hip, rightLeg.hip);
-
-      var outfitGroups = {};
-
-      outfitGroups.archivist = new THREE.Group();
-      var archSkirtPts = [new THREE.Vector2(0.27, 0.0), new THREE.Vector2(0.22, 0.28), new THREE.Vector2(0.155, 0.46)];
-      var archSkirt = new THREE.Mesh(new THREE.LatheGeometry(archSkirtPts, 14), charMats.ivoryCloth);
-      archSkirt.position.y = 0.48; archSkirt.castShadow = true;
-      outfitGroups.archivist.add(archSkirt);
-      var belt = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.168, 0.065, 14), charMats.leather);
-      belt.position.y = 0.96; outfitGroups.archivist.add(belt);
-      var buckle = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.02), matBronze);
-      buckle.position.set(0, 0.96, 0.162); outfitGroups.archivist.add(buckle);
-      var satchel = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.19, 0.08), charMats.leather);
-      satchel.position.set(0.14, 0.9, -0.17); satchel.rotation.z = 0.14;
-      outfitGroups.archivist.add(satchel);
-      var strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 6, 18), charMats.leather);
-      strap.position.set(0, 1.15, 0); strap.rotation.y = Math.PI * 0.5; strap.rotation.x = 0.65; strap.scale.set(0.76, 1.1, 1);
-      outfitGroups.archivist.add(strap);
-      bodyPivot.add(outfitGroups.archivist);
-
-      outfitGroups.wanderer = new THREE.Group();
-      var wHem = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.215, 0.26, 14), charMats.forestCloth);
-      wHem.position.y = 0.80; wHem.castShadow = true;
-      outfitGroups.wanderer.add(wHem);
-      var collar = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.036, 8, 16), charMats.scarf);
-      collar.position.y = 1.42; collar.rotation.x = Math.PI * 0.52;
-      outfitGroups.wanderer.add(collar);
-      var scarfPivot = new THREE.Group();
-      scarfPivot.position.set(0.06, 1.40, -0.13);
-      var scarfSegs = [];
-      for (var i = 0; i < 4; i++) {
-        var seg = new THREE.Mesh(new THREE.BoxGeometry(0.11 - i * 0.012, 0.18, 0.02), charMats.scarf);
-        seg.position.set(0, -0.09, 0);
-        var wrap = new THREE.Group();
-        wrap.position.set(0, i === 0 ? 0 : -0.16, 0);
-        wrap.add(seg);
-        if (i === 0) scarfPivot.add(wrap);
-        else scarfSegs[i - 1].add(wrap);
-        scarfSegs.push(wrap);
-      }
-      outfitGroups.wanderer.add(scarfPivot);
-      bodyPivot.add(outfitGroups.wanderer);
-
-      outfitGroups.phoenix = new THREE.Group();
-      var pSkirt = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.31, 0), new THREE.Vector2(0.24, 0.30), new THREE.Vector2(0.16, 0.50)], 14), charMats.obsidianCloth);
-      pSkirt.position.y = 0.45; pSkirt.castShadow = true;
-      outfitGroups.phoenix.add(pSkirt);
-      var shoulderArc = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.038, 8, 16, Math.PI * 1.15), matBronze);
-      shoulderArc.position.set(0, 1.40, -0.02); shoulderArc.rotation.x = Math.PI * 0.48; shoulderArc.rotation.z = -0.25;
-      outfitGroups.phoenix.add(shoulderArc);
-      var capePivot = new THREE.Group();
-      capePivot.position.set(0, 1.40, -0.14);
-      [-1, 1].forEach(function (side) {
-        var plume = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.72, 6), charMats.forestCloth);
-        plume.scale.set(1.2, 1, 0.18); plume.position.set(side * 0.13, -0.36, -0.03);
-        plume.rotation.z = side * 0.16; plume.rotation.x = Math.PI;
-        capePivot.add(plume);
-        var trim = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.62, 0.02), matBronze);
-        trim.position.set(side * 0.17, -0.32, -0.05); trim.rotation.z = side * 0.22;
-        capePivot.add(trim);
-      });
-      var crestPin = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), matBronze);
-      crestPin.position.set(0, 1.33, 0.165);
-      outfitGroups.phoenix.add(crestPin);
-      outfitGroups.phoenix.add(capePivot);
-      bodyPivot.add(outfitGroups.phoenix);
-
-      return {
-        root: root, bodyPivot: bodyPivot, headGroup: headGroup, torsoMesh: torsoMesh,
-        leftArm: leftArm, rightArm: rightArm, leftLeg: leftLeg, rightLeg: rightLeg,
-        hairGroups: hairGroups, longSway: longSway, outfitGroups: outfitGroups,
-        scarfSegs: scarfSegs, capePivot: capePivot
-      };
-    }
-
-    var heroChar = buildCharacter();
-    scene.add(heroChar.root);
-
-    function applyCharacterAppearance() {
-      charMats.skin.color.set(state.skin || SKIN_SWATCHES[1]);
-      charMats.hair.color.set(state.hairColor || HAIR_SWATCHES[1]);
-      updateEyeTexture(state.eye || EYE_SWATCHES[2]);
-      var isFemale = state.gender === "female";
-      heroChar.torsoMesh.scale.set(isFemale ? 0.94 : 1.08, 1.0, isFemale ? 0.94 : 1.04);
-      heroChar.leftArm.pivot.position.x = isFemale ? -0.205 : -0.232;
-      heroChar.rightArm.pivot.position.x = isFemale ? 0.205 : 0.232;
-      var topMat = state.outfit === "wanderer" ? charMats.forestCloth : (state.outfit === "phoenix" ? charMats.obsidianCloth : charMats.ivoryCloth);
-      heroChar.torsoMesh.material = topMat;
-      heroChar.leftArm.sleeve.material = topMat;
-      heroChar.rightArm.sleeve.material = topMat;
-      heroChar.leftArm.forearm.material = topMat;
-      heroChar.rightArm.forearm.material = topMat;
-      Object.keys(heroChar.outfitGroups).forEach(function (k) { heroChar.outfitGroups[k].visible = (k === state.outfit); });
-      Object.keys(heroChar.hairGroups).forEach(function (k) { heroChar.hairGroups[k].visible = (k === state.hairStyle); });
-    }
-    applyCharacterAppearance();
-
-    /* 6. THREE DEDICATED AREAS */
-    var mirrorGroup = new THREE.Group();
-    mirrorGroup.position.set(-120, 0, 0);
-    var mBase = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.75, 0.25, 24), matStone);
-    mBase.position.y = -0.12; mBase.receiveShadow = true; mirrorGroup.add(mBase);
-    var mRim = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.06, 8, 32), matBronze);
-    mRim.rotation.x = Math.PI * 0.5; mRim.position.y = 0.01; mirrorGroup.add(mRim);
-    var mArch = new THREE.Mesh(createArchGeo(4.8, 5.0, 1.85, 2.55, 0.55), matStone);
-    mArch.position.set(0, -0.05, -2.1); mArch.castShadow = true; mirrorGroup.add(mArch);
-    var mKeystone = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), matBronze);
-    mKeystone.position.set(0, 4.45, -1.78); mirrorGroup.add(mKeystone);
-    var mFloor = new THREE.Mesh(new THREE.CircleGeometry(28, 28), matGround);
-    mFloor.rotation.x = -Math.PI * 0.5; mFloor.position.y = -0.25; mFloor.receiveShadow = true; mirrorGroup.add(mFloor);
-    scene.add(mirrorGroup);
-
-    var sanctGroup = new THREE.Group();
-    sanctGroup.position.set(120, 0, 0);
-    var sGround = new THREE.Mesh(new THREE.CircleGeometry(36, 32), matGround);
-    sGround.rotation.x = -Math.PI * 0.5; sGround.position.y = -0.28; sGround.receiveShadow = true;
-    sanctGroup.add(sGround);
-
-    var sanctParts = {};
-    sanctParts.base = new THREE.Group();
-    var sStep1 = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 6.2, 0.35, 28), matStone);
-    sStep1.position.y = -0.1; sStep1.receiveShadow = true; sanctParts.base.add(sStep1);
-    sanctGroup.add(sanctParts.base);
-
-    sanctParts.colW = new THREE.Mesh(pillarGeo, matStone);
-    sanctParts.colW.position.set(-4.1, 2.2, 0); sanctParts.colW.castShadow = true; sanctGroup.add(sanctParts.colW);
-    sanctParts.colE = new THREE.Mesh(pillarGeo, matStone);
-    sanctParts.colE.position.set(4.1, 2.2, 0); sanctParts.colE.castShadow = true; sanctGroup.add(sanctParts.colE);
-
-    sanctParts.archW = new THREE.Mesh(sideArchGeo, matStone);
-    sanctParts.archW.position.set(-4.1, 0, -2.2); sanctParts.archW.rotation.y = 0.65; sanctGroup.add(sanctParts.archW);
-    sanctParts.archE = new THREE.Mesh(sideArchGeo, matStone);
-    sanctParts.archE.position.set(4.1, 0, -2.2); sanctParts.archE.rotation.y = -0.65; sanctGroup.add(sanctParts.archE);
-
-    sanctParts.centerArch = new THREE.Mesh(grandArchGeo, matStone);
-    sanctParts.centerArch.position.set(0, 0, -1.6); sanctParts.centerArch.castShadow = true; sanctGroup.add(sanctParts.centerArch);
-
-    sanctParts.step = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.4, 0.55, 22), matCurb);
-    sanctParts.step.position.y = 0.35; sanctGroup.add(sanctParts.step);
-
-    sanctParts.braziers = new THREE.Group();
-    [-2.6, 2.6].forEach(function (bx) {
-      var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.22, 1.3, 10), matDarkBronze);
-      stand.position.set(bx, 0.72, 1.2); sanctParts.braziers.add(stand);
-      var ember = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), matLanternGlow);
-      ember.position.set(bx, 1.48, 1.2); sanctParts.braziers.add(ember);
-    });
-    var sPoint = new THREE.PointLight(0xffcb78, 1.8, 18);
-    sPoint.position.set(0, 3.2, 1.8); sanctParts.braziers.add(sPoint);
-    sanctGroup.add(sanctParts.braziers);
-
-    sanctParts.seal = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.9, 20), matDarkBronze);
-    sanctParts.seal.position.y = 1.0; sanctGroup.add(sanctParts.seal);
-
-    sanctParts.phoenixCore = new THREE.Group();
-    sanctParts.phoenixCore.position.set(0, 2.15, 0);
-    var pBodyPts = [new THREE.Vector2(0.05, 0), new THREE.Vector2(0.32, 0.35), new THREE.Vector2(0.42, 0.85), new THREE.Vector2(0.26, 1.35), new THREE.Vector2(0.14, 1.8), new THREE.Vector2(0.19, 2.05), new THREE.Vector2(0.02, 2.22)];
-    var pBody = new THREE.Mesh(new THREE.LatheGeometry(pBodyPts, 14), matBronze);
-    pBody.castShadow = true; sanctParts.phoenixCore.add(pBody);
-    var pBeak = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.32, 6), matBronze);
-    pBeak.position.set(0, 1.98, 0.25); pBeak.rotation.x = Math.PI * 0.45; sanctParts.phoenixCore.add(pBeak);
-    for (var ci = 0; ci < 3; ci++) {
-      var crest = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.48, 5), matBronze);
-      crest.position.set(0, 2.22 - ci * 0.05, -0.06 - ci * 0.08);
-      crest.rotation.x = -0.55 - ci * 0.25;
-      sanctParts.phoenixCore.add(crest);
-    }
-    sanctGroup.add(sanctParts.phoenixCore);
-
-    function makeWing(side) {
-      var wg = new THREE.Group();
-      wg.position.set(side * 0.28, 3.15, -0.05);
-      for (var i = 0; i < 6; i++) {
-        var len = 1.45 + i * 0.36;
-        var blade = new THREE.Mesh(new THREE.BoxGeometry(len, 0.26 - i * 0.022, 0.08), matBronze);
-        blade.position.set(side * (len * 0.5), i * 0.32 - 0.15, -i * 0.04);
-        blade.rotation.z = side * (0.28 + i * 0.11);
-        blade.castShadow = true;
-        wg.add(blade);
-      }
-      return wg;
-    }
-    sanctParts.wingInner = new THREE.Group(); sanctParts.wingInner.add(makeWing(-1));
-    sanctParts.wingOuter = new THREE.Group(); sanctParts.wingOuter.add(makeWing(1));
-    sanctGroup.add(sanctParts.wingInner, sanctParts.wingOuter);
-
-    sanctParts.tail = new THREE.Group();
-    [-0.35, 0, 0.35].forEach(function (ox) {
-      var curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(ox * 0.4, 2.35, -0.15),
-        new THREE.Vector3(ox, 1.5, -0.55),
-        new THREE.Vector3(ox * 1.6, 0.85, -1.15)
-      ]);
-      sanctParts.tail.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.045, 6, false), matBronze));
-    });
-    sanctGroup.add(sanctParts.tail);
-
-    sanctParts.lanternRing = new THREE.Group();
-    sanctParts.lanternRing.position.set(0, 3.6, 0);
-    for (var li = 0; li < 4; li++) {
-      var a = (li / 4) * Math.PI * 2;
-      var orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), matLanternGlow);
-      orb.position.set(Math.cos(a) * 5.2, Math.sin(a * 2) * 0.4, Math.sin(a) * 5.2);
-      sanctParts.lanternRing.add(orb);
-    }
-    sanctGroup.add(sanctParts.lanternRing);
-    scene.add(sanctGroup);
-
-    function updateSanctuaryBuild() {
-      var n = state.discovered.length;
-      sanctParts.base.visible = true;
-      sanctParts.colW.visible = n >= 1;
-      sanctParts.colE.visible = n >= 2;
-      sanctParts.archW.visible = n >= 3;
-      sanctParts.archE.visible = n >= 4;
-      sanctParts.centerArch.visible = n >= 5;
-      sanctParts.step.visible = n >= 6;
-      sanctParts.braziers.visible = n >= 8;
-      sanctParts.seal.visible = n >= 9;
-      sanctParts.phoenixCore.visible = n >= 10;
-      sanctParts.wingInner.visible = n >= 11;
-      sanctParts.wingOuter.visible = n >= 12;
-      sanctParts.tail.visible = n >= 14;
-      sanctParts.lanternRing.visible = n >= 18;
-
-      var total = Math.max(1, FACTS.length);
-      var stage = Math.min(12, Math.ceil((n / total) * 12));
-      document.getElementById("sanctuary-fill").style.width = Math.min(100, (n / total) * 100) + "%";
-      document.getElementById("sanctuary-stage").textContent = "Stage " + stage + " of 12";
-      document.getElementById("sanctuary-count").textContent = n + " / " + FACTS.length + " Fragments";
-
-      var quotes = [
-        "“Gather fragments along the arches to raise what endures.”",
-        "“Every arch begins with one steady stone placed in trust.”",
-        "“From quiet understanding, strength takes lasting shape.”",
-        "“Every ending is an invitation to rebuild something truer.”"
-      ];
-      var qi = n === 0 ? 0 : (n < 6 ? 1 : (n < 12 ? 2 : 3));
-      document.getElementById("sanctuary-quote").textContent = quotes[qi];
-    }
-
-    /* PROMENADE SEGMENTS */
-    var SEG_LEN = 11.0;
-    var SEG_COUNT = isMobile ? 10 : 12;
-    var LANES = [-2.4, 0, 2.4];
-    var segments = [];
-    var activeBiomeIdx = 0;
-    var segSeq = 0;
-    var branchChoices = { left: 1, right: 2 };
-
-    function makeFragmentMesh() {
-      var g = new THREE.Group();
-      var core = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), matBronze);
-      core.castShadow = true; g.add(core);
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.032, 6, 20), matBronze);
-      g.add(ring);
-      var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0.72, depthWrite: false }));
-      spr.scale.set(2.1, 2.1, 1); g.add(spr);
-      g.userData = { core: core, ring: ring };
-      return g;
-    }
-
-    function makeSegment(index) {
-      var group = new THREE.Group();
-      var road = new THREE.Mesh(roadGeo, matStone); road.receiveShadow = true; group.add(road);
-      var gLeft = new THREE.Mesh(sideGroundGeo, matGround); gLeft.position.set(-29.8, -0.14, 0); gLeft.receiveShadow = true; group.add(gLeft);
-      var gRight = new THREE.Mesh(sideGroundGeo, matGround); gRight.position.set(29.8, -0.14, 0); gRight.receiveShadow = true; group.add(gRight);
-      var cL = new THREE.Mesh(curbGeo, matCurb); cL.position.set(-3.95, 0.14, 0); cL.receiveShadow = true;
-      var cR = new THREE.Mesh(curbGeo, matCurb); cR.position.set(3.95, 0.14, 0); cR.receiveShadow = true;
-      group.add(cL, cR);
-
-      var grandArch = new THREE.Mesh(grandArchGeo, matStone);
-      grandArch.position.set(0, 0, -1.5); grandArch.castShadow = true; group.add(grandArch);
-
-      var tripleBranch = new THREE.Group();
-      [-2.4, 0, 2.4].forEach(function (bx, bi) {
-        var ba = new THREE.Mesh(branchArchGeo, matStone);
-        ba.position.set(bx, 0, -1.5); tripleBranch.add(ba);
-        var bulb = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), bi === 1 ? matBronze : matLanternGlow);
-        bulb.position.set(bx, 4.15, -1.1); tripleBranch.add(bulb);
-      });
-      group.add(tripleBranch);
-
-      var foliage = new THREE.Group();
-      [-6.2, 6.2, -9.8, 9.8].forEach(function (tx, idx) {
-        var tGroup = new THREE.Group();
-        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 2.2, 7), matTrunk);
-        trunk.position.y = 1.0; tGroup.add(trunk);
-        var isCypress = idx % 2 === 0;
-        var crown = new THREE.Mesh(isCypress ? cypressGeo : oliveCrownGeo, matTree);
-        crown.position.y = isCypress ? 3.5 : 2.9; crown.castShadow = true;
-        tGroup.add(crown);
-        tGroup.position.set(tx, -0.1, (idx - 1.5) * 2.1);
-        foliage.add(tGroup);
-      });
-      group.add(foliage);
-
-      var lanterns = new THREE.Group();
-      [-4.05, 4.05].forEach(function (lx) {
-        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.55, 6), matDarkBronze);
-        post.position.set(lx, 0.9, 1.5); lanterns.add(post);
-        var orb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), matLanternGlow);
-        orb.position.set(lx, 1.75, 1.5); lanterns.add(orb);
-      });
-      group.add(lanterns);
-
-      var fragment = makeFragmentMesh();
-      fragment.position.set(0, 1.35, -2.5);
-      group.add(fragment);
-
-      var segObj = {
-        group: group, grandArch: grandArch, tripleBranch: tripleBranch,
-        foliage: foliage, lanterns: lanterns, fragment: fragment,
-        z: -index * SEG_LEN, isBranch: false, branchTriggered: false,
-        hasFragment: false, fragCollected: false, fragLane: 1
-      };
-      group.position.z = segObj.z;
-      scene.add(group);
-      return segObj;
-    }
-
-    function populateSegment(seg, seqIdx) {
-      seg.branchTriggered = false;
-      seg.fragCollected = false;
-      var isBranch = (seqIdx > 2 && seqIdx % 6 === 0);
-      seg.isBranch = isBranch;
-      seg.tripleBranch.visible = isBranch;
-      seg.grandArch.visible = !isBranch && (seqIdx % 2 === 0);
-      seg.lanterns.visible = isBranch || rand() > 0.35;
-
-      seg.foliage.children.forEach(function (child) {
-        child.visible = rand() > 0.15;
-        var s = 0.82 + rand() * 0.45;
-        child.scale.set(s, s, s);
-      });
-
-      var spawnFrag = !isBranch && seqIdx > 1 && (seqIdx % 2 === 1);
-      seg.hasFragment = spawnFrag;
-      seg.fragment.visible = spawnFrag;
-      if (spawnFrag) {
-        var laneIdx = Math.floor(rand() * 3);
-        seg.fragLane = laneIdx;
-        seg.fragment.position.set(LANES[laneIdx], rand() > 0.65 ? 2.1 : 1.35, 0);
-      }
-    }
-
-    for (var si = 0; si < SEG_COUNT; si++) {
-      var segNew = makeSegment(si);
-      populateSegment(segNew, segSeq++);
-      segments.push(segNew);
-    }
-
-    var moteCount = isMobile ? 60 : 90;
-    var motePos = new Float32Array(moteCount * 3);
-    for (var mi = 0; mi < moteCount; mi++) {
-      motePos[mi * 3] = (Math.random() - 0.5) * 26;
-      motePos[mi * 3 + 1] = 0.8 + Math.random() * 5.8;
-      motePos[mi * 3 + 2] = -Math.random() * 80 + 10;
-    }
-    var moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
-    var motePoints = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: glowTex, size: 0.48, transparent: true, opacity: 0.72, depthWrite: false }));
-    scene.add(motePoints);
-
-    var biomeCur = {
-      fog: new THREE.Color(BIOMES[0].fog),
-      ground: new THREE.Color(BIOMES[0].ground),
-      stone: new THREE.Color(BIOMES[0].stone),
-      curb: new THREE.Color(BIOMES[0].curb),
-      tree: new THREE.Color(BIOMES[0].tree),
-      sun: new THREE.Color(BIOMES[0].sunColor),
-      hemiSky: new THREE.Color(BIOMES[0].hemiSky),
-      hemiGround: new THREE.Color(BIOMES[0].hemiGround)
-    };
-
-    function setBiome(idx) {
-      activeBiomeIdx = idx % BIOMES.length;
-      var b = BIOMES[activeBiomeIdx];
-      scene.background = BIOME_SKIES[activeBiomeIdx];
-      audio.setChord(activeBiomeIdx);
-      var others = [0, 1, 2].filter(function (i) { return i !== activeBiomeIdx; });
-      branchChoices = { left: others[0], right: others[1] };
-      document.getElementById("cue-left").textContent = "← " + BIOMES[branchChoices.left].name;
-      document.getElementById("cue-right").textContent = BIOMES[branchChoices.right].name + " →";
-
-      var banner = document.getElementById("biome-banner");
-      document.getElementById("biome-kicker").textContent = b.kicker;
-      document.getElementById("biome-name").textContent = b.name;
-      banner.classList.add("show");
-      clearTimeout(banner._t);
-      banner._t = setTimeout(function () { banner.classList.remove("show"); }, 3200);
-    }
-
-    /* 7. GAME MODES & CONTROLS */
-    var mode = "title";
-    var paused = false;
-    var currentLane = 1;
-    var charX = 0;
-    var jumpY = 0;
-    var jumpVel = 0;
-    var restCamTimer = 0;
-    var walkTime = 0;
-    var lastStepSign = 1;
-    var orbitAngle = 0;
-    var targetOrbit = 0;
-    var mirrorZoomFace = false;
-    var activeFact = null;
-    var distRun = 0;
-
-    var ui = {
-      title: document.getElementById("title-screen"),
-      mirror: document.getElementById("mirror-panel"),
-      playHud: document.getElementById("play-hud"),
-      sanctHud: document.getElementById("sanctuary-hud"),
-      branchCue: document.getElementById("branch-cue"),
-      toast: document.getElementById("discovery-toast"),
-      factModal: document.getElementById("fact-modal"),
-      atlasModal: document.getElementById("atlas-modal"),
-      btnMirror: document.getElementById("btn-mode-mirror"),
-      btnSanct: document.getElementById("btn-mode-sanctuary"),
-      btnPace: document.getElementById("btn-pace"),
-      btnLang: document.getElementById("btn-lang"),
-      btnSound: document.getElementById("btn-sound"),
-      soundState: document.getElementById("sound-state")
-    };
-
-    function setMode(next) {
-      mode = next;
-      paused = false;
-      ui.title.classList.toggle("hidden", next !== "title");
-      ui.mirror.classList.toggle("hidden", next !== "mirror");
-      ui.playHud.classList.toggle("hidden", next !== "play");
-      ui.sanctHud.classList.toggle("hidden", next !== "sanctuary");
-      ui.btnMirror.classList.toggle("active", next === "mirror");
-      ui.btnSanct.classList.toggle("active", next === "sanctuary");
-
-      if (next === "mirror") {
-        heroChar.root.position.set(-120, 0, 0);
-        heroChar.root.rotation.set(0, 0, 0);
-        heroChar.bodyPivot.rotation.set(0, 0, 0);
-        targetOrbit = 0;
-        orbitAngle = 0;
-        sunLight.position.set(-112, 14, 10);
-        sunLight.target.position.set(-120, 1.1, 0);
-      } else if (next === "sanctuary") {
-        updateSanctuaryBuild();
-        heroChar.root.position.set(120, 0.25, 4.4);
-        heroChar.root.rotation.set(0, Math.PI, 0);
-        heroChar.bodyPivot.rotation.set(0, 0, 0);
-        targetOrbit = 0.28;
-        orbitAngle = 0.28;
-        sunLight.position.set(134, 18, 12);
-        sunLight.target.position.set(120, 2.0, -0.5);
-      } else {
-        heroChar.root.position.set(charX, jumpY, 0);
-        heroChar.root.rotation.set(0, Math.PI, 0);
-        sunLight.position.set(14, 24, 12);
-        sunLight.target.position.set(0, 0, -14);
-        if (next === "play") setBiome(activeBiomeIdx);
-      }
-    }
-
-    function updateStatsHUD() {
-      document.getElementById("hud-found").textContent = state.discovered.length;
-      document.getElementById("hud-total").textContent = FACTS.length;
-      document.getElementById("hud-dist").textContent = Math.floor((state.distance || 0) + distRun);
-      ui.btnPace.textContent = state.pace === "run" ? "Run" : "Stroll";
-      ui.btnLang.textContent = (state.lang || "id").toUpperCase();
-      updateSanctuaryBuild();
-    }
-
-    function pickNextFact() {
-      var undiscovered = FACTS.filter(function (f) { return state.discovered.indexOf(f.id) === -1; });
-      if (undiscovered.length > 0) return undiscovered[Math.floor(Math.random() * undiscovered.length)];
-      return FACTS[Math.floor(Math.random() * FACTS.length)];
-    }
-
-    function showDiscoveryToast(fact) {
-      activeFact = fact;
-      document.getElementById("toast-kicker").textContent = fact.domain.toUpperCase() + " · FRAGMENT";
-      document.getElementById("toast-title").textContent = fact.title;
-      ui.toast.classList.add("show");
-      clearTimeout(ui.toast._t);
-      ui.toast._t = setTimeout(function () { ui.toast.classList.remove("show"); }, 5600);
-    }
-
-    function openFactModal(fact) {
-      if (!fact) return;
-      activeFact = fact;
-      paused = true;
-      ui.toast.classList.remove("show");
-      document.getElementById("fact-domain").textContent = fact.domain.toUpperCase();
-      document.getElementById("fact-title").textContent = fact.title;
-      document.getElementById("fact-text").textContent = state.lang === "id" ? fact.text_id : fact.text_en;
-      document.getElementById("fact-relic").textContent = "Sanctuary piece unlocked: " + (fact.relic || "Stone & Light");
-      document.getElementById("fact-lang-toggle").textContent = state.lang === "id" ? "Switch to English" : "Bahasa Indonesia";
-      ui.factModal.classList.add("open");
-    }
-
-    function closeFactModal() {
-      ui.factModal.classList.remove("open");
-      paused = false;
-    }
-
-    function openAtlasModal() {
-      paused = true;
-      var grid = document.getElementById("atlas-grid");
-      grid.innerHTML = "";
-      FACTS.forEach(function (f) {
-        var unlocked = state.discovered.indexOf(f.id) !== -1;
-        var item = document.createElement("div");
-        item.className = "atlas-item" + (unlocked ? "" : " locked");
-        item.innerHTML = '<div class="atlas-item-top"><span>' + f.domain + '</span><span>' + (unlocked ? "✦ Discovered" : "Undiscovered") + '</span></div><div class="atlas-item-title">' + (unlocked ? f.title : "??? — Walk the arches") + '</div>';
-        if (unlocked) {
-          item.addEventListener("click", function () {
-            ui.atlasModal.classList.remove("open");
-            openFactModal(f);
-          });
-        }
-        grid.appendChild(item);
-      });
-      document.getElementById("key-msg").textContent = "";
-      ui.atlasModal.classList.add("open");
-    }
-
-    function shiftLane(dir) {
-      if (mode !== "play" || paused) return;
-      currentLane = Math.max(0, Math.min(2, currentLane + dir));
-    }
-
-    function triggerJump() {
-      if (mode !== "play" || paused) return;
-      if (jumpY <= 0.02) {
-        jumpVel = 5.4;
-        audio.chime(392, 0.45, 0.03);
-      }
-    }
-
-    /* 8. UI EVENTS */
-    document.getElementById("btn-start-play").addEventListener("click", function () { setMode("play"); });
-    document.getElementById("btn-start-mirror").addEventListener("click", function () { setMode("mirror"); });
-    document.getElementById("btn-start-sanctuary").addEventListener("click", function () { setMode("sanctuary"); });
-    document.getElementById("btn-mirror-play").addEventListener("click", function () { setMode("play"); });
-    document.getElementById("btn-sanctuary-play").addEventListener("click", function () { setMode("play"); });
-    document.getElementById("btn-sanctuary-atlas").addEventListener("click", openAtlasModal);
-    document.getElementById("btn-atlas").addEventListener("click", openAtlasModal);
-
-    ui.btnMirror.addEventListener("click", function () { setMode(mode === "mirror" ? "play" : "mirror"); });
-    ui.btnSanct.addEventListener("click", function () { setMode(mode === "sanctuary" ? "play" : "sanctuary"); });
-
-    ui.btnPace.addEventListener("click", function () {
-      state.pace = state.pace === "stroll" ? "run" : "stroll";
-      saveState(); updateStatsHUD();
-    });
-
-    ui.btnLang.addEventListener("click", function () {
-      state.lang = state.lang === "id" ? "en" : "id";
-      saveState(); updateStatsHUD();
-    });
-
-    ui.btnSound.addEventListener("click", function () {
-      var on = audio.toggle();
-      ui.soundState.textContent = on ? "♪ On" : "♪ Off";
-    });
-
-    document.getElementById("btn-mirror-zoom").addEventListener("click", function (e) {
-      mirrorZoomFace = !mirrorZoomFace;
-      e.target.textContent = mirrorZoomFace ? "Full" : "Face";
-    });
-
-    document.getElementById("ctrl-left").addEventListener("click", function () { shiftLane(-1); });
-    document.getElementById("ctrl-right").addEventListener("click", function () { shiftLane(1); });
-    document.getElementById("ctrl-jump").addEventListener("click", triggerJump);
-    ui.toast.addEventListener("click", function () { openFactModal(activeFact); });
-    document.getElementById("fact-close").addEventListener("click", closeFactModal);
-    document.getElementById("fact-continue").addEventListener("click", closeFactModal);
-    document.getElementById("fact-lang-toggle").addEventListener("click", function () {
-      state.lang = state.lang === "id" ? "en" : "id";
-      saveState(); updateStatsHUD();
-      if (activeFact) openFactModal(activeFact);
-    });
-    document.getElementById("atlas-close").addEventListener("click", function () {
-      ui.atlasModal.classList.remove("open");
-      paused = false;
-    });
-
-    document.getElementById("btn-export-key").addEventListener("click", function () {
-      var box = document.getElementById("save-code-box");
-      var code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-      box.value = code;
-      box.select();
-      try { navigator.clipboard.writeText(code); } catch (e) {}
-      document.getElementById("key-msg").textContent = "Key generated & copied. Save it safely!";
-    });
-
-    document.getElementById("btn-import-key").addEventListener("click", function () {
-      var raw = document.getElementById("save-code-box").value.trim();
-      if (!raw) return;
-      try {
-        var parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (parsed && Array.isArray(parsed.discovered)) {
-          state = Object.assign({}, DEFAULT_STATE, parsed);
-          saveState(); applyCharacterAppearance(); syncMirrorUI(); updateStatsHUD();
-          document.getElementById("key-msg").textContent = "Atlas progress restored!";
-        }
-      } catch (e) {
-        document.getElementById("key-msg").textContent = "Invalid Atlas Key. Please check the text.";
-      }
-    });
-
-    function buildSwatches(containerId, list, key, autoZoom) {
-      var el = document.getElementById(containerId);
-      el.innerHTML = "";
-      list.forEach(function (hex) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "swatch"; b.style.background = hex; b.dataset.val = hex;
-        b.addEventListener("click", function () {
-          state[key] = hex; saveState(); applyCharacterAppearance(); syncMirrorUI();
-          if (autoZoom) {
-            mirrorZoomFace = true;
-            document.getElementById("btn-mirror-zoom").textContent = "Full";
-          }
-        });
-        el.appendChild(b);
-      });
-    }
-    buildSwatches("opt-skin", SKIN_SWATCHES, "skin", true);
-    buildSwatches("opt-eye", EYE_SWATCHES, "eye", true);
-    buildSwatches("opt-hair-color", HAIR_SWATCHES, "hairColor", true);
-
-    function bindSeg(containerId, key, zoomFace) {
-      document.querySelectorAll("#" + containerId + " .seg-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          state[key] = btn.dataset.val; saveState(); applyCharacterAppearance(); syncMirrorUI();
-          mirrorZoomFace = zoomFace;
-          document.getElementById("btn-mirror-zoom").textContent = zoomFace ? "Full" : "Face";
-        });
-      });
-    }
-    bindSeg("opt-gender", "gender", false);
-    bindSeg("opt-outfit", "outfit", false);
-    bindSeg("opt-hair-style", "hairStyle", true);
-
-    function syncMirrorUI() {
-      var match = function (id, val) {
-        document.querySelectorAll("#" + id + " button").forEach(function (b) {
-          b.classList.toggle("active", b.dataset.val === val);
-        });
-      };
-      match("opt-gender", state.gender);
-      match("opt-outfit", state.outfit);
-      match("opt-hair-style", state.hairStyle);
-      match("opt-skin", state.skin);
-      match("opt-eye", state.eye);
-      match("opt-hair-color", state.hairColor);
-    }
-    syncMirrorUI();
-
-    window.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") shiftLane(-1);
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") shiftLane(1);
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
-        if (mode === "play" && !paused) { e.preventDefault(); triggerJump(); }
-      }
-      if (e.key === "Escape") { closeFactModal(); ui.atlasModal.classList.remove("open"); }
-    });
-
-    var ptrDown = false, ptrX = 0, ptrY = 0, swipeDone = false;
-    canvas.addEventListener("pointerdown", function (e) {
-      ptrDown = true; ptrX = e.clientX; ptrY = e.clientY; swipeDone = false;
-    });
-    canvas.addEventListener("pointermove", function (e) {
-      if (!ptrDown) return;
-      var dx = e.clientX - ptrX;
-      var dy = e.clientY - ptrY;
-      if (mode === "mirror" || mode === "sanctuary") {
-        targetOrbit -= dx * 0.008;
-        ptrX = e.clientX;
-      } else if (mode === "play" && !swipeDone) {
-        if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
-          shiftLane(dx > 0 ? 1 : -1); swipeDone = true;
-        } else if (dy < -30) {
-          triggerJump(); swipeDone = true;
-        }
-      }
-    });
-    window.addEventListener("pointerup", function () { ptrDown = false; });
-
-    window.addEventListener("resize", function () {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    canvas.addEventListener("webglcontextlost", function (e) {
-      e.preventDefault();
-      showDiagError("Graphics context lost", "Your phone paused WebGL to free memory. Close unused tabs and tap Try Again.");
-    });
-
-    /* Load full facts.json asynchronously */
-    fetch("assets/game/facts.json")
-      .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
-      .then(function (data) {
-        if (Array.isArray(data) && data.length > 0) {
-          FACTS = data;
-          updateStatsHUD();
-        }
-      })
-      .catch(function () { updateStatsHUD(); });
-
-    /* 9. MAIN LOOP */
-    var clock = new THREE.Clock();
-    updateStatsHUD();
-    setMode("title");
-
-    function animate() {
-      if (fatalShown) return;
-      requestAnimationFrame(animate);
-      try {
-        var dt = Math.min(clock.getDelta(), 0.05);
-        var t = clock.elapsedTime;
-
-        var b = BIOMES[activeBiomeIdx];
-        biomeCur.fog.lerp(new THREE.Color(b.fog), dt * 1.4);
-        fog.color.copy(biomeCur.fog);
-        fog.density += (b.fogDensity - fog.density) * dt * 1.4;
-        biomeCur.ground.lerp(new THREE.Color(b.ground), dt * 1.2); matGround.color.copy(biomeCur.ground);
-        biomeCur.stone.lerp(new THREE.Color(b.stone), dt * 1.2); matStone.color.copy(biomeCur.stone);
-        biomeCur.curb.lerp(new THREE.Color(b.curb), dt * 1.2); matCurb.color.copy(biomeCur.curb);
-        biomeCur.tree.lerp(new THREE.Color(b.tree), dt * 1.2); matTree.color.copy(biomeCur.tree);
-        biomeCur.sun.lerp(new THREE.Color(b.sunColor), dt * 1.2); sunLight.color.copy(biomeCur.sun);
-        sunLight.intensity += (b.sunInt - sunLight.intensity) * dt * 1.2;
-        biomeCur.hemiSky.lerp(new THREE.Color(b.hemiSky), dt * 1.2); hemiLight.color.copy(biomeCur.hemiSky);
-        biomeCur.hemiGround.lerp(new THREE.Color(b.hemiGround), dt * 1.2); hemiLight.groundColor.copy(biomeCur.hemiGround);
-
-        var mp = moteGeo.attributes.position.array;
-        for (var i = 0; i < moteCount; i++) {
-          mp[i * 3 + 1] += Math.sin(t + i) * 0.0025;
-          if (mode === "play" && !paused) {
-            mp[i * 3 + 2] += dt * (state.pace === "run" ? 8.5 : 4.2);
-            if (mp[i * 3 + 2] > 12) mp[i * 3 + 2] = -75;
-          }
-        }
-        moteGeo.attributes.position.needsUpdate = true;
-
-        if (mode === "mirror") {
-          orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 8);
-          var dist = mirrorZoomFace ? 1.12 : 3.2;
-          var targetY = mirrorZoomFace ? 1.62 : 1.05;
-          camera.position.lerp(new THREE.Vector3(-120 + Math.sin(orbitAngle) * dist, targetY + (mirrorZoomFace ? 0.04 : 0.35), Math.cos(orbitAngle) * dist), Math.min(1, dt * 6));
-          camera.lookAt(-120, mirrorZoomFace ? 1.62 : 1.02, 0);
-
-          heroChar.bodyPivot.position.y = Math.sin(t * 1.8) * 0.012;
-          heroChar.leftArm.pivot.rotation.x = 0.03 + Math.sin(t * 1.2) * 0.025;
-          heroChar.rightArm.pivot.rotation.x = -0.03 - Math.sin(t * 1.2) * 0.025;
-          heroChar.leftLeg.hip.rotation.x *= 0.85;
-          heroChar.rightLeg.hip.rotation.x *= 0.85;
-          heroChar.leftLeg.knee.rotation.x *= 0.85;
-          heroChar.rightLeg.knee.rotation.x *= 0.85;
-          heroChar.scarfSegs.forEach(function (sg, idx) { sg.rotation.x = 0.1 + Math.sin(t * 2 + idx) * 0.06; });
-          heroChar.longSway.rotation.x = 0.05 + Math.sin(t * 1.6) * 0.03;
-          heroChar.capePivot.rotation.x = 0.05 + Math.sin(t * 1.4) * 0.03;
-        } else if (mode === "sanctuary") {
-          orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 6);
-          camera.position.lerp(new THREE.Vector3(120 + Math.sin(orbitAngle) * 12.2, 4.4, Math.cos(orbitAngle) * 12.2), Math.min(1, dt * 5));
-          camera.lookAt(120, 2.55, -0.3);
-          sanctParts.lanternRing.rotation.y += dt * 0.25;
-          heroChar.bodyPivot.position.y = Math.sin(t * 1.5) * 0.01;
-        } else {
-          var isRunning = (mode === "play" && !paused);
-          var speed = isRunning ? (state.pace === "run" ? 9.6 : 5.4) : 2.1;
-          var swayFreq = isRunning ? (state.pace === "run" ? 8.2 : 5.2) : 2.6;
-
-          if (!paused) {
-            walkTime += dt * swayFreq;
-            var stepSign = Math.sin(walkTime) >= 0 ? 1 : -1;
-            if (isRunning && jumpY <= 0.02 && stepSign !== lastStepSign) {
-              audio.playStep();
-              lastStepSign = stepSign;
-            }
-            if (isRunning) {
-              distRun += dt * speed;
-              if (Math.floor(distRun) % 5 === 0) {
-                document.getElementById("hud-dist").textContent = Math.floor((state.distance || 0) + distRun);
-              }
-            }
-          }
-
-          var targetX = mode === "play" ? LANES[currentLane] : 0;
-          var dx = targetX - charX;
-          charX += dx * Math.min(1, dt * 7.5);
-          if (jumpY > 0 || jumpVel !== 0) {
-            jumpY += jumpVel * dt;
-            jumpVel -= 14.2 * dt;
-            if (jumpY <= 0) { jumpY = 0; jumpVel = 0; }
-          }
-          heroChar.root.position.set(charX, jumpY, 0);
-          heroChar.root.rotation.z = -dx * 0.06;
-          heroChar.bodyPivot.position.y = jumpY > 0 ? 0 : Math.abs(Math.sin(walkTime)) * 0.055;
-
-          var stride = jumpY > 0 ? 0.2 : (state.pace === "run" ? 0.65 : 0.42);
-          var legA = Math.sin(walkTime) * stride;
-          heroChar.leftLeg.hip.rotation.x = legA;
-          heroChar.rightLeg.hip.rotation.x = -legA;
-          heroChar.leftLeg.knee.rotation.x = Math.max(0, -legA * 0.85);
-          heroChar.rightLeg.knee.rotation.x = Math.max(0, legA * 0.85);
-          heroChar.leftArm.pivot.rotation.x = -legA * 0.72;
-          heroChar.rightArm.pivot.rotation.x = legA * 0.72;
-          heroChar.scarfSegs.forEach(function (sg, idx) {
-            sg.rotation.x = 0.28 + (state.pace === "run" ? 0.35 : 0.14) + Math.sin(walkTime * 1.4 - idx * 0.8) * 0.16;
-          });
-          heroChar.longSway.rotation.x = 0.16 + (state.pace === "run" ? 0.18 : 0.06) + Math.sin(walkTime) * 0.08;
-          heroChar.capePivot.rotation.x = 0.18 + (state.pace === "run" ? 0.22 : 0.08) + Math.sin(walkTime * 0.9) * 0.06;
-
-          var branchNear = false;
-          if (!paused) {
-            var minZ = Infinity;
-            segments.forEach(function (s) { if (s.z < minZ) minZ = s.z; });
-            segments.forEach(function (s) {
-              s.z += speed * dt;
-              if (s.z > 13.5) {
-                s.z = minZ - SEG_LEN;
-                minZ = s.z;
-                populateSegment(s, segSeq++);
-              }
-              s.group.position.z = s.z;
-
-              if (s.hasFragment && !s.fragCollected) {
-                s.fragment.userData.core.rotation.y += dt * 1.4;
-                s.fragment.userData.ring.rotation.x += dt * 1.1;
-                s.fragment.userData.ring.rotation.y -= dt * 0.7;
-                if (isRunning && Math.abs(s.z) < 1.15 && Math.abs(LANES[s.fragLane] - charX) < 1.05) {
-                  s.fragCollected = true;
-                  s.fragment.visible = false;
-                  var fact = pickNextFact();
-                  if (state.discovered.indexOf(fact.id) === -1) state.discovered.push(fact.id);
-                  state.distance = (state.distance || 0) + distRun;
-                  distRun = 0;
-                  saveState(); updateStatsHUD(); audio.playDiscovery(); showDiscoveryToast(fact);
-                }
-              }
-
-              if (s.isBranch && s.z < -2 && s.z > -38) branchNear = true;
-              if (s.isBranch && !s.branchTriggered && s.z >= -0.6 && isRunning) {
-                s.branchTriggered = true;
-                audio.playArchPass();
-                if (currentLane === 0) setBiome(branchChoices.left);
-                else if (currentLane === 2) setBiome(branchChoices.right);
-                else restCamTimer = 4.2;
-              }
-            });
-          }
-          ui.branchCue.classList.toggle("show", mode === "play" && branchNear && !paused);
-
-          if (mode === "title") {
-            camera.position.lerp(new THREE.Vector3(Math.sin(t * 0.25) * 1.6, 3.05, 7.6), Math.min(1, dt * 3));
-            camera.lookAt(0, 1.55, -14);
-          } else if (restCamTimer > 0) {
-            restCamTimer -= dt;
-            var swing = Math.sin(Math.min(1, (4.2 - restCamTimer) / 1.1) * Math.PI * 0.5);
-            camera.position.lerp(new THREE.Vector3(charX + 2.25 * swing, 1.85, 4.2 - 6.9 * swing), Math.min(1, dt * 3.5));
-            camera.lookAt(charX, 1.55, 0);
-          } else {
-            camera.position.lerp(new THREE.Vector3(charX * 0.65, 2.75, 5.45), Math.min(1, dt * 4.5));
-            camera.lookAt(charX * 0.45, 1.48, -8);
-          }
-        }
-
-        renderer.render(scene, camera);
-      } catch (err) {
-        showDiagError("Render error", (err && err.message) ? err.message : String(err));
-      }
-    }
-    animate();
   }
 
-  loadThree(0, function () {
+  /* 6. EXPRESSIVE 2D ILLUSTRATED CHARACTER */
+  function drawIllustratedCharacter(cx, footY, scale, walkPhase, jumpHeight, isMoving, facingDir, windTime) {
+    ctx.save();
+    ctx.translate(cx, footY);
+    ctx.scale(facingDir * scale, scale);
+
+    /* Ground shadow */
+    var shadowScale = Math.max(0.35, 1 - jumpHeight / 220);
+    ctx.fillStyle = "rgba(11, 32, 23, " + (0.28 * shadowScale) + ")";
+    ctx.beginPath();
+    ctx.ellipse(0, jumpHeight, 22 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    var bob = isMoving && jumpHeight <= 1 ? Math.abs(Math.sin(walkPhase)) * -4.5 : Math.sin(windTime * 2.2) * -1.5;
+    ctx.translate(0, bob);
+
+    var isFemale = state.gender === "female";
+    var stride = jumpHeight > 2 ? 0.25 : (isMoving ? Math.sin(walkPhase) * 0.52 : 0.04);
+    var legLen = 44;
+    var hipY = -48;
+
+    /* BACK FLOWING ELEMENTS (Long hair / Phoenix cape / Wanderer scarf) */
+    var windWave = Math.sin(windTime * 4.5) * 5 + (isMoving ? 10 : 3);
+
+    if (state.hairStyle === "long") {
+      ctx.fillStyle = state.hairColor;
+      ctx.beginPath();
+      ctx.moveTo(-4, -104);
+      ctx.quadraticCurveTo(-24 - windWave, -80, -18 - windWave * 1.3, -44);
+      ctx.quadraticCurveTo(-6, -48, 2, -62);
+      ctx.closePath();
+      ctx.fill();
+    } else if (state.hairStyle === "bob") {
+      ctx.fillStyle = state.hairColor;
+      ctx.beginPath();
+      ctx.moveTo(-4, -105);
+      ctx.quadraticCurveTo(-20 - windWave * 0.4, -86, -15 - windWave * 0.5, -72);
+      ctx.lineTo(2, -74);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    if (state.outfit === "phoenix") {
+      /* Flowing Emerald & Gold Wing Cape */
+      ctx.fillStyle = "#173626";
+      ctx.beginPath();
+      ctx.moveTo(-6, -88);
+      ctx.quadraticCurveTo(-36 - windWave * 1.4, -68, -42 - windWave * 1.7, -30);
+      ctx.lineTo(-16 - windWave * 0.8, -36);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#C5AA70";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-7, -86);
+      ctx.quadraticCurveTo(-34 - windWave * 1.4, -66, -40 - windWave * 1.7, -31);
+      ctx.stroke();
+    }
+
+    /* Helper to draw articulated leg */
+    function drawLeg(angle, isBack) {
+      ctx.save();
+      ctx.translate(0, hipY);
+      ctx.rotate(angle);
+      ctx.fillStyle = isBack ? "#18241E" : "#22332B";
+      ctx.beginPath();
+      ctx.roundRect(-5.5, 0, 11, legLen - 8, 5);
+      ctx.fill();
+
+      /* Leather boot */
+      ctx.fillStyle = isBack ? "#4A311E" : "#624229";
+      ctx.beginPath();
+      ctx.roundRect(-5.5, legLen - 12, 14, 12, [3, 6, 3, 3]);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* Back Leg & Back Arm */
+    drawLeg(-stride, true);
+
+    var torsoTop = state.outfit === "wanderer" ? "#214633" : (state.outfit === "phoenix" ? "#1B2620" : "#F3EDE0");
+    var torsoShade = state.outfit === "wanderer" ? "#173224" : (state.outfit === "phoenix" ? "#121A16" : "#DDD3BE");
+
+    ctx.save();
+    ctx.translate(0, -86);
+    ctx.rotate(stride * 0.65);
+    ctx.fillStyle = torsoShade;
+    ctx.beginPath();
+    ctx.roundRect(-4.5, 0, 9, 32, 4.5);
+    ctx.fill();
+    ctx.fillStyle = shadeHex(state.skin, -14);
+    ctx.beginPath();
+    ctx.arc(0, 34, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* TORSO & COAT / TUNIC */
+    var shoulderW = isFemale ? 11 : 13;
+    ctx.fillStyle = torsoTop;
+    ctx.beginPath();
+    ctx.moveTo(-shoulderW, -90);
+    ctx.lineTo(shoulderW, -90);
+    ctx.lineTo(shoulderW + 4, -42);
+    ctx.lineTo(-shoulderW - 5, -42);
+    ctx.closePath();
+    ctx.fill();
+
+    /* Outfit Details */
+    if (state.outfit === "archivist") {
+      /* Waist belt & brass buckle */
+      ctx.fillStyle = "#5C3F28";
+      ctx.fillRect(-shoulderW - 1, -63, shoulderW * 2 + 2, 5);
+      ctx.fillStyle = "#C5AA70";
+      ctx.fillRect(3, -64, 5, 7);
+      /* Leather satchel */
+      ctx.fillStyle = "#6B4A30";
+      ctx.beginPath();
+      ctx.roundRect(-14, -58, 13, 15, 3);
+      ctx.fill();
+      ctx.strokeStyle = "#5C3F28";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(6, -90);
+      ctx.lineTo(-9, -58);
+      ctx.stroke();
+    } else if (state.outfit === "wanderer") {
+      /* Golden flowing scarf */
+      ctx.fillStyle = "#C5AA70";
+      ctx.beginPath();
+      ctx.ellipse(0, -90, 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-6, -88);
+      ctx.quadraticCurveTo(-24 - windWave * 1.2, -80, -30 - windWave * 1.5, -62);
+      ctx.lineTo(-22 - windWave * 1.3, -58);
+      ctx.quadraticCurveTo(-16 - windWave, -74, -2, -84);
+      ctx.closePath();
+      ctx.fill();
+    } else if (state.outfit === "phoenix") {
+      /* Bronze shoulder clasp & emblem */
+      ctx.fillStyle = "#C5AA70";
+      ctx.beginPath();
+      ctx.arc(0, -88, 11, Math.PI, 0, false);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(6, -78);
+      ctx.lineTo(10, -73);
+      ctx.lineTo(6, -68);
+      ctx.lineTo(2, -73);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* Front Leg */
+    drawLeg(stride, false);
+
+    /* Front Arm */
+    ctx.save();
+    ctx.translate(0, -86);
+    ctx.rotate(-stride * 0.65);
+    ctx.fillStyle = torsoTop;
+    ctx.beginPath();
+    ctx.roundRect(-4.5, 0, 9, 32, 4.5);
+    ctx.fill();
+    ctx.fillStyle = state.skin;
+    ctx.beginPath();
+    ctx.arc(0, 34, 4.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* NECK & HEAD */
+    ctx.fillStyle = state.skin;
+    ctx.fillRect(-4, -97, 8, 9);
+
+    ctx.save();
+    ctx.translate(0, -109);
+
+    /* Head silhouette */
+    ctx.fillStyle = state.skin;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12.5, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Soft nose & serene mouth */
+    ctx.beginPath();
+    ctx.moveTo(11.5, -2);
+    ctx.lineTo(14.5, 2);
+    ctx.lineTo(11.5, 4);
+    ctx.fill();
+
+    ctx.strokeStyle = "#A96B60";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(7.5, 7.5);
+    ctx.quadraticCurveTo(10, 8.5, 11.2, 7.2);
+    ctx.stroke();
+
+    /* Expressive Eye with User's Selected Iris Color */
+    ctx.fillStyle = "#FAF8F2";
+    ctx.beginPath();
+    ctx.ellipse(7.2, -1.2, 3.4, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = state.eye;
+    ctx.beginPath();
+    ctx.arc(8.0, -1.2, 2.0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#141214";
+    ctx.beginPath();
+    ctx.arc(8.3, -1.2, 0.95, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(7.4, -1.9, 0.65, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Lash & Brow */
+    ctx.strokeStyle = "#221A16";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(4.0, -2.5);
+    ctx.quadraticCurveTo(7.5, -4.4, 10.6, -2.2);
+    ctx.stroke();
+
+    ctx.strokeStyle = state.hairColor;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(4.2, -5.8);
+    ctx.quadraticCurveTo(7.6, -7.2, 10.8, -5.6);
+    ctx.stroke();
+
+    /* HAIR CROWN & FRONT LOCKS */
+    ctx.fillStyle = state.hairColor;
+    ctx.beginPath();
+    ctx.arc(-1, -2, 13.6, Math.PI * 0.85, Math.PI * 2.12, false);
+    ctx.quadraticCurveTo(10, -6, 3, -5);
+    ctx.quadraticCurveTo(-2, 4, -8, 6);
+    ctx.closePath();
+    ctx.fill();
+
+    if (state.hairStyle === "bun") {
+      ctx.beginPath();
+      ctx.arc(-11, -12, 6.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#C5AA70";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-17, -17);
+      ctx.lineTo(-5, -7);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  /* 7. THE BRASS MIRROR SCENE (2D PORTRAIT & FULL REFLECTION) */
+  function drawMirrorScene(b, time) {
+    drawSkyAndAtmosphere(b, time);
+    drawParallaxHills(b, 120);
+
+    var isMobile = W < 820;
+    var mX = isMobile ? W * 0.5 : W * 0.35;
+    var mY = isMobile ? H * 0.28 : H * 0.49;
+    var mW = isMobile ? Math.min(220, W * 0.56) : 280;
+    var mH = isMobile ? Math.min(285, H * 0.43) : 390;
+
+    /* Limestone Conservatory Wall Backdrop */
+    ctx.fillStyle = "rgba(11, 32, 23, 0.35)";
+    ctx.fillRect(0, 0, W, H);
+
+    /* Outer Carved Limestone Frame */
+    ctx.fillStyle = b.archMain;
+    ctx.beginPath();
+    ctx.roundRect(mX - mW * 0.5 - 16, mY - mH * 0.5 - 16, mW + 32, mH + 32, [mW * 0.5 + 16, mW * 0.5 + 16, 8, 8]);
+    ctx.fill();
+
+    /* Brushed Brass Inner Rim */
+    ctx.strokeStyle = "#C5AA70";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(mX - mW * 0.5 - 4, mY - mH * 0.5 - 4, mW + 8, mH + 8, [mW * 0.5 + 4, mW * 0.5 + 4, 4, 4]);
+    ctx.stroke();
+
+    /* Mirror Glass Clipping Region */
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(mX - mW * 0.5, mY - mH * 0.5, mW, mH, [mW * 0.5, mW * 0.5, 2, 2]);
+    ctx.clip();
+
+    var glassGrad = ctx.createLinearGradient(0, mY - mH * 0.5, 0, mY + mH * 0.5);
+    glassGrad.addColorStop(0, "#1C3B2C");
+    glassGrad.addColorStop(0.65, "#365643");
+    glassGrad.addColorStop(1, "#C9B996");
+    ctx.fillStyle = glassGrad;
+    ctx.fillRect(mX - mW * 0.5, mY - mH * 0.5, mW, mH);
+
+    /* Character Reflection inside Mirror */
+    var charScale = mirrorZoomFace ? (isMobile ? 2.5 : 3.2) : (isMobile ? 1.35 : 1.85);
+    var charFootY = mirrorZoomFace ? (mY + mH * 0.88) : (mY + mH * 0.41);
+    drawIllustratedCharacter(mX, charFootY, charScale, 0, 0, false, mirrorFacing, time);
+
+    /* Diagonal Glass Sheen */
+    ctx.fillStyle = "rgba(255, 250, 235, 0.08)";
+    ctx.beginPath();
+    ctx.moveTo(mX - mW * 0.5, mY - mH * 0.2);
+    ctx.lineTo(mX + mW * 0.5, mY - mH * 0.5);
+    ctx.lineTo(mX + mW * 0.5, mY - mH * 0.32);
+    ctx.lineTo(mX - mW * 0.5, mY - mH * 0.02);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    /* Crown Phoenix Crest on Mirror Top */
+    var crownY = mY - mH * 0.5 - 16;
+    ctx.fillStyle = "#C5AA70";
+    ctx.beginPath();
+    ctx.moveTo(mX, crownY - 14);
+    ctx.lineTo(mX + 10, crownY);
+    ctx.lineTo(mX, crownY + 10);
+    ctx.lineTo(mX - 10, crownY);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* 8. PHOENIX SANCTUARY SCENE (2D ARCHITECTURAL RESTORATION) */
+  function drawSanctuaryScene(b, time) {
+    drawSkyAndAtmosphere(b, time);
+    drawParallaxHills(b, 40);
+
+    var isMobile = W < 820;
+    var cx = W * 0.5;
+    var baseY = isMobile ? H * 0.58 : H * 0.68;
+    var sc = isMobile ? 0.82 : 1.08;
+    var n = state.discovered.length;
+
+    drawPromenadeFloor(b, baseY, 0);
+
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(sc, sc);
+
+    /* Stage 0: Stepped Limestone Dais */
+    ctx.fillStyle = b.archShadow;
+    ctx.fillRect(-190, -12, 380, 12);
+    ctx.fillStyle = b.stoneTop;
+    ctx.fillRect(-165, -24, 330, 12);
+
+    /* Stage 1 & 2: West & East Fluted Columns */
+    if (n >= 1) {
+      ctx.fillStyle = b.archMain;
+      ctx.fillRect(-142, -165, 22, 141);
+    }
+    if (n >= 2) {
+      ctx.fillStyle = b.archMain;
+      ctx.fillRect(120, -165, 22, 141);
+    }
+
+    /* Stage 3 & 4: Side Arches */
+    if (n >= 3) {
+      ctx.strokeStyle = b.archShadow;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(-131, -165, 36, Math.PI, 0, false);
+      ctx.stroke();
+    }
+    if (n >= 4) {
+      ctx.strokeStyle = b.archShadow;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.arc(131, -165, 36, Math.PI, 0, false);
+      ctx.stroke();
+    }
+
+    /* Stage 5 & 6: The Grand Fifth Arch & Keystone */
+    if (n >= 5) {
+      ctx.strokeStyle = b.archMain;
+      ctx.lineWidth = 22;
+      ctx.beginPath();
+      ctx.arc(0, -135, 96, Math.PI, 0, false);
+      ctx.stroke();
+      ctx.fillStyle = b.archMain;
+      ctx.fillRect(-107, -135, 22, 111);
+      ctx.fillRect(85, -135, 22, 111);
+    }
+    if (n >= 6) {
+      ctx.fillStyle = "#C5AA70";
+      ctx.beginPath();
+      ctx.moveTo(0, -248);
+      ctx.lineTo(12, -231);
+      ctx.lineTo(0, -214);
+      ctx.lineTo(-12, -231);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* Stage 8: Twin Bronze Braziers with Living Flame */
+    if (n >= 8) {
+      [-72, 72].forEach(function (bx, idx) {
+        ctx.fillStyle = "#625034";
+        ctx.fillRect(bx - 8, -54, 16, 30);
+        ctx.beginPath();
+        ctx.arc(bx, -58, 13, 0, Math.PI, false);
+        ctx.fill();
+
+        var flicker = Math.sin(time * 8 + idx) * 3;
+        var fGlow = ctx.createRadialGradient(bx, -68, 2, bx, -68, 34);
+        fGlow.addColorStop(0, "rgba(255, 224, 140, 0.85)");
+        fGlow.addColorStop(1, "rgba(255, 224, 140, 0)");
+        ctx.fillStyle = fGlow;
+        ctx.beginPath();
+        ctx.arc(bx, -68, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#FFE39A";
+        ctx.beginPath();
+        ctx.moveTo(bx, -82 + flicker);
+        ctx.quadraticCurveTo(bx + 10, -66, bx, -58);
+        ctx.quadraticCurveTo(bx - 10, -66, bx, -82 + flicker);
+        ctx.fill();
+      });
+    }
+
+    /* Stage 10-12+: The Gilded Phoenix Sculpture */
+    if (n >= 10) {
+      var pY = -112 + Math.sin(time * 2) * 3;
+      var pAura = ctx.createRadialGradient(0, pY, 4, 0, pY, 76);
+      pAura.addColorStop(0, "rgba(235, 206, 136, 0.45)");
+      pAura.addColorStop(1, "rgba(235, 206, 136, 0)");
+      ctx.fillStyle = pAura;
+      ctx.beginPath();
+      ctx.arc(0, pY, 76, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Wings */
+      if (n >= 11) {
+        [-1, 1].forEach(function (side) {
+          ctx.fillStyle = "#C5AA70";
+          ctx.beginPath();
+          ctx.moveTo(0, pY + 6);
+          ctx.quadraticCurveTo(side * 48, pY - 38, side * 66, pY - 56);
+          ctx.quadraticCurveTo(side * 52, pY - 12, side * 26, pY + 12);
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+
+      /* Phoenix Body & Crest */
+      ctx.fillStyle = "#E5CE94";
+      ctx.beginPath();
+      ctx.ellipse(0, pY, 10, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, pY - 28, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* Explorer standing beside the dais admiring the monument */
+    drawIllustratedCharacter(-112, -24, 0.85, 0, 0, false, 1, time);
+    ctx.restore();
+  }
+
+  /* 9. GAME MODES, CONTROLS & STATE */
+  var mode = "title";
+  var paused = false;
+  var jumpY = 0;
+  var jumpVel = 0;
+  var walkTime = 0;
+  var lastStepSign = 1;
+  var mirrorZoomFace = false;
+  var mirrorFacing = 1;
+  var vistaActive = false;
+  var activeFact = null;
+
+  var ui = {
+    title: document.getElementById("title-screen"),
+    mirror: document.getElementById("mirror-panel"),
+    playHud: document.getElementById("play-hud"),
+    sanctHud: document.getElementById("sanctuary-hud"),
+    branchCue: document.getElementById("branch-cue"),
+    toast: document.getElementById("discovery-toast"),
+    factModal: document.getElementById("fact-modal"),
+    atlasModal: document.getElementById("atlas-modal"),
+    btnMirror: document.getElementById("btn-mode-mirror"),
+    btnSanct: document.getElementById("btn-mode-sanctuary"),
+    btnLang: document.getElementById("btn-lang"),
+    btnSound: document.getElementById("btn-sound"),
+    soundState: document.getElementById("sound-state"),
+    ctrlPace: document.getElementById("ctrl-pace"),
+    ctrlRest: document.getElementById("ctrl-rest")
+  };
+
+  function setBiome(idx) {
+    prevBiomeIdx = activeBiomeIdx;
+    activeBiomeIdx = idx % BIOMES.length;
+    biomeBlend = 0;
+    var b = BIOMES[activeBiomeIdx];
+    audio.setChord(activeBiomeIdx);
+
+    var others = [0, 1, 2].filter(function (i) { return i !== activeBiomeIdx; });
+    branchChoices = { high: others[0], low: others[1] };
+    document.getElementById("cue-high").textContent = "↑ Leap: " + BIOMES[branchChoices.high].name;
+    document.getElementById("cue-low").textContent = "Walk: " + BIOMES[branchChoices.low].name;
+
+    var banner = document.getElementById("biome-banner");
+    document.getElementById("biome-kicker").textContent = b.kicker;
+    document.getElementById("biome-name").textContent = b.name;
+    banner.classList.add("show");
+    clearTimeout(banner._t);
+    banner._t = setTimeout(function () { banner.classList.remove("show"); }, 3200);
+  }
+
+  function updateSanctuaryHUD() {
+    var n = state.discovered.length;
+    var total = Math.max(1, FACTS.length);
+    var stage = Math.min(12, Math.ceil((n / total) * 12));
+    document.getElementById("sanctuary-fill").style.width = Math.min(100, (n / total) * 100) + "%";
+    document.getElementById("sanctuary-stage").textContent = "Stage " + stage + " of 12";
+    document.getElementById("sanctuary-count").textContent = n + " / " + FACTS.length + " Fragments";
+
+    var quotes = [
+      "“Gather fragments along the arches to raise what endures.”",
+      "“Every arch begins with one steady stone placed in trust.”",
+      "“From quiet understanding, strength takes lasting shape.”",
+      "“Every ending is an invitation to rebuild something truer.”"
+    ];
+    var qi = n === 0 ? 0 : (n < 5 ? 1 : (n < 10 ? 2 : 3));
+    document.getElementById("sanctuary-quote").textContent = quotes[qi];
+  }
+
+  function updateStatsHUD() {
+    document.getElementById("hud-found").textContent = state.discovered.length;
+    document.getElementById("hud-total").textContent = FACTS.length;
+    document.getElementById("hud-dist").textContent = Math.floor((state.distance || 0) + distRun);
+    ui.ctrlPace.textContent = state.pace === "run" ? "Pace: Breeze" : "Pace: Stroll";
+    ui.btnLang.textContent = (state.lang || "id").toUpperCase();
+    updateSanctuaryHUD();
+  }
+
+  function setMode(next) {
+    mode = next;
+    paused = false;
+    vistaActive = false;
+    ui.ctrlRest.classList.remove("active");
+    ui.title.classList.toggle("hidden", next !== "title");
+    ui.mirror.classList.toggle("hidden", next !== "mirror");
+    ui.playHud.classList.toggle("hidden", next !== "play");
+    ui.sanctHud.classList.toggle("hidden", next !== "sanctuary");
+    ui.btnMirror.classList.toggle("active", next === "mirror");
+    ui.btnSanct.classList.toggle("active", next === "sanctuary");
+    if (next === "play") setBiome(activeBiomeIdx);
+  }
+
+  function pickNextFact() {
+    var undiscovered = FACTS.filter(function (f) { return state.discovered.indexOf(f.id) === -1; });
+    if (undiscovered.length > 0) return undiscovered[Math.floor(Math.random() * undiscovered.length)];
+    return FACTS[Math.floor(Math.random() * FACTS.length)];
+  }
+
+  function showDiscoveryToast(fact) {
+    activeFact = fact;
+    document.getElementById("toast-kicker").textContent = fact.domain.toUpperCase() + " · FRAGMENT";
+    document.getElementById("toast-title").textContent = fact.title;
+    ui.toast.classList.add("show");
+    clearTimeout(ui.toast._t);
+    ui.toast._t = setTimeout(function () { ui.toast.classList.remove("show"); }, 5600);
+  }
+
+  function openFactModal(fact) {
+    if (!fact) return;
+    activeFact = fact;
+    paused = true;
+    ui.toast.classList.remove("show");
+    document.getElementById("fact-domain").textContent = fact.domain.toUpperCase();
+    document.getElementById("fact-title").textContent = fact.title;
+    document.getElementById("fact-text").textContent = state.lang === "id" ? fact.text_id : fact.text_en;
+    document.getElementById("fact-relic").textContent = "Sanctuary piece unlocked: " + (fact.relic || "Stone & Light");
+    document.getElementById("fact-lang-toggle").textContent = state.lang === "id" ? "Switch to English" : "Bahasa Indonesia";
+    ui.factModal.classList.add("open");
+  }
+
+  function closeFactModal() {
+    ui.factModal.classList.remove("open");
+    paused = false;
+  }
+
+  function openAtlasModal() {
+    paused = true;
+    var grid = document.getElementById("atlas-grid");
+    grid.innerHTML = "";
+    FACTS.forEach(function (f) {
+      var unlocked = state.discovered.indexOf(f.id) !== -1;
+      var item = document.createElement("div");
+      item.className = "atlas-item" + (unlocked ? "" : " locked");
+      item.innerHTML = '<div class="atlas-item-top"><span>' + f.domain + '</span><span>' + (unlocked ? "✦ Discovered" : "Undiscovered") + '</span></div><div class="atlas-item-title">' + (unlocked ? f.title : "??? — Walk the arches") + '</div>';
+      if (unlocked) {
+        item.addEventListener("click", function () {
+          ui.atlasModal.classList.remove("open");
+          openFactModal(f);
+        });
+      }
+      grid.appendChild(item);
+    });
+    document.getElementById("key-msg").textContent = "";
+    ui.atlasModal.classList.add("open");
+  }
+
+  function triggerJump() {
+    if (mode !== "play" || paused) return;
+    if (vistaActive) {
+      vistaActive = false;
+      ui.ctrlRest.classList.remove("active");
+    }
+    if (jumpY <= 4) {
+      jumpVel = 520;
+      audio.chime(440, 0.45, 0.03);
+    }
+  }
+
+  /* 10. EVENT LISTENERS */
+  document.getElementById("btn-start-play").addEventListener("click", function () { setMode("play"); });
+  document.getElementById("btn-start-mirror").addEventListener("click", function () { setMode("mirror"); });
+  document.getElementById("btn-start-sanctuary").addEventListener("click", function () { setMode("sanctuary"); });
+  document.getElementById("btn-mirror-play").addEventListener("click", function () { setMode("play"); });
+  document.getElementById("btn-sanctuary-play").addEventListener("click", function () { setMode("play"); });
+  document.getElementById("btn-sanctuary-atlas").addEventListener("click", openAtlasModal);
+  document.getElementById("btn-atlas").addEventListener("click", openAtlasModal);
+
+  ui.btnMirror.addEventListener("click", function () { setMode(mode === "mirror" ? "play" : "mirror"); });
+  ui.btnSanct.addEventListener("click", function () { setMode(mode === "sanctuary" ? "play" : "sanctuary"); });
+
+  ui.ctrlPace.addEventListener("click", function () {
+    state.pace = state.pace === "stroll" ? "run" : "stroll";
+    saveState(); updateStatsHUD();
+  });
+
+  ui.ctrlRest.addEventListener("click", function () {
+    vistaActive = !vistaActive;
+    ui.ctrlRest.classList.toggle("active", vistaActive);
+  });
+
+  ui.btnLang.addEventListener("click", function () {
+    state.lang = state.lang === "id" ? "en" : "id";
+    saveState(); updateStatsHUD();
+  });
+
+  ui.btnSound.addEventListener("click", function () {
+    var on = audio.toggle();
+    ui.soundState.textContent = on ? "♪ On" : "♪ Off";
+  });
+
+  document.getElementById("btn-mirror-zoom").addEventListener("click", function (e) {
+    mirrorZoomFace = !mirrorZoomFace;
+    e.target.textContent = mirrorZoomFace ? "Full Body" : "Portrait";
+  });
+
+  document.getElementById("ctrl-jump").addEventListener("click", triggerJump);
+  canvas.addEventListener("click", function () {
+    if (mode === "play" && !paused) triggerJump();
+    else if (mode === "mirror") mirrorFacing *= -1;
+  });
+
+  ui.toast.addEventListener("click", function () { openFactModal(activeFact); });
+  document.getElementById("fact-close").addEventListener("click", closeFactModal);
+  document.getElementById("fact-continue").addEventListener("click", closeFactModal);
+  document.getElementById("fact-lang-toggle").addEventListener("click", function () {
+    state.lang = state.lang === "id" ? "en" : "id";
+    saveState(); updateStatsHUD();
+    if (activeFact) openFactModal(activeFact);
+  });
+  document.getElementById("atlas-close").addEventListener("click", function () {
+    ui.atlasModal.classList.remove("open");
+    paused = false;
+  });
+
+  document.getElementById("btn-export-key").addEventListener("click", function () {
+    var box = document.getElementById("save-code-box");
+    var code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    box.value = code;
+    box.select();
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    document.getElementById("key-msg").textContent = "Key generated & copied. Save it safely!";
+  });
+
+  document.getElementById("btn-import-key").addEventListener("click", function () {
+    var raw = document.getElementById("save-code-box").value.trim();
+    if (!raw) return;
     try {
-      bootGame();
-    } catch (err) {
-      showDiagError("Unable to start 3D view", (err && err.message) ? err.message : String(err));
+      var parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if (parsed && Array.isArray(parsed.discovered)) {
+        state = Object.assign({}, DEFAULT_STATE, parsed);
+        saveState(); syncMirrorUI(); updateStatsHUD();
+        document.getElementById("key-msg").textContent = "Atlas progress restored!";
+      }
+    } catch (e) {
+      document.getElementById("key-msg").textContent = "Invalid Atlas Key. Please check the text.";
     }
   });
+
+  function buildSwatches(containerId, list, key, autoZoom) {
+    var el = document.getElementById(containerId);
+    el.innerHTML = "";
+    list.forEach(function (hex) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "swatch"; b.style.background = hex; b.dataset.val = hex;
+      b.addEventListener("click", function () {
+        state[key] = hex; saveState(); syncMirrorUI();
+        if (autoZoom) {
+          mirrorZoomFace = true;
+          document.getElementById("btn-mirror-zoom").textContent = "Full Body";
+        }
+      });
+      el.appendChild(b);
+    });
+  }
+  buildSwatches("opt-skin", SKIN_SWATCHES, "skin", true);
+  buildSwatches("opt-eye", EYE_SWATCHES, "eye", true);
+  buildSwatches("opt-hair-color", HAIR_SWATCHES, "hairColor", true);
+
+  function bindSeg(containerId, key, zoomFace) {
+    document.querySelectorAll("#" + containerId + " .seg-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state[key] = btn.dataset.val; saveState(); syncMirrorUI();
+        mirrorZoomFace = zoomFace;
+        document.getElementById("btn-mirror-zoom").textContent = zoomFace ? "Full Body" : "Portrait";
+      });
+    });
+  }
+  bindSeg("opt-gender", "gender", false);
+  bindSeg("opt-outfit", "outfit", false);
+  bindSeg("opt-hair-style", "hairStyle", true);
+
+  function syncMirrorUI() {
+    var match = function (id, val) {
+      document.querySelectorAll("#" + id + " button").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.val === val);
+      });
+    };
+    match("opt-gender", state.gender);
+    match("opt-outfit", state.outfit);
+    match("opt-hair-style", state.hairStyle);
+    match("opt-skin", state.skin);
+    match("opt-eye", state.eye);
+    match("opt-hair-color", state.hairColor);
+  }
+  syncMirrorUI();
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
+      if (mode === "play" && !paused) { e.preventDefault(); triggerJump(); }
+    }
+    if (e.key === "Escape") { closeFactModal(); ui.atlasModal.classList.remove("open"); }
+  });
+
+  /* Load full facts.json if available */
+  fetch("assets/game/facts.json")
+    .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
+    .then(function (data) {
+      if (Array.isArray(data) && data.length > 0) {
+        FACTS = data;
+        updateStatsHUD();
+      }
+    })
+    .catch(function () { updateStatsHUD(); });
+
+  /* 11. MAIN ANIMATION LOOP */
+  var lastTime = performance.now();
+  var elapsed = 0;
+  updateStatsHUD();
+  setMode("title");
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    elapsed += dt;
+
+    if (biomeBlend < 1) {
+      biomeBlend = Math.min(1, biomeBlend + dt * 0.65);
+    }
+    var curB = getCurBiome();
+
+    if (mode === "mirror") {
+      drawMirrorScene(curB, elapsed);
+      return;
+    }
+    if (mode === "sanctuary") {
+      drawSanctuaryScene(curB, elapsed);
+      return;
+    }
+
+    var isWalking = (mode === "play" && !paused && !vistaActive);
+    var speed = mode === "title" ? 42 : (isWalking ? (state.pace === "run" ? 215 : 128) : 0);
+    var strideFreq = mode === "title" ? 3.2 : (state.pace === "run" ? 9.5 : 6.2);
+
+    if (speed > 0) {
+      scrollX += speed * dt;
+      walkTime += dt * strideFreq;
+
+      var stepSign = Math.sin(walkTime) >= 0 ? 1 : -1;
+      if (isWalking && jumpY <= 2 && stepSign !== lastStepSign) {
+        audio.playStep();
+        lastStepSign = stepSign;
+      }
+
+      if (isWalking) {
+        distRun += (speed * dt) / 28;
+        if (Math.floor(distRun) % 3 === 0) {
+          document.getElementById("hud-dist").textContent = Math.floor((state.distance || 0) + distRun);
+        }
+      }
+    }
+
+    /* Jump physics */
+    if (jumpY > 0 || jumpVel !== 0) {
+      jumpY += jumpVel * dt;
+      jumpVel -= 1180 * dt;
+      if (jumpY <= 0) { jumpY = 0; jumpVel = 0; }
+    }
+
+    var groundY = H * 0.77;
+    var charScreenX = W < 600 ? W * 0.24 : W * 0.28;
+    var charScale = W < 600 ? 0.94 : 1.12;
+    var charMidY = (groundY - jumpY) - 55 * charScale;
+
+    /* Recycle & update arches */
+    var maxArchX = 0;
+    arches.forEach(function (a) { if (a.x > maxArchX) maxArchX = a.x; });
+
+    var branchNear = false;
+    arches.forEach(function (a) {
+      var sx = a.x - scrollX;
+      if (sx < -260) {
+        Object.assign(a, spawnArch(maxArchX + ARCH_SPACING, archSeq++));
+        maxArchX = a.x;
+        sx = a.x - scrollX;
+      }
+
+      if (a.isBranch && sx > charScreenX + 20 && sx < W + 60) {
+        branchNear = true;
+      }
+
+      if (a.isBranch && !a.branchDone && isWalking && Math.abs(sx - charScreenX) < 26) {
+        a.branchDone = true;
+        audio.playArchPass();
+        if (jumpY > 55) setBiome(branchChoices.high);
+        else setBiome(branchChoices.low);
+      }
+
+      if (a.hasFrag && !a.fragCollected && isWalking) {
+        var fragY = groundY - (a.fragHigh ? 132 : 52);
+        if (Math.abs(sx - charScreenX) < 34 && Math.abs(fragY - charMidY) < 46) {
+          a.fragCollected = true;
+          emitSparkles(sx, fragY, 16);
+          var fact = pickNextFact();
+          if (state.discovered.indexOf(fact.id) === -1) state.discovered.push(fact.id);
+          state.distance = (state.distance || 0) + distRun;
+          distRun = 0;
+          saveState();
+          updateStatsHUD();
+          audio.playDiscovery();
+          showDiscoveryToast(fact);
+        }
+      }
+    });
+
+    ui.branchCue.classList.toggle("show", mode === "play" && branchNear && !paused && !vistaActive);
+
+    /* Render 2D Layers */
+    drawSkyAndAtmosphere(curB, elapsed);
+    drawParallaxHills(curB, scrollX);
+
+    arches.forEach(function (a) {
+      var sx = a.x - scrollX;
+      if (sx > -240 && sx < W + 240) {
+        drawClassicalArch(curB, sx, groundY, a, elapsed);
+        if (a.hasFrag && !a.fragCollected) {
+          drawFragment(sx, groundY - (a.fragHigh ? 132 : 52), elapsed + a.seq);
+        }
+      }
+    });
+
+    drawPromenadeFloor(curB, groundY, scrollX);
+
+    /* Character */
+    drawIllustratedCharacter(
+      charScreenX,
+      groundY - jumpY,
+      charScale,
+      walkTime,
+      jumpY,
+      speed > 0,
+      1,
+      elapsed
+    );
+
+    /* Golden Dust Motes & Sparkles */
+    ctx.fillStyle = curB.mote;
+    motes.forEach(function (m) {
+      m.x -= (m.speed + speed * 0.25) * dt;
+      if (m.x < -10) m.x = W + 10;
+      var my = m.y * (groundY - 24) + Math.sin(elapsed * 1.4 + m.phase) * 8;
+      ctx.beginPath();
+      ctx.arc(m.x, my, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    for (var si = sparkles.length - 1; si >= 0; si--) {
+      var sp = sparkles[si];
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      sp.life -= dt * 1.5;
+      if (sp.life <= 0) {
+        sparkles.splice(si, 1);
+      } else {
+        ctx.fillStyle = "rgba(255, 240, 185, " + sp.life + ")";
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
