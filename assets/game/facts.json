@@ -1,0 +1,194 @@
+[
+  {
+    "id": "arch-01",
+    "domain": "Architecture",
+    "title": "The Strength of the Keystone",
+    "text_en": "A classical masonry arch stands without glue or mortar by turning gravity inward. Each wedge-shaped stone presses against its neighbor until the central keystone locks the entire curve into lasting equilibrium.",
+    "text_id": "Lengkungan batu klasik bisa berdiri kokoh tanpa semen perekat karena mengubah arah gravitasi ke samping. Tiap batu baji saling menekan hingga batu kunci (keystone) di puncak mengunci seluruh lengkungan dalam keseimbangan.",
+    "relic": "Foundation Ring"
+  },
+  {
+    "id": "bot-01",
+    "domain": "Botany",
+    "title": "The Underground Wood-Wide Web",
+    "text_en": "Beneath quiet forests, fungi weave microscopic threads linking tree roots together. Trees trade carbon sugars made in sunlight for soil minerals gathered by the fungi, letting neighboring plants support one another.",
+    "text_id": "Di bawah hutan yang tenang, jaringan jamur mikroskopis menghubungkan akar-akar pohon. Pohon menukar gula hasil fotosintesis dengan mineral tanah dari jamur sehingga ekosistem saling menopang.",
+    "relic": "West Column Base"
+  },
+  {
+    "id": "psy-01",
+    "domain": "Calm Science",
+    "title": "The Physiological Sigh",
+    "text_en": "Two gentle inhales through the nose followed by one slow, extended exhale helps re-expand tiny air sacs in the lungs and cues your calming nervous system to ease acute tension within seconds.",
+    "text_id": "Dua tarikan napas lembut lewat hidung diikuti satu embusan panjang perlahan membantu membuka kembali kantung udara kecil di paru-paru dan memberi sinyal saraf penenang untuk meredakan ketegangan.",
+    "relic": "East Column Base"
+  },
+  {
+    "id": "sky-01",
+    "domain": "Physics & Sky",
+    "title": "Why Dawn Glows Gold",
+    "text_en": "When the sun sits low on the horizon, its light travels through a much thicker slice of atmosphere. Shorter blue wavelengths scatter away, leaving warm amber, cream, and rose hues to arrive softly at your eyes.",
+    "text_id": "Saat matahari berada rendah di cakrawala, cahayanya menembus lapisan atmosfer yang lebih tebal. Panjang gelombang biru tersebar lebih dulu sehingga warna amber, krem, dan emas lembut sampai ke matamu.",
+    "relic": "West Arch Span"
+  },
+  {
+    "id": "arch-02",
+    "domain": "Craft",
+    "title": "Kintsugi & Visible Repair",
+    "text_en": "In traditional Japanese kintsugi, fractured pottery is mended with tree lacquer dusted in powdered gold or silver. The repaired seam is treated as part of the vessel's history rather than something to hide.",
+    "text_id": "Dalam seni tradisional kintsugi dari Jepang, keramik yang retak disambung kembali dengan pernis berlapis serbuk emas atau perak. Jejak perbaikannya dihargai sebagai bagian dari sejarah, bukan disembunyikan.",
+    "relic": "East Arch Span"
+  },
+  {
+    "id": "bot-02",
+    "domain": "Botany",
+    "title": "The Scent After Rain",
+    "text_en": "That grounding smell after rain—called petrichor—comes largely from plant oils gathered on dry stone and geosmin released by harmless soil bacteria, lifted into the air by tiny bubbles inside raindrops.",
+    "text_id": "Aroma menenangkan setelah hujan yang disebut petrichor berasal dari minyak tumbuhan di permukaan batu kering dan senyawa geosmin dari bakteri tanah, terangkat ke udara oleh gelembung kecil tetesan hujan.",
+    "relic": "Central Keystone Arch"
+  },
+  {
+    "id": "psy-02",
+    "domain": "Calm Science",
+    "title": "Soft Fascination",
+    "text_en": "Watching gentle natural movement—swaying leaves, drifting clouds, or dappled light—uses effortless attention, giving your focused mind room to recover from decision fatigue and screen overload.",
+    "text_id": "Menatap gerak alam yang lembut—daun bergoyang, awan mengalir, atau cahaya di sela ranting—memanfaatkan perhatian tanpa beban, memberi ruang bagi otak pulih dari kelelahan fokus dan layar.",
+    "relic": "Limestone Terrace Step"
+  },
+  {
+    "id": "sky-02",
+    "domain": "Astronomy",
+    "title": "Forged in Ancient Stars",
+    "text_en": "The carbon in your DNA, the calcium in your bones, and the iron in your blood were forged inside ancient stars and drifted through space long before Earth or any ocean existed.",
+    "text_id": "Karbon dalam DNA, kalsium pada tulang, dan zat besi di dalam darahmu ditempa di inti bintang-bintang purba lalu tersebar ke ruang angkasa jauh sebelum Bumi maupun lautan terbentuk.",
+    "relic": "Sanctuary Braziers"
+  },
+  {
+    "id": "arch-03",
+    "domain": "Architecture",
+    "title": "Whispering Galleries",
+    "text_en": "Inside certain curved domes and arched halls, sound waves hug the concave masonry wall with little loss. A quiet whisper on one side can travel cleanly along the curve to reach someone standing far across.",
+    "text_id": "Di dalam kubah atau aula melengkung tertentu, gelombang suara merambat mengikuti dinding batu cekung dengan sedikit redaman. Bisikan pelan di satu sisi bisa terdengar jelas di sisi seberang.",
+    "relic": "Bronze Pedestal Seal"
+  },
+  {
+    "id": "bot-03",
+    "domain": "Botany",
+    "title": "Silent Living Light",
+    "text_en": "Bioluminescent mushrooms, fireflies, and deep-sea creatures emit cool light through a calm chemical pairing of luciferin and oxygen—producing glow with almost zero wasted heat.",
+    "text_id": "Jamur bioluminesen, kunang-kunang, dan organisme laut dalam memancarkan cahaya dingin lewat reaksi kimia antara lusiferin dan oksigen—menghasilkan sinar hampir tanpa panas terbuang.",
+    "relic": "Phoenix Core & Crest"
+  },
+  {
+    "id": "psy-03",
+    "domain": "Calm Science",
+    "title": "Fractals That Steady the Mind",
+    "text_en": "Fern fronds, branching trees, and veined stone share repeating self-similar patterns called fractals. Mid-density natural fractals allow the visual system to process scenery smoothly, often easing visual stress.",
+    "text_id": "Daun pakis, ranting pohon, dan urat batu memiliki pola berulang serupa diri yang disebut fraktal. Pola fraktal alami berkerapatan sedang mudah diproses mata sehingga membantu meredakan ketegangan visual.",
+    "relic": "Bronze Inner Pinions"
+  },
+  {
+    "id": "sky-03",
+    "domain": "Physics & Sky",
+    "title": "Earth as a Quiet Clock",
+    "text_en": "Every arch casting a moving shadow across courtyard stone works like a sundial. Because Earth's axis tilts and its orbit is elliptical, true solar noon drifts gently earlier or later across the year.",
+    "text_id": "Setiap lengkungan batu yang melempar bayangan bergerak bekerja seperti jam matahari. Karena sumbu Bumi miring dan orbitnya lonjong, waktu tengah hari matahari bergeser lembut sepanjang tahun.",
+    "relic": "Sweeping Phoenix Wings"
+  },
+  {
+    "id": "arch-04",
+    "domain": "Architecture",
+    "title": "Optical Grace of Entasis",
+    "text_en": "Classical stone columns were rarely straight cylinders. Builders carved a faint outward swell called entasis so tall shafts would look poised and straight rather than pinched against bright sky.",
+    "text_id": "Pilar batu klasik jarang berbentuk silinder lurus sempurna. Arsitek kuno membuat lengkungan tipis ke luar bernama entasis agar pilar tinggi tampak gagah dan tegak, bukan cekung saat diterpa langit terang.",
+    "relic": "Wing Tip Highlights"
+  },
+  {
+    "id": "bot-04",
+    "domain": "Botany",
+    "title": "Ginkgo, the Living Fossil",
+    "text_en": "Ginkgo biloba is the sole surviving species of a plant lineage whose fan-shaped leaves have barely altered in fossil records spanning over a hundred million years—quiet proof of endurance.",
+    "text_id": "Ginkgo biloba adalah satu-satunya spesies yang masih hidup dari garis tumbuhan purba dengan bentuk daun kipas yang hampir tak berubah dalam catatan fosil lebih dari seratus juta tahun.",
+    "relic": "Trailing Tail Ribbon"
+  },
+  {
+    "id": "psy-04",
+    "domain": "Calm Science",
+    "title": "Writing Releases the Loop",
+    "text_en": "Open, unfinished worries linger more loudly in working memory than completed ones. Naming a single small next step on paper signals the brain that the loop is held safely outside your head.",
+    "text_id": "Kekhawatiran yang menggantung menetap lebih kuat di memori aktif dibanding hal yang sudah selesai. Menuliskan satu langkah kecil di atas kertas memberi sinyal pada otak bahwa pikiran itu sudah disimpan aman.",
+    "relic": "Ivy & Moss Vines"
+  },
+  {
+    "id": "sky-04",
+    "domain": "Astronomy",
+    "title": "Curved Curtains of Aurora",
+    "text_en": "When charged particles carried on solar wind follow Earth's invisible magnetic field lines toward the poles, they collide with upper-air oxygen and nitrogen—painting shimmering veils of green and amber-red.",
+    "text_id": "Saat partikel bermuatan dari angin matahari mengikuti garis medan magnet Bumi ke arah kutub, tumbukannya dengan oksigen dan nitrogen di atmosfer atas melukis tirai hijau dan merah lembut.",
+    "relic": "West Courtyard Vines"
+  },
+  {
+    "id": "arch-05",
+    "domain": "Architecture",
+    "title": "The Breathing Dome",
+    "text_en": "Rome's Pantheon dome remains the largest unreinforced solid concrete dome ever built. Its open central oculus channels a traveling beam of sunlight across the coffers while lightening the summit's weight.",
+    "text_id": "Kubah Pantheon di Roma tetap menjadi kubah beton padat tanpa tulangan terbesar di dunia. Lubang oculus di puncaknya mengalirkan seberkas cahaya matahari sekaligus meringankan beban puncak kubah.",
+    "relic": "East Courtyard Vines"
+  },
+  {
+    "id": "bot-05",
+    "domain": "Botany",
+    "title": "Fibonacci Packing",
+    "text_en": "Sunflower heads and pinecone scales frequently spiral in Fibonacci counts. This golden-angle arrangement spaces each new leaf or seed so it catches the widest share of sunlight without crowding.",
+    "text_id": "Biji bunga matahari dan sisik pinus kerap tersusun melingkar mengikuti deret Fibonacci. Sudut emas ini memberi ruang paling lapang agar setiap daun atau biji baru mendapat cahaya tanpa saling menghalangi.",
+    "relic": "Sanctuary Fern Ring"
+  },
+  {
+    "id": "psy-05",
+    "domain": "Calm Science",
+    "title": "How Quiet Awe Helps",
+    "text_en": "Research on awe suggests that pausing before something vast—ancient stonework, night skies, or open forests—temporarily shrinks self-critical rumination and expands patience toward yourself and others.",
+    "text_id": "Riset tentang rasa takjub (awe) menunjukkan bahwa berhenti sejenak di hadapan hal yang luas—bangunan kuno, langit malam, atau hutan terbuka—meredam kritik diri berlebih dan memperluas rasa sabar.",
+    "relic": "Orbiting Lantern I"
+  },
+  {
+    "id": "sky-05",
+    "domain": "Physics & Sky",
+    "title": "The Moon's Gentle Pull",
+    "text_en": "Ocean tides rise and recede without force because gravity weakens slightly across Earth's diameter. The Moon pulls near-side water a whisper harder than the planet's center, creating a slow global breath.",
+    "text_id": "Pasang surut laut berlangsung tenang karena tarikan gravitasi Bulan melemah tipis sepanjang diameter Bumi—menarik air di sisi terdekat sedikit lebih kuat sehingga tercipta napas samudra yang konstan.",
+    "relic": "Orbiting Lantern II"
+  },
+  {
+    "id": "arch-06",
+    "domain": "Architecture",
+    "title": "Wooden Pagodas & Stillness",
+    "text_en": "Historic wooden pagodas like Japan's Horyu-ji withstand tremors through a free-standing central timber pillar. Surrounding stories sway independently like stacked lanterns, scattering quake energy gently.",
+    "text_id": "Pagoda kayu bersejarah seperti Horyu-ji di Jepang mampu bertahan dari gempa berkat pilar kayu pusat yang berdiri bebas. Tiap lantainya bergoyang terpisah seperti lentera bertumpuk untuk meredam getaran.",
+    "relic": "Orbiting Lantern III"
+  },
+  {
+    "id": "bot-06",
+    "domain": "Botany",
+    "title": "Moss After Drought",
+    "text_en": "Lacking deep roots, many mosses simply fold into quiet dormancy when water vanishes. When morning dew or rain returns, cells absorb moisture directly through leaf surfaces and revive vibrant emerald green.",
+    "text_id": "Tanpa akar dalam, banyak lumut memilih tidur tenang saat air mengering. Begitu embun pagi atau hujan datang lagi, sel-selnya menyerap air langsung lewat permukaan daun dan kembali hijau zamrud.",
+    "relic": "Orbiting Lantern IV"
+  },
+  {
+    "id": "psy-06",
+    "domain": "Calm Science",
+    "title": "Resting the Focusing Muscle",
+    "text_en": "Near-screen focus keeps tiny ciliary muscles inside your eyes constantly contracted. Looking smoothly toward distant greenery and open archways for even twenty seconds invites physical visual release.",
+    "text_id": "Menatap layar jarak dekat membuat otot fokus halus di dalam mata terus menegang. Mengarahkan pandangan ke pepohonan jauh atau ruang terbuka bahkan 20 detik saja memberi kelegaan fisik bagi mata.",
+    "relic": "Dawn Motes Crown"
+  },
+  {
+    "id": "sky-06",
+    "domain": "Physics & Sky",
+    "title": "Self-Healing Ancient Stone",
+    "text_en": "Ancient Roman marine concrete often hid small white flecks of reactive lime. When hairline cracks formed and rainwater seeped in, dissolved calcium crystallized inside the gap—quietly mending its own stone.",
+    "text_id": "Beton laut Romawi kuno sering mengandung bintik kecil kapur aktif. Saat retak rambut muncul dan air hujan masuk, kalsium yang larut mengkristal kembali di celah itu—memulihkan batunya sendiri secara alami.",
+    "relic": "Full Arch × Phoenix Awakening"
+  }
+]
