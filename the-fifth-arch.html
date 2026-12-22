@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#102D20">
+<meta name="description" content="ARCHIOVENIX — The Fifth Arch: a calm sunlit promenade, character mirror, and Phoenix Sanctuary restoration experience.">
 <title>ARCHIOVENIX — The Fifth Arch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,23 +18,31 @@
   --green: #526B46;
   --sage: #C5D3B9;
   --gold: #C5AA70;
+  --gold-bright: #E8D29E;
   --ink: #1C3025;
   --muted: #626C60;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--deep);
   color: var(--ivory);
   font-family: var(--sans);
   overscroll-behavior: none;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 #game-canvas {
@@ -46,16 +55,81 @@ html, body {
   cursor: pointer;
 }
 
+/* LOADING SCREEN */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 42%, #183B2B 0%, #0B2017 72%);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+.loader-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-emblem {
+  width: 66px;
+  height: 46px;
+  color: var(--gold-bright);
+  margin-bottom: 16px;
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.loader-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.loader-title em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+.loader-status {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 20px;
+}
+.loader-track {
+  width: min(260px, 76vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(244, 240, 229, 0.16);
+  overflow: hidden;
+}
+.loader-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--gold-bright));
+  transition: width 0.25s ease;
+}
+
 /* TOP NAVIGATION */
 .top-bar {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 12px 14px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 10px;
   pointer-events: none;
 }
 
@@ -73,9 +147,9 @@ html, body {
   gap: 5px;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgba(244, 240, 229, 0.3);
+  border: 1px solid rgba(244, 240, 229, 0.34);
   border-radius: 999px;
-  background: rgba(11, 32, 23, 0.65);
+  background: rgba(11, 32, 23, 0.66);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
@@ -99,9 +173,9 @@ html, body {
   gap: 8px;
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid rgba(197, 170, 112, 0.48);
+  border: 1px solid rgba(197, 170, 112, 0.55);
   border-radius: 999px;
-  background: rgba(11, 32, 23, 0.68);
+  background: rgba(11, 32, 23, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
@@ -112,8 +186,11 @@ html, body {
   white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
+  transition: border-color 0.25s ease, transform 0.15s ease;
 }
-.stats-chip .gold { color: #E8D29E; }
+.stats-chip:hover { border-color: var(--gold-bright); }
+.stats-chip:active { transform: scale(0.96); }
+.stats-chip .gold { color: var(--gold-bright); }
 
 /* TITLE OVERLAY */
 .title-screen {
@@ -124,42 +201,69 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 32px 24px 50px;
+  padding: 32px 24px calc(48px + env(safe-area-inset-bottom, 0px));
   text-align: center;
-  background: linear-gradient(0deg, rgba(10, 29, 21, 0.88) 0%, rgba(10, 29, 21, 0.36) 50%, rgba(10, 29, 21, 0.08) 100%);
+  background: linear-gradient(0deg, rgba(10, 29, 21, 0.90) 0%, rgba(10, 29, 21, 0.42) 48%, rgba(10, 29, 21, 0.08) 100%);
   transition: opacity 0.55s ease, visibility 0.55s ease;
 }
-.title-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.title-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
-.secret-emblem { width: 60px; height: 42px; color: #E2CB96; margin-bottom: 12px; }
-.eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage); margin-bottom: 10px; }
+.secret-emblem {
+  width: 60px;
+  height: 42px;
+  color: #E2CB96;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+.eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
 
 .title-screen h1 {
   font-family: var(--serif);
-  font-size: clamp(46px, 9.5vw, 84px);
+  font-size: clamp(46px, 9.5vw, 86px);
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: -0.04em;
   margin-bottom: 12px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
 }
-.title-screen h1 em { font-style: italic; font-weight: 400; color: #E2CB96; }
+.title-screen h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #E2CB96;
+}
 
 .title-sub {
-  max-width: 440px;
+  max-width: 460px;
   font-family: var(--serif);
-  font-size: clamp(17px, 2.5vw, 20px);
+  font-size: clamp(17px, 2.6vw, 21px);
   line-height: 1.48;
-  color: rgba(244, 240, 229, 0.92);
+  color: rgba(244, 240, 229, 0.94);
   margin-bottom: 26px;
 }
 
-.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
 
 .cta-primary {
   min-height: 48px;
   padding: 0 28px;
   border: 0;
-  border-radius: 2px;
+  border-radius: 3px;
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--sans);
@@ -171,13 +275,16 @@ html, body {
   transition: transform 0.2s ease, background 0.25s ease;
 }
 .cta-primary:hover { background: #FFFFFF; transform: translateY(-2px); }
+.cta-primary:active { transform: scale(0.97); }
 
 .cta-ghost {
   min-height: 48px;
   padding: 0 20px;
-  border: 1px solid rgba(244, 240, 229, 0.52);
-  border-radius: 2px;
-  background: rgba(11, 32, 23, 0.48);
+  border: 1px solid rgba(244, 240, 229, 0.56);
+  border-radius: 3px;
+  background: rgba(11, 32, 23, 0.54);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--ivory);
   font-family: var(--sans);
   font-size: 10px;
@@ -194,35 +301,57 @@ html, body {
   position: fixed;
   right: 0;
   bottom: 0;
+  left: 0;
   z-index: 35;
-  width: min(400px, 100%);
-  max-height: 47svh;
+  max-height: 45dvh;
   display: flex;
   flex-direction: column;
-  padding: 16px 18px 18px;
-  background: rgba(11, 32, 23, 0.9);
+  padding: 15px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(11, 32, 23, 0.90);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(197, 170, 112, 0.4);
+  border-top: 1px solid rgba(197, 170, 112, 0.48);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
-.mirror-panel.hidden { transform: translateY(105%); opacity: 0; pointer-events: none; }
+.mirror-panel.hidden {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
 
 @media (min-width: 820px) {
   .mirror-panel {
     top: 68px;
+    left: auto;
     right: 24px;
     bottom: 24px;
     max-height: none;
-    width: 350px;
-    border: 1px solid rgba(197, 170, 112, 0.38);
+    width: 360px;
+    border: 1px solid rgba(197, 170, 112, 0.42);
     border-radius: 6px;
+    padding: 18px 20px;
   }
 }
 
-.panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-.panel-head h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1; }
-.panel-hint { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.panel-head h2 {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1;
+}
+.panel-hint {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
 
 .mirror-scroll {
   flex: 1;
@@ -231,21 +360,36 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 13px;
+  -webkit-overflow-scrolling: touch;
 }
 .mirror-scroll::-webkit-scrollbar { width: 4px; }
 .mirror-scroll::-webkit-scrollbar-thumb { background: rgba(197, 170, 112, 0.45); border-radius: 4px; }
 
-.opt-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #D7C28D; margin-bottom: 6px; }
-.seg-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.seg-row.three { grid-template-columns: repeat(3, 1fr); }
+.opt-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D7C28D;
+  margin-bottom: 6px;
+}
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.seg-row.three {
+  grid-template-columns: repeat(3, 1fr);
+}
 
 .seg-btn {
-  min-height: 35px;
+  min-height: 36px;
   padding: 0 8px;
   border: 1px solid rgba(244, 240, 229, 0.24);
   border-radius: 3px;
   background: transparent;
   color: var(--ivory);
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -253,18 +397,45 @@ html, body {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-.seg-btn.active { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+.seg-btn:hover { border-color: rgba(197, 170, 112, 0.6); }
+.seg-btn.active {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
 
-.swatch-row { display: flex; flex-wrap: wrap; gap: 9px; }
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
 .swatch {
-  width: 29px;
-  height: 29px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 2px solid rgba(244, 240, 229, 0.28);
+  border: 2px solid rgba(244, 240, 229, 0.3);
   cursor: pointer;
+  position: relative;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.swatch.active { transform: scale(1.14); border-color: var(--ivory); box-shadow: 0 0 0 2px var(--gold); }
+.swatch.active {
+  transform: scale(1.14);
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.swatch.orig {
+  width: auto;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(244, 240, 229, 0.14);
+  color: var(--ivory);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  height: 30px;
+}
 
 .mirror-footer {
   margin-top: 12px;
@@ -273,7 +444,11 @@ html, body {
   display: flex;
   gap: 8px;
 }
-.mirror-footer .cta-primary { flex: 1; min-height: 42px; padding: 0 12px; }
+.mirror-footer .cta-primary {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 12px;
+}
 
 /* PLAY HUD */
 .play-hud {
@@ -283,34 +458,51 @@ html, body {
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
-.play-hud.hidden { opacity: 0; visibility: hidden; }
+.play-hud.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
 
 .biome-banner {
   position: absolute;
-  top: 62px;
+  top: calc(60px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.65s ease;
+  width: min(92vw, 440px);
 }
 .biome-banner.show { opacity: 1; }
-.biome-banner .kicker { font-size: 8.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #E8D29E; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
-.biome-banner .name { font-family: var(--serif); font-size: clamp(24px, 4.5vw, 34px); font-style: italic; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.biome-banner .kicker {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+.biome-banner .name {
+  font-family: var(--serif);
+  font-size: clamp(26px, 5vw, 38px);
+  font-style: italic;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
 
 .branch-cue {
   position: absolute;
-  top: 112px;
+  top: calc(118px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 16px;
+  gap: 10px;
+  padding: 9px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(197, 170, 112, 0.55);
-  background: rgba(11, 32, 23, 0.78);
+  border: 1px solid rgba(197, 170, 112, 0.58);
+  background: rgba(11, 32, 23, 0.80);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -320,14 +512,14 @@ html, body {
   transition: opacity 0.4s ease;
 }
 .branch-cue.show { opacity: 1; }
-.branch-cue .gold { color: #E8D29E; }
+.branch-cue .gold { color: var(--gold-bright); }
 
 .discovery-toast {
   position: absolute;
-  bottom: 92px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translate(-50%, 16px);
-  width: min(390px, calc(100% - 32px));
+  width: min(390px, calc(100% - 28px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -335,73 +527,148 @@ html, body {
   padding: 13px 16px;
   border-radius: 4px;
   border: 1px solid var(--gold);
-  background: rgba(244, 240, 229, 0.97);
+  background: rgba(244, 240, 229, 0.98);
   color: var(--ink);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
   opacity: 0;
   pointer-events: none;
   cursor: pointer;
   transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.discovery-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.toast-kicker { font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); }
-.toast-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.1; }
-.toast-read { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--ink); font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.discovery-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.toast-kicker {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.toast-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.toast-read {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
 /* BOTTOM CONTROLS */
 .controls-bar {
   position: absolute;
-  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   pointer-events: auto;
 }
 .ctrl-pill {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 240, 229, 0.35);
-  background: rgba(11, 32, 23, 0.64);
+  border: 1px solid rgba(244, 240, 229, 0.38);
+  background: rgba(11, 32, 23, 0.68);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ivory);
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
 }
-.ctrl-pill:active { transform: scale(0.94); background: rgba(197, 170, 112, 0.32); border-color: var(--gold); }
-.ctrl-pill.primary { background: rgba(244, 240, 229, 0.92); color: var(--ink); border-color: var(--ivory); }
+.ctrl-pill:active {
+  transform: scale(0.94);
+  background: rgba(197, 170, 112, 0.34);
+  border-color: var(--gold);
+}
+.ctrl-pill.active {
+  background: rgba(197, 170, 112, 0.32);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+.ctrl-pill.primary {
+  background: rgba(244, 240, 229, 0.94);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
 
 /* SANCTUARY HUD */
 .sanctuary-hud {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 35;
-  width: min(460px, calc(100% - 28px));
-  padding: 16px 20px;
+  width: min(460px, calc(100% - 26px));
+  padding: 15px 19px 16px;
   border-radius: 5px;
-  border: 1px solid rgba(197, 170, 112, 0.45);
+  border: 1px solid rgba(197, 170, 112, 0.48);
   background: rgba(11, 32, 23, 0.86);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   text-align: center;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.sanctuary-hud.hidden { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
-.sanctuary-hud h2 { font-family: var(--serif); font-size: 27px; font-weight: 500; margin: 2px 0 4px; }
-.sanctuary-hud p { font-family: var(--serif); font-size: 15.5px; font-style: italic; color: rgba(244, 240, 229, 0.88); margin-bottom: 10px; }
-.progress-track { width: 100%; height: 4px; background: rgba(244, 240, 229, 0.16); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sage), var(--gold)); transition: width 0.6s ease; }
-.sanctuary-meta { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
+.sanctuary-hud.hidden {
+  opacity: 0;
+  transform: translate(-50%, 24px);
+  pointer-events: none;
+}
+.sanctuary-hud h2 {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  margin: 2px 0 4px;
+}
+.sanctuary-hud p {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-style: italic;
+  color: rgba(244, 240, 229, 0.9);
+  margin-bottom: 10px;
+}
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(244, 240, 229, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+  transition: width 0.6s ease;
+}
+.sanctuary-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
 
 /* MODAL */
 .modal-backdrop {
@@ -412,17 +679,21 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(8, 22, 16, 0.72);
+  background: rgba(8, 22, 16, 0.74);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-.modal-backdrop.open { opacity: 1; visibility: visible; }
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
 
 .parchment-card {
   width: min(520px, 100%);
-  max-height: 82svh;
+  max-height: 82dvh;
   display: flex;
   flex-direction: column;
   background: var(--ivory);
@@ -432,40 +703,184 @@ html, body {
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
-.card-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 13px; border-bottom: 1px solid rgba(28, 48, 37, 0.14); }
-.card-domain { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); }
-.close-x { width: 32px; height: 32px; border: 1px solid rgba(28, 48, 37, 0.35); border-radius: 50%; background: transparent; color: var(--ink); font-size: 16px; cursor: pointer; }
-.card-body { padding: 20px; overflow-y: auto; }
-.card-body h3 { font-family: var(--serif); font-size: clamp(28px, 5vw, 35px); font-weight: 500; line-height: 1.05; margin-bottom: 12px; }
-.card-body p { font-family: var(--serif); font-size: 19px; line-height: 1.56; color: #364337; }
-.relic-note { margin-top: 16px; padding: 11px 14px; background: rgba(82, 107, 70, 0.1); border-left: 2px solid var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
-.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px 16px; border-top: 1px solid rgba(28, 48, 37, 0.12); }
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px 13px;
+  border-bottom: 1px solid rgba(28, 48, 37, 0.14);
+}
+.card-domain {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.close-x {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(28, 48, 37, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+.card-body {
+  padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.card-body h3 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 35px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.card-body p {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.56;
+  color: #364337;
+}
+.relic-note {
+  margin-top: 16px;
+  padding: 11px 14px;
+  background: rgba(82, 107, 70, 0.1);
+  border-left: 2px solid var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px 16px;
+  border-top: 1px solid rgba(28, 48, 37, 0.12);
+}
 
-.atlas-grid { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-.atlas-item { padding: 11px 14px; border: 1px solid rgba(28, 48, 37, 0.16); border-radius: 3px; background: var(--paper); cursor: pointer; transition: border-color 0.2s ease; }
+.atlas-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+.atlas-item {
+  padding: 11px 14px;
+  border: 1px solid rgba(28, 48, 37, 0.16);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
 .atlas-item:hover { border-color: var(--gold); }
-.atlas-item.locked { opacity: 0.52; cursor: default; }
-.atlas-item-top { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 3px; }
-.atlas-item-title { font-family: var(--serif); font-size: 19px; font-weight: 500; }
+.atlas-item.locked { opacity: 0.54; cursor: default; }
+.atlas-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 3px;
+}
+.atlas-item-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+}
 
-.key-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(28, 48, 37, 0.14); }
-.key-box textarea { width: 100%; height: 52px; margin-top: 6px; padding: 8px; border: 1px solid rgba(28, 48, 37, 0.28); background: #FFFFFF; color: var(--ink); font-family: monospace; font-size: 11px; resize: none; }
-.mini-btn { padding: 8px 13px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block; }
-.mini-btn.dark { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+.key-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(28, 48, 37, 0.14);
+}
+.key-box textarea {
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid rgba(28, 48, 37, 0.28);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: monospace;
+  font-size: 11px;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mini-btn {
+  padding: 8px 13px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.mini-btn.dark {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+.mini-btn.danger {
+  border-color: #8A4A3E;
+  color: #8A4A3E;
+}
+.controls-hint {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 
 @media (max-width: 560px) {
-  .top-bar { padding: 10px 10px; gap: 4px; }
-  .top-group { gap: 5px; }
+  .top-bar { padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 8px; gap: 4px; }
+  .top-group { gap: 4px; }
   .pill-btn { padding: 0 9px; font-size: 8.5px; min-height: 34px; letter-spacing: 0.08em; }
   .stats-chip { padding: 0 10px; font-size: 9px; min-height: 34px; gap: 6px; }
   .hide-sm { display: none; }
-  .branch-cue { font-size: 8.5px; gap: 8px; padding: 8px 12px; }
+  .branch-cue { font-size: 8.5px; gap: 7px; padding: 8px 12px; }
+  .ctrl-pill { padding: 0 13px; font-size: 9.5px; }
 }
 </style>
 </head>
 <body>
 
 <canvas id="game-canvas" aria-label="The Fifth Arch interactive 2D world"></canvas>
+
+<!-- INITIAL PRELOADER -->
+<div class="loader-screen" id="loader-screen">
+  <svg class="loader-emblem" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+    <path d="M14 40V22C14 12.059 22.059 4 32 4C41.941 4 50 12.059 50 22V40" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M8 40H56" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M32 37V15" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M32 28Q23 24 19 14Q26 19 32 21" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M32 28Q41 24 45 14Q38 19 32 21" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M32 8.5L34.2 12L32 15.5L29.8 12Z" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="loader-title">The <em>Fifth</em> Arch</div>
+  <div class="loader-status" id="loader-status">Preparing the Conservatory… 0%</div>
+  <div class="loader-track"><div class="loader-bar" id="loader-bar"></div></div>
+</div>
 
 <!-- TOP BAR -->
 <header class="top-bar">
@@ -477,7 +892,7 @@ html, body {
 
   <div class="top-group">
     <button id="btn-atlas" class="stats-chip" type="button" title="Open The Atlas">
-      <span class="gold">✦ <span id="hud-found">0</span>/<span id="hud-total">24</span></span>
+      <span class="gold">✦ <span id="hud-found">0</span>/<span id="hud-total">12</span></span>
       <span class="hide-sm"><span id="hud-dist">0</span>m</span>
     </button>
     <button id="btn-lang" class="pill-btn" type="button">ID</button>
@@ -495,16 +910,16 @@ html, body {
     <path d="M32 28Q41 24 45 14Q38 19 32 21" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
     <path d="M32 8.5L34.2 12L32 15.5L29.8 12Z" stroke="currentColor" stroke-width="1"/>
   </svg>
-  <div class="eyebrow">A Hidden Sanctuary · No Monsters · No Hurry</div>
+  <div class="eyebrow" id="title-eyebrow">Sanctuary Rahasia · Tanpa Musuh · Tanpa Tergesa</div>
   <h1>The <em>Fifth</em> Arch</h1>
-  <p class="title-sub">
-    Stroll along sunlit limestone colonnades, leap for floating fragments of wonder,
-    and restore the Phoenix Sanctuary at your own breathing pace.
+  <p class="title-sub" id="title-sub">
+    Susuri lengkungan batu kapur yang tenang, lompat meraih fragmen pengetahuan,
+    dan bangkitkan Phoenix Sanctuary sesuai ritme napasmu.
   </p>
   <div class="btn-row">
-    <button id="btn-start-play" class="cta-primary" type="button">Begin Walking →</button>
+    <button id="btn-start-play" class="cta-primary" type="button">Mulai Berjalan →</button>
     <button id="btn-start-mirror" class="cta-ghost" type="button">The Brass Mirror</button>
-    <button id="btn-start-sanctuary" class="cta-ghost" type="button">View Sanctuary</button>
+    <button id="btn-start-sanctuary" class="cta-ghost" type="button">Lihat Sanctuary</button>
   </div>
 </section>
 
@@ -512,18 +927,18 @@ html, body {
 <aside class="mirror-panel hidden" id="mirror-panel" aria-label="Character customization">
   <div class="panel-head">
     <h2>The Brass Mirror</h2>
-    <span class="panel-hint">Tap Mirror to Pose</span>
+    <span class="panel-hint" id="mirror-hint">Ketuk Cermin untuk Balik</span>
   </div>
   <div class="mirror-scroll">
     <div>
-      <div class="opt-label">Silhouette</div>
+      <div class="opt-label" id="lbl-char">Karakter</div>
       <div class="seg-row" id="opt-gender">
-        <button class="seg-btn" data-val="female" type="button">Female</button>
-        <button class="seg-btn" data-val="male" type="button">Male</button>
+        <button class="seg-btn" data-val="female" type="button">Venix</button>
+        <button class="seg-btn" data-val="male" type="button">Archi</button>
       </div>
     </div>
     <div>
-      <div class="opt-label">Attire</div>
+      <div class="opt-label" id="lbl-outfit">Busana</div>
       <div class="seg-row three" id="opt-outfit">
         <button class="seg-btn" data-val="archivist" type="button">Archivist</button>
         <button class="seg-btn" data-val="wanderer" type="button">Wanderer</button>
@@ -531,74 +946,69 @@ html, body {
       </div>
     </div>
     <div>
-      <div class="opt-label">Skin Tone</div>
+      <div class="opt-label" id="lbl-skin">Warna Kulit</div>
       <div class="swatch-row" id="opt-skin"></div>
     </div>
     <div>
-      <div class="opt-label">Eye Color (Portrait Zoom)</div>
+      <div class="opt-label" id="lbl-eye">Warna Mata</div>
       <div class="swatch-row" id="opt-eye"></div>
     </div>
     <div>
-      <div class="opt-label">Hairstyle</div>
-      <div class="seg-row" id="opt-hair-style">
-        <button class="seg-btn" data-val="short" type="button">Classic Short</button>
-        <button class="seg-btn" data-val="bob" type="button">Soft Waves</button>
-        <button class="seg-btn" data-val="bun" type="button">High Bun</button>
-        <button class="seg-btn" data-val="long" type="button">Swept Long</button>
-      </div>
+      <div class="opt-label" id="lbl-hair-style">Gaya Rambut</div>
+      <div class="seg-row three" id="opt-hair-style"></div>
     </div>
     <div>
-      <div class="opt-label">Hair Color</div>
+      <div class="opt-label" id="lbl-hair-color">Warna Rambut</div>
       <div class="swatch-row" id="opt-hair-color"></div>
     </div>
   </div>
   <div class="mirror-footer">
-    <button id="btn-mirror-play" class="cta-primary" type="button">Enter Promenade →</button>
-    <button id="btn-mirror-zoom" class="cta-ghost" style="min-height:42px;padding:0 14px" type="button">Portrait</button>
+    <button id="btn-mirror-play" class="cta-primary" type="button">Masuk Promenade →</button>
+    <button id="btn-mirror-zoom" class="cta-ghost" style="min-height:42px;padding:0 14px" type="button">Potret</button>
   </div>
 </aside>
 
 <!-- ACTIVE PROMENADE HUD -->
 <div class="play-hud hidden" id="play-hud">
   <div class="biome-banner" id="biome-banner">
-    <div class="kicker" id="biome-kicker">ENTERING BIOME</div>
+    <div class="kicker" id="biome-kicker">CAHAYA PERTAMA</div>
     <div class="name" id="biome-name">Dawn Conservatory</div>
   </div>
 
   <div class="branch-cue" id="branch-cue">
-    <span class="gold" id="cue-high">↑ Leap: Olive Loggia</span>
+    <span class="gold" id="cue-high">↑ Lompat: Olive Loggia</span>
     <span>·</span>
-    <span id="cue-low">Walk: Amber Dusk</span>
+    <span id="cue-low">Jalan: Amber Dusk</span>
   </div>
 
   <div class="discovery-toast" id="discovery-toast" role="button" tabindex="0">
     <div>
-      <div class="toast-kicker" id="toast-kicker">FRAGMENT DISCOVERED</div>
+      <div class="toast-kicker" id="toast-kicker">FRAGMEN DITEMUKAN</div>
       <div class="toast-title" id="toast-title">The Strength of the Keystone</div>
     </div>
-    <span class="toast-read">Read</span>
+    <span class="toast-read" id="toast-read">Baca</span>
   </div>
 
   <div class="controls-bar">
-    <button class="ctrl-pill" id="ctrl-pace" type="button">Pace: Stroll</button>
-    <button class="ctrl-pill primary" id="ctrl-jump" type="button">↑ Zephyr Leap</button>
+    <button class="ctrl-pill" id="ctrl-pace" type="button">Santai</button>
+    <button class="ctrl-pill primary" id="ctrl-jump" type="button">↑ Lompat</button>
     <button class="ctrl-pill" id="ctrl-rest" type="button">✦ Vista</button>
   </div>
 </div>
 
 <!-- SANCTUARY HUD -->
 <aside class="sanctuary-hud hidden" id="sanctuary-hud">
-  <div class="eyebrow" style="margin-bottom:2px">Sacred Courtyard</div>
+  <div class="eyebrow" style="margin-bottom:2px" id="sanct-eyebrow">Halaman Suci</div>
   <h2>Phoenix Sanctuary</h2>
-  <p id="sanctuary-quote">“Gather fragments along the arches to raise what endures.”</p>
+  <p id="sanctuary-quote">“Kumpulkan fragmen di sepanjang lengkungan untuk membangkitkan apa yang abadi.”</p>
   <div class="progress-track"><div class="progress-fill" id="sanctuary-fill"></div></div>
   <div class="sanctuary-meta">
-    <span id="sanctuary-stage">Stage 0 of 12</span>
-    <span id="sanctuary-count">0 / 24 Fragments</span>
+    <span id="sanctuary-stage">Tahap 0 dari 12</span>
+    <span id="sanctuary-count">0 / 12 Fragmen</span>
   </div>
   <div class="btn-row">
-    <button id="btn-sanctuary-play" class="cta-primary" style="min-height:42px;padding:0 22px" type="button">Return to Path →</button>
-    <button id="btn-sanctuary-atlas" class="cta-ghost" style="min-height:42px;padding:0 18px" type="button">Open Atlas</button>
+    <button id="btn-sanctuary-play" class="cta-primary" style="min-height:42px;padding:0 22px" type="button">Kembali ke Jalan →</button>
+    <button id="btn-sanctuary-atlas" class="cta-ghost" style="min-height:42px;padding:0 18px" type="button">Buka Atlas</button>
   </div>
 </aside>
 
@@ -615,8 +1025,8 @@ html, body {
       <div class="relic-note" id="fact-relic">Sanctuary piece restored: Foundation Ring</div>
     </div>
     <div class="card-actions">
-      <button class="mini-btn" id="fact-lang-toggle" type="button">Bahasa Indonesia</button>
-      <button class="mini-btn dark" id="fact-continue" type="button">Continue Walking →</button>
+      <button class="mini-btn" id="fact-lang-toggle" type="button">Switch to English</button>
+      <button class="mini-btn dark" id="fact-continue" type="button">Lanjut Berjalan →</button>
     </div>
   </div>
 </div>
@@ -625,22 +1035,26 @@ html, body {
 <div class="modal-backdrop" id="atlas-modal" role="dialog" aria-modal="true" aria-label="The Living Atlas">
   <div class="parchment-card">
     <div class="card-header">
-      <span class="card-domain">THE ATLAS · COLLECTED KNOWLEDGE</span>
+      <span class="card-domain" id="atlas-kicker">THE ATLAS · ARSIP PENGETAHUAN</span>
       <button class="close-x" id="atlas-close" type="button" aria-label="Close">×</button>
     </div>
     <div class="card-body">
-      <p style="font-size:15.5px;margin-bottom:10px">
-        Every discovery adds a verified real-world note and restores a stone or bronze piece inside your Phoenix Sanctuary.
+      <p style="font-size:15.5px;margin-bottom:10px" id="atlas-intro">
+        Setiap fragmen menyimpan catatan pengetahuan nyata sekaligus memulihkan batu dan patung emas di Phoenix Sanctuary.
       </p>
       <div class="atlas-grid" id="atlas-grid"></div>
       <div class="key-box">
-        <div class="opt-label" style="color:var(--green)">Atlas Key (Portable Save Code)</div>
-        <textarea id="save-code-box" placeholder="Tap Export to generate a portable code, or paste a saved key here to restore."></textarea>
-        <div style="display:flex;gap:8px;margin-top:8px">
+        <div class="opt-label" style="color:var(--green)" id="lbl-atlas-key">Atlas Key (Kode Simpanan Portabel)</div>
+        <textarea id="save-code-box" placeholder="Tekan Export untuk membuat kode cadangan, atau tempel kode lama lalu Restore."></textarea>
+        <div class="key-actions">
           <button class="mini-btn dark" id="btn-export-key" type="button">Export Key</button>
           <button class="mini-btn" id="btn-import-key" type="button">Restore Key</button>
+          <button class="mini-btn danger" id="btn-reset-save" type="button">Reset Progres</button>
         </div>
-        <div id="key-msg" style="font-size:11px;margin-top:6px;color:var(--green)"></div>
+        <div id="key-msg" style="font-size:11px;margin-top:7px;color:var(--green)"></div>
+        <div class="controls-hint" id="controls-hint">
+          Kontrol: Ketuk layar / tombol <b>↑ Lompat</b> / <b>Spasi</b> / <b>W</b> / <b>↑</b> untuk melompat. Tekan <b>Esc</b> untuk menutup kartu.
+        </div>
       </div>
     </div>
   </div>
@@ -665,8 +1079,41 @@ html, body {
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  /* 1. DATA & PERSISTENCE (Keeps existing save progress!) */
+  /* =========================================================
+     1. KONFIGURASI ASET, BIOMA, KARAKTER & PENYIMPANAN
+     ========================================================= */
   var STORAGE_KEY = "archiovenix_fifth_arch_v1";
+  var ASSET_BASE = "assets/game/";
+
+  var CHAR_CONFIG = {
+    female: {
+      folder: "venix",
+      label: "Venix",
+      hairs: [
+        { val: "wavy", label: "Wavy" },
+        { val: "ponytail", label: "Ponytail" },
+        { val: "bob", label: "Bob" }
+      ],
+      defaultHair: "bob"
+    },
+    male: {
+      folder: "archi",
+      label: "Archi",
+      hairs: [
+        { val: "short", label: "Short" },
+        { val: "medium", label: "Medium" },
+        { val: "long", label: "Long" }
+      ],
+      defaultHair: "short"
+    }
+  };
+
+  var OUTFIT_KEYS = ["archivist", "wanderer", "phoenix"];
+
+  /* Swatch pertama bernilai "original" agar warna asli ilustrasi selalu bisa dipilih */
+  var SKIN_SWATCHES = ["original", "#F3DEC8", "#E6C19F", "#CF9E78", "#B07C56", "#8A593A", "#5A3B28"];
+  var EYE_SWATCHES = ["original", "#4B3627", "#875D34", "#467054", "#667F8C", "#314C6D", "#94773B"];
+  var HAIR_SWATCHES = ["original", "#1B1816", "#4B3224", "#7C4E30", "#BB9563", "#989690", "#2A3E32", "#6A3024"];
 
   var FALLBACK_FACTS = [
     { id: "arch-01", domain: "Architecture", title: "The Strength of the Keystone", text_en: "A classical masonry arch stands without mortar by turning gravity outward until the central keystone locks every stone into calm equilibrium.", text_id: "Lengkungan batu klasik berdiri tanpa semen perekat dengan menyalurkan beban ke samping hingga batu kunci (keystone) mengunci semuanya dalam keseimbangan.", relic: "Foundation Dais" },
@@ -687,240 +1134,674 @@ html, body {
     {
       id: "dawn",
       name: "Dawn Conservatory",
-      kicker: "FIRST LIGHT",
-      skyTop: "#132E22",
-      skyMid: "#3E5D47",
-      skyHor: "#D8CEB4",
-      sunColor: "#FFF1CE",
-      rayColor: "rgba(255, 239, 196, 0.08)",
-      hillFar: "#2A4736",
-      hillNear: "#1E3829",
-      aqueduct: "rgba(218, 211, 190, 0.22)",
-      stoneTop: "#E7DFCC",
-      stoneFace: "#CFC3A7",
-      stoneLine: "rgba(88, 78, 60, 0.22)",
-      archMain: "#DED5C0",
-      archShadow: "#B6A98D",
-      foliage: "#2E4E36",
-      foliageLight: "#4C7050",
-      mote: "rgba(255, 234, 176, 0.85)"
+      kicker_id: "CAHAYA PERTAMA",
+      kicker_en: "FIRST LIGHT",
+      bgKey: "bg_dawn",
+      midKey: "mid_dawn",
+      audioKey: "dawn",
+      skyTop: "#132E22", skyMid: "#3E5D47", skyHor: "#D8CEB4",
+      rayColor: "rgba(255, 240, 200, 0.09)",
+      charTint: "rgba(255, 232, 185, 0.07)",
+      groundBase: "#8D8169", groundDeep: "#13261C",
+      mote: "rgba(255, 238, 185, 0.85)",
+      lanternGlow: "rgba(255, 224, 146, 0.42)",
+      vignette: "rgba(18, 34, 24, 0.24)"
     },
     {
       id: "olive",
       name: "Olive Loggia",
-      kicker: "SUNLIT CLARITY",
-      skyTop: "#4B6956",
-      skyMid: "#8FA387",
-      skyHor: "#F2EBD9",
-      sunColor: "#FFF9E4",
-      rayColor: "rgba(255, 250, 230, 0.11)",
-      hillFar: "#657E63",
-      hillNear: "#496348",
-      aqueduct: "rgba(244, 238, 222, 0.32)",
-      stoneTop: "#EFE8D6",
-      stoneFace: "#D7CCB2",
-      stoneLine: "rgba(96, 86, 66, 0.20)",
-      archMain: "#E8E0CD",
-      archShadow: "#C2B598",
-      foliage: "#43623B",
-      foliageLight: "#6B8B5C",
-      mote: "rgba(255, 246, 210, 0.9)"
+      kicker_id: "KEJERNIHAN SIANG",
+      kicker_en: "SUNLIT CLARITY",
+      bgKey: "bg_olive",
+      midKey: "mid_olive",
+      audioKey: "olive",
+      skyTop: "#4B6956", skyMid: "#8FA387", skyHor: "#F2EBD9",
+      rayColor: "rgba(255, 252, 232, 0.11)",
+      charTint: "rgba(255, 250, 230, 0.05)",
+      groundBase: "#9A9078", groundDeep: "#192B20",
+      mote: "rgba(255, 248, 214, 0.90)",
+      lanternGlow: "rgba(255, 234, 170, 0.34)",
+      vignette: "rgba(28, 42, 28, 0.18)"
     },
     {
       id: "dusk",
       name: "Amber Dusk Cloister",
-      kicker: "GOLDEN STILLNESS",
-      skyTop: "#111E1D",
-      skyMid: "#3B3E36",
-      skyHor: "#C99662",
-      sunColor: "#FFD28E",
-      rayColor: "rgba(255, 200, 128, 0.09)",
-      hillFar: "#252D28",
-      hillNear: "#18211C",
-      aqueduct: "rgba(205, 172, 132, 0.22)",
-      stoneTop: "#D5C3A5",
-      stoneFace: "#B29D7D",
-      stoneLine: "rgba(56, 44, 30, 0.28)",
-      archMain: "#CBB89A",
-      archShadow: "#968265",
-      foliage: "#223426",
-      foliageLight: "#3B523B",
-      mote: "rgba(255, 206, 130, 0.9)"
+      kicker_id: "HENING SENJA",
+      kicker_en: "GOLDEN STILLNESS",
+      bgKey: "bg_dusk",
+      midKey: "mid_dusk",
+      audioKey: "dusk",
+      skyTop: "#111E1D", skyMid: "#3B3E36", skyHor: "#C99662",
+      rayColor: "rgba(255, 198, 122, 0.10)",
+      charTint: "rgba(255, 176, 102, 0.11)",
+      groundBase: "#6E5E47", groundDeep: "#101A16",
+      mote: "rgba(255, 210, 138, 0.90)",
+      lanternGlow: "rgba(255, 204, 118, 0.60)",
+      vignette: "rgba(18, 16, 12, 0.34)"
     }
   ];
-
-  var SKIN_SWATCHES = ["#F3DEC8", "#E6C19F", "#CF9E78", "#B07C56", "#8A593A", "#5A3B28"];
-  var EYE_SWATCHES = ["#4B3627", "#875D34", "#467054", "#667F8C", "#314C6D", "#94773B"];
-  var HAIR_SWATCHES = ["#1B1816", "#4B3224", "#7C4E30", "#BB9563", "#989690", "#2A3E32", "#6A3024"];
 
   var DEFAULT_STATE = {
     gender: "female",
     outfit: "archivist",
-    skin: SKIN_SWATCHES[1],
-    eye: EYE_SWATCHES[2],
+    skin: "original",
+    eye: "original",
     hairStyle: "bob",
-    hairColor: HAIR_SWATCHES[1],
+    hairColor: "original",
     discovered: [],
     distance: 0,
     lang: "id",
-    pace: "stroll"
+    pace: "stroll",
+    soundEnabled: true
   };
 
+  function normalizeHairForGender(gender, hair) {
+    var cfg = CHAR_CONFIG[gender] || CHAR_CONFIG.female;
+    var valid = cfg.hairs.some(function (h) { return h.val === hair; });
+    if (valid) return hair;
+    if (gender === "female") {
+      if (hair === "bun" || hair === "long") return "ponytail";
+      if (hair === "short") return "bob";
+    } else {
+      if (hair === "wavy" || hair === "bob") return "medium";
+      if (hair === "ponytail" || hair === "bun") return "long";
+    }
+    return cfg.defaultHair;
+  }
+
   function loadState() {
+    var st = Object.assign({}, DEFAULT_STATE);
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") return Object.assign({}, DEFAULT_STATE, parsed);
+        if (parsed && typeof parsed === "object") {
+          st = Object.assign({}, DEFAULT_STATE, parsed);
+        }
       }
     } catch (e) {}
-    return Object.assign({}, DEFAULT_STATE);
+    if (!CHAR_CONFIG[st.gender]) st.gender = "female";
+    if (OUTFIT_KEYS.indexOf(st.outfit) === -1) st.outfit = "archivist";
+    st.hairStyle = normalizeHairForGender(st.gender, st.hairStyle);
+    if (!Array.isArray(st.discovered)) st.discovered = [];
+    if (st.lang !== "en" && st.lang !== "id") st.lang = "id";
+    return st;
   }
 
   var state = loadState();
-  if (!Array.isArray(state.discovered)) state.discovered = [];
   var FACTS = FALLBACK_FACTS.slice();
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  /* 2. GENTLE AMBIENT AUDIO */
-  var audio = {
-    ctx: null,
-    enabled: false,
-    master: null,
-    droneOscs: [],
-    init: function () {
-      if (this.ctx) return;
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0.0001;
-      this.master.connect(this.ctx.destination);
+  /* =========================================================
+     2. ASSET LOADER & AUTO-BOUNDS MEASUREMENT
+     ========================================================= */
+  var IMG_URLS = {
+    /* World — WebP Backgrounds */
+    bg_dawn: ASSET_BASE + "world/bg_dawn_sky.webp",
+    bg_olive: ASSET_BASE + "world/bg_olive_sky.webp",
+    bg_dusk: ASSET_BASE + "world/bg_dusk_sky.webp",
+    scene_mirror_bg: ASSET_BASE + "world/scene_mirror_bg.webp",
+    scene_mirror_bg_mobile: ASSET_BASE + "world/scene_mirror_bg_mobile.webp",
+    scene_sanctuary_bg: ASSET_BASE + "world/scene_sanctuary_bg.webp",
+    scene_sanctuary_bg_mobile: ASSET_BASE + "world/scene_sanctuary_bg_mobile.webp",
+    /* World — Transparent PNG Layers */
+    mid_dawn: ASSET_BASE + "world/mid_dawn_arch.png",
+    mid_olive: ASSET_BASE + "world/mid_olive_arch.png",
+    mid_dusk: ASSET_BASE + "world/mid_dusk_arch.png",
+    ground_tile: ASSET_BASE + "world/ground_tile.png",
+    arch_main: ASSET_BASE + "world/arch_main.png",
+    arch_portal: ASSET_BASE + "world/arch_portal.png",
+    prop_lantern: ASSET_BASE + "world/prop_lantern.png",
+    prop_fragment: ASSET_BASE + "world/prop_fragment.png",
+    mirror_frame: ASSET_BASE + "world/mirror_frame.png",
+    sanctuary_arch: ASSET_BASE + "world/sanctuary_arch.png",
+    sanctuary_phoenix: ASSET_BASE + "world/sanctuary_phoenix.png"
+  };
 
-      var bufSize = this.ctx.sampleRate * 2;
-      var buffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-      var out = buffer.getChannelData(0);
-      var last = 0;
-      for (var i = 0; i < bufSize; i++) {
-        var w = Math.random() * 2 - 1;
-        out[i] = (last + 0.025 * w) / 1.025;
-        last = out[i];
-        out[i] *= 2.2;
+  /* Daftarkan seluruh 26 file PNG karakter Venix & Archi */
+  Object.keys(CHAR_CONFIG).forEach(function (gKey) {
+    var cfg = CHAR_CONFIG[gKey];
+    var p = ASSET_BASE + cfg.folder + "/";
+    IMG_URLS[gKey + "_base"] = p + "base.png";
+    IMG_URLS[gKey + "_eyes_closed"] = p + "eyes_closed.png";
+    IMG_URLS[gKey + "_eyes_iris"] = p + "eyes_iris.png";
+    IMG_URLS[gKey + "_eyebrows"] = p + "eyebrows.png";
+    cfg.hairs.forEach(function (h) {
+      IMG_URLS[gKey + "_hair_" + h.val + "_back"] = p + "hair_" + h.val + "_back.png";
+      IMG_URLS[gKey + "_hair_" + h.val + "_front"] = p + "hair_" + h.val + "_front.png";
+    });
+    OUTFIT_KEYS.forEach(function (o) {
+      IMG_URLS[gKey + "_outfit_" + o] = p + "outfit_" + o + ".png";
+    });
+  });
+
+  var images = {};
+  var imgBounds = {};
+  var imgPromises = {};
+
+  function measureImage(key, img) {
+    try {
+      var cw = 160;
+      var ch = Math.max(40, Math.round(cw * (img.naturalHeight / img.naturalWidth)));
+      var c = document.createElement("canvas");
+      c.width = cw;
+      c.height = ch;
+      var g = c.getContext("2d");
+      g.drawImage(img, 0, 0, cw, ch);
+      var data = g.getImageData(0, 0, cw, ch).data;
+
+      function alphaAt(x, y) {
+        if (x < 0 || y < 0 || x >= cw || y >= ch) return 0;
+        return data[(y * cw + x) * 4 + 3];
       }
-      var noise = this.ctx.createBufferSource();
-      noise.buffer = buffer;
-      noise.loop = true;
-      var filter = this.ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 260;
-      filter.Q.value = 0.8;
-      var windGain = this.ctx.createGain();
-      windGain.gain.value = 0.14;
-      noise.connect(filter).connect(windGain).connect(this.master);
-      noise.start();
 
+      /* Hitung bounding box piksel tidak transparan */
+      var minY = ch, maxY = -1, minX = cw, maxX = -1;
+      for (var y = 0; y < ch; y++) {
+        for (var x = 0; x < cw; x++) {
+          if (alphaAt(x, y) > 36) {
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+          }
+        }
+      }
+      var info = {
+        top: maxY >= 0 ? minY / ch : 0,
+        bottom: maxY >= 0 ? (maxY + 1) / ch : 1,
+        left: maxX >= 0 ? minX / cw : 0,
+        right: maxX >= 0 ? (maxX + 1) / cw : 1
+      };
+
+      /* Ground tile: cari rata-rata tepi atas batu jalan agar kaki menapak rapi */
+      if (key === "ground_tile") {
+        var edgeSum = 0, edgeCnt = 0;
+        for (var gx = Math.floor(cw * 0.15); gx < cw * 0.85; gx += 6) {
+          for (var gy = 0; gy < ch; gy++) {
+            if (alphaAt(gx, gy) > 120) {
+              edgeSum += gy / ch;
+              edgeCnt++;
+              break;
+            }
+          }
+        }
+        info.topEdge = edgeCnt > 0 ? edgeSum / edgeCnt : 0.62;
+        if (info.topEdge < 0.15) info.topEdge = 0.62;
+      }
+
+      /* Deteksi bukaan dalam lengkungan (untuk gantung lentera di puncak lengkung) */
+      if (key === "arch_main" || key === "arch_portal" || key === "sanctuary_arch") {
+        var midX = Math.floor(cw * 0.5);
+        var inSolid = false;
+        var emptyRun = 0;
+        var soffit = 0.34;
+        for (var ay = Math.floor(ch * 0.04); ay < Math.floor(ch * 0.65); ay++) {
+          var a = alphaAt(midX, ay);
+          if (!inSolid && a > 160) {
+            inSolid = true;
+            emptyRun = 0;
+          } else if (inSolid && ay > Math.floor(ch * 0.22)) {
+            if (a < 55) {
+              emptyRun++;
+              if (emptyRun >= 6) {
+                soffit = (ay - emptyRun + 1) / ch;
+                break;
+              }
+            } else {
+              emptyRun = 0;
+            }
+          }
+        }
+        info.soffit = soffit;
+        /* Deteksi lebar kaki lengkungan (batas luar di bawah) */
+        var bl = cw, br = 0;
+        for (var by = Math.floor(ch * 0.82); by < ch; by++) {
+          for (var bx = 0; bx < cw; bx++) {
+            if (alphaAt(bx, by) > 120) {
+              if (bx < bl) bl = bx;
+              if (bx > br) br = bx;
+            }
+          }
+        }
+        info.footLeft = bl < cw ? bl / cw : 0.08;
+        info.footRight = br > 0 ? br / cw : 0.92;
+      }
+
+      /* Deteksi lubang kaca transparan pada bingkai cermin */
+      if (key === "mirror_frame") {
+        var mcx = Math.floor(cw * 0.5);
+        var mcy = Math.floor(ch * 0.52);
+        var holeL = mcx, holeR = mcx, holeT = mcy, holeB = mcy;
+        while (holeL > 0 && alphaAt(holeL, mcy) < 120) holeL--;
+        while (holeR < cw - 1 && alphaAt(holeR, mcy) < 120) holeR++;
+        while (holeT > 0 && alphaAt(mcx, holeT) < 120) holeT--;
+        while (holeB < ch - 1 && alphaAt(mcx, holeB) < 120) holeB++;
+        if (holeR - holeL > cw * 0.2 && holeB - holeT > ch * 0.35) {
+          info.hole = {
+            left: (holeL + 1) / cw,
+            right: holeR / cw,
+            top: (holeT + 1) / ch,
+            bottom: holeB / ch
+          };
+        } else {
+          info.hole = { left: 0.295, right: 0.705, top: 0.175, bottom: 0.822 };
+        }
+      }
+
+      /* Deteksi tepi bawah alas kaki/patung Phoenix */
+      if (key === "sanctuary_phoenix") {
+        info.baseCenter = 0.5;
+      }
+
+      imgBounds[key] = info;
+    } catch (e) {
+      /* Fallback aman jika dijalankan lewat file:// (tainted canvas) */
+      imgBounds[key] = {
+        top: 0.04, bottom: 0.96, left: 0.08, right: 0.92,
+        topEdge: 0.62, soffit: 0.34, footLeft: 0.08, footRight: 0.92,
+        hole: { left: 0.295, right: 0.705, top: 0.175, bottom: 0.822 }
+      };
+    }
+  }
+
+  function loadImage(key) {
+    if (imgPromises[key]) return imgPromises[key];
+    var url = IMG_URLS[key];
+    if (!url) return Promise.resolve(null);
+    imgPromises[key] = new Promise(function (resolve) {
+      var img = new Image();
+      img.decoding = "async";
+      img.onload = function () {
+        images[key] = img;
+        measureImage(key, img);
+        resolve(img);
+      };
+      img.onerror = function () {
+        images[key] = null;
+        resolve(null);
+      };
+      img.src = url;
+    });
+    return imgPromises[key];
+  }
+
+  function getImg(key) {
+    return images[key] && images[key].complete && images[key].naturalWidth > 0 ? images[key] : null;
+  }
+
+  function getBounds(key) {
+    return imgBounds[key] || {
+      top: 0.04, bottom: 0.96, left: 0.1, right: 0.9,
+      topEdge: 0.62, soffit: 0.34, footLeft: 0.08, footRight: 0.92,
+      hole: { left: 0.295, right: 0.705, top: 0.175, bottom: 0.822 }
+    };
+  }
+
+  /* =========================================================
+     3. SISTEM WARNA & TINTING KARAKTER (PAPER-DOLL CACHE)
+     ========================================================= */
+  var CHAR_W = 450;
+  var CHAR_H = 600;
+  var avgLumaCache = {};
+  var charCompositeCache = { key: "", open: null, blink: null };
+  var charScratch = document.createElement("canvas");
+  charScratch.width = CHAR_W;
+  charScratch.height = CHAR_H;
+  var charScratchCtx = charScratch.getContext("2d");
+
+  function parseHex(hex) {
+    var h = hex.replace("#", "");
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16)
+    ];
+  }
+  function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : Math.round(v)); }
+
+  function tintLayerCanvas(img, hex, modeType, cacheTag) {
+    var c = document.createElement("canvas");
+    c.width = CHAR_W;
+    c.height = CHAR_H;
+    var g = c.getContext("2d");
+    g.drawImage(img, 0, 0, CHAR_W, CHAR_H);
+    if (!hex || hex === "original") return c;
+
+    var target = parseHex(hex);
+    var tr = target[0], tg = target[1], tb = target[2];
+
+    try {
+      var imgData = g.getImageData(0, 0, CHAR_W, CHAR_H);
+      var d = imgData.data;
+
+      /* Hitung rata-rata kecerahan layer (adaptif untuk rambut/alis/iris) */
+      var avgL = avgLumaCache[cacheTag];
+      if (!avgL && modeType !== "skin") {
+        var sumL = 0, cntL = 0;
+        for (var i = 0; i < d.length; i += 16) {
+          if (d[i + 3] > 140) {
+            var lv = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (lv > 30 && lv < 245) {
+              sumL += lv;
+              cntL++;
+            }
+          }
+        }
+        avgL = cntL > 0 ? sumL / cntL : 140;
+        avgLumaCache[cacheTag] = avgL;
+      }
+
+      var yMinEye = Math.floor(CHAR_H * 0.09);
+      var yMaxEye = Math.floor(CHAR_H * 0.23);
+      var xMinEye = Math.floor(CHAR_W * 0.34);
+      var xMaxEye = Math.floor(CHAR_W * 0.66);
+
+      for (var p = 0; p < d.length; p += 4) {
+        var a = d[p + 3];
+        if (a < 12) continue;
+
+        var r = d[p], gr = d[p + 1], b = d[p + 2];
+        var luma = 0.299 * r + 0.587 * gr + 0.114 * b;
+        var mx = Math.max(r, gr, b);
+        var mn = Math.min(r, gr, b);
+        var sat = mx - mn;
+
+        if (modeType === "skin") {
+          var px = (p / 4) % CHAR_W;
+          var py = Math.floor((p / 4) / CHAR_W);
+          /* Jaga putih bola mata (sklera) tetap putih bersih! */
+          if (py >= yMinEye && py <= yMaxEye && px >= xMinEye && px <= xMaxEye && luma > 236 && sat < 18) {
+            continue;
+          }
+          /* Jaga garis luar gelap tetap tajam & tidak berubah warna */
+          if (luma < 52) continue;
+          var edgeBlend = luma < 105 ? (luma - 52) / 53 : 1;
+
+          /* Shade kulit berdasar kecerahan kulit asli base.png */
+          var shade = Math.min(1.08, Math.max(0.35, luma / 228));
+          var blushBonus = (r - gr > 32 && py >= yMinEye && py <= yMaxEye + 18) ? 0.28 : 0;
+
+          var nr = tr * Math.pow(shade, 1.05) + blushBonus * 26;
+          var ng = tg * Math.pow(shade, 1.08) - blushBonus * 10;
+          var nb = tb * Math.pow(shade, 1.12) - blushBonus * 8;
+
+          /* Pertahankan sedikit highlight di dahi/bahu */
+          if (luma > 246 && sat > 4) {
+            nr = nr * 0.85 + 255 * 0.15;
+            ng = ng * 0.85 + 255 * 0.15;
+            nb = nb * 0.85 + 255 * 0.15;
+          }
+
+          d[p] = clamp255(r + (nr - r) * edgeBlend);
+          d[p + 1] = clamp255(gr + (ng - gr) * edgeBlend);
+          d[p + 2] = clamp255(b + (nb - b) * edgeBlend);
+        } else if (modeType === "iris") {
+          /* Pertahankan pupil gelap dan kilau putih (catchlight) mata */
+          if (luma < 36 || (luma > 232 && sat < 22)) continue;
+          var irisMix = luma < 72 ? (luma - 36) / 36 : (luma > 210 ? (238 - luma) / 28 : 1);
+          irisMix = Math.max(0, Math.min(1, irisMix));
+          var irel = Math.max(0.35, Math.min(1.38, luma / Math.max(70, avgL)));
+          d[p] = clamp255(r + (tr * irel - r) * irisMix);
+          d[p + 1] = clamp255(gr + (tg * irel - gr) * irisMix);
+          d[p + 2] = clamp255(b + (tb * irel - b) * irisMix);
+        } else {
+          /* Rambut & alis: normalisasi kecerahan adaptif + jaga garis luar & kilau */
+          if (luma < 32) continue;
+          var lineMix = luma < 68 ? (luma - 32) / 36 : 1;
+          var rel = Math.max(0.3, Math.min(1.32, luma / Math.max(68, avgL)));
+          var hr = tr * rel;
+          var hg = tg * rel;
+          var hb = tb * rel;
+          /* Kilau halus rambut anime */
+          if (luma > 228 && avgL < 215) {
+            var sp = Math.min(0.45, (luma - 228) / 60);
+            hr = hr * (1 - sp) + 255 * sp;
+            hg = hg * (1 - sp) + 255 * sp;
+            hb = hb * (1 - sp) + 255 * sp;
+          }
+          d[p] = clamp255(r + (hr - r) * lineMix);
+          d[p + 1] = clamp255(gr + (hg - gr) * lineMix);
+          d[p + 2] = clamp255(b + (hb - b) * lineMix);
+        }
+      }
+      g.putImageData(imgData, 0, 0);
+    } catch (e) {
+      /* Fallback lembut bila dibuka lokal tanpa server */
+      if (modeType !== "skin") {
+        g.globalCompositeOperation = "source-atop";
+        g.fillStyle = hex;
+        g.globalAlpha = 0.55;
+        g.fillRect(0, 0, CHAR_W, CHAR_H);
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = "source-over";
+      }
+    }
+    return c;
+  }
+
+  function rebuildCharCache() {
+    var g = state.gender;
+    var hs = normalizeHairForGender(g, state.hairStyle);
+    var key = [g, state.outfit, state.skin, state.eye, hs, state.hairColor].join("|");
+    var baseImg = getImg(g + "_base");
+    var closedImg = getImg(g + "_eyes_closed") || baseImg;
+    var irisImg = getImg(g + "_eyes_iris");
+    var browImg = getImg(g + "_eyebrows");
+    var hairBackImg = getImg(g + "_hair_" + hs + "_back");
+    var hairFrontImg = getImg(g + "_hair_" + hs + "_front");
+    var outfitImg = getImg(g + "_outfit_" + state.outfit);
+
+    if (!baseImg) return null;
+
+    var loadSig = key + "|" +
+      (baseImg ? 1 : 0) + (closedImg ? 1 : 0) + (irisImg ? 1 : 0) +
+      (browImg ? 1 : 0) + (hairBackImg ? 1 : 0) + (hairFrontImg ? 1 : 0) + (outfitImg ? 1 : 0);
+    if (charCompositeCache.key === loadSig && charCompositeCache.open) return charCompositeCache;
+
+    var tintedBack = hairBackImg ? tintLayerCanvas(hairBackImg, state.hairColor, "hair", g + "_hb_" + hs) : null;
+    var tintedFront = hairFrontImg ? tintLayerCanvas(hairFrontImg, state.hairColor, "hair", g + "_hf_" + hs) : null;
+    var tintedBrow = browImg ? tintLayerCanvas(browImg, state.hairColor, "hair", g + "_br") : null;
+    var tintedIris = irisImg ? tintLayerCanvas(irisImg, state.eye, "iris", g + "_ir") : null;
+    var tintedOpenBase = tintLayerCanvas(baseImg, state.skin, "skin", g + "_bs");
+    var tintedClosedBase = (closedImg === baseImg) ? tintedOpenBase : tintLayerCanvas(closedImg, state.skin, "skin", g + "_cl");
+
+    function compose(isBlink) {
+      var out = document.createElement("canvas");
+      out.width = CHAR_W;
+      out.height = CHAR_H;
+      var o = out.getContext("2d");
+      if (tintedBack) o.drawImage(tintedBack, 0, 0);
+      o.drawImage(isBlink ? tintedClosedBase : tintedOpenBase, 0, 0);
+      if (!isBlink && tintedIris) o.drawImage(tintedIris, 0, 0);
+      if (tintedBrow) o.drawImage(tintedBrow, 0, 0);
+      if (outfitImg) o.drawImage(outfitImg, 0, 0, CHAR_W, CHAR_H);
+      if (tintedFront) o.drawImage(tintedFront, 0, 0);
+      return out;
+    }
+
+    charCompositeCache = {
+      key: loadSig,
+      open: compose(false),
+      blink: compose(true)
+    };
+    return charCompositeCache;
+  }
+
+  /* =========================================================
+     4. AUDIO ENGINE: 4 MUSIK MP3 (CROSSFADE HALUS) + SFX HALUS
+     ========================================================= */
+  var audio = {
+    tracks: {},
+    currentKey: null,
+    targetVolumes: {},
+    sfxCtx: null,
+    enabled: state.soundEnabled !== false,
+    unlocked: false,
+
+    initTracks: function () {
+      if (Object.keys(this.tracks).length > 0) return;
+      var map = {
+        dawn: ASSET_BASE + "audio/bgm_dawn.mp3",
+        olive: ASSET_BASE + "audio/bgm_olive.mp3",
+        dusk: ASSET_BASE + "audio/bgm_dusk.mp3",
+        sanctuary: ASSET_BASE + "audio/bgm_sanctuary.mp3"
+      };
       var self = this;
-      [146.83, 220.0, 293.66].forEach(function (f, idx) {
-        var osc = self.ctx.createOscillator();
-        var g = self.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = f;
-        g.gain.value = idx === 2 ? 0.015 : 0.024;
-        osc.connect(g).connect(self.master);
-        osc.start();
-        self.droneOscs.push(osc);
+      Object.keys(map).forEach(function (k) {
+        var el = new Audio();
+        el.src = map[k];
+        el.loop = true;
+        el.preload = "auto";
+        el.volume = 0;
+        el.playsInline = true;
+        self.tracks[k] = el;
+        self.targetVolumes[k] = 0;
       });
     },
+
+    unlock: function () {
+      this.initTracks();
+      if (!this.sfxCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.sfxCtx = new AC();
+      }
+      if (this.sfxCtx && this.sfxCtx.state === "suspended") {
+        this.sfxCtx.resume().catch(function () {});
+      }
+      this.unlocked = true;
+      if (this.enabled) {
+        this.playTrackForScene();
+      }
+    },
+
+    getDesiredTrack: function () {
+      if (mode === "sanctuary") return { key: "sanctuary", vol: 0.44 };
+      if (mode === "mirror") return { key: "dawn", vol: 0.24 };
+      return { key: BIOMES[activeBiomeIdx].audioKey, vol: 0.40 };
+    },
+
+    playTrackForScene: function () {
+      if (!this.unlocked) return;
+      this.initTracks();
+      var want = this.getDesiredTrack();
+      this.currentKey = want.key;
+      var self = this;
+      Object.keys(this.tracks).forEach(function (k) {
+        var tv = (self.enabled && k === want.key) ? want.vol : 0;
+        self.targetVolumes[k] = tv;
+        var el = self.tracks[k];
+        if (tv > 0 && el.paused) {
+          el.play().catch(function () {});
+        }
+      });
+    },
+
+    update: function (dt) {
+      if (!this.unlocked) return;
+      var self = this;
+      var speed = 0.65;
+      Object.keys(this.tracks).forEach(function (k) {
+        var el = self.tracks[k];
+        var target = self.enabled ? (self.targetVolumes[k] || 0) : 0;
+
+        /* Pelembutan tepi loop MP3 agar tidak terasa jeda kasar */
+        var loopScale = 1;
+        if (target > 0 && el.duration && isFinite(el.duration) && el.duration > 6) {
+          var rem = el.duration - el.currentTime;
+          if (rem < 1.8) loopScale = Math.max(0.05, rem / 1.8);
+          else if (el.currentTime < 1.2) loopScale = Math.max(0.05, el.currentTime / 1.2);
+        }
+
+        var goal = target * loopScale;
+        var cur = el.volume;
+        var diff = goal - cur;
+        if (Math.abs(diff) > 0.004) {
+          el.volume = Math.max(0, Math.min(1, cur + diff * Math.min(1, dt * (speed * 2.4))));
+        } else {
+          el.volume = Math.max(0, Math.min(1, goal));
+        }
+        if (target === 0 && el.volume < 0.006 && !el.paused) {
+          el.pause();
+        }
+      });
+    },
+
     toggle: function () {
-      this.init();
-      if (!this.ctx) return false;
-      if (this.ctx.state === "suspended") this.ctx.resume();
       this.enabled = !this.enabled;
-      var t = this.ctx.currentTime;
-      this.master.gain.cancelScheduledValues(t);
-      this.master.gain.setTargetAtTime(this.enabled ? 0.52 : 0.0001, t, 0.35);
+      state.soundEnabled = this.enabled;
+      saveState();
+      if (!this.unlocked) {
+        if (this.enabled) this.unlock();
+      } else {
+        this.playTrackForScene();
+      }
       return this.enabled;
     },
-    setChord: function (biomeIdx) {
-      if (!this.ctx || !this.droneOscs.length) return;
-      var chords = [
-        [146.83, 220.0, 293.66],
-        [164.81, 246.94, 329.63],
-        [130.81, 196.0, 246.94]
-      ];
-      var target = chords[biomeIdx % chords.length];
-      var t = this.ctx.currentTime;
-      this.droneOscs.forEach(function (osc, i) { osc.frequency.setTargetAtTime(target[i], t, 1.8); });
-    },
+
     chime: function (freq, dur, vol) {
-      if (!this.ctx || !this.enabled) return;
-      var t = this.ctx.currentTime;
-      var osc = this.ctx.createOscillator();
-      var g = this.ctx.createGain();
+      if (!this.sfxCtx || !this.enabled) return;
+      var c = this.sfxCtx;
+      if (c.state === "suspended") return;
+      var t = c.currentTime;
+      var osc = c.createOscillator();
+      var g = c.createGain();
       osc.type = "sine";
       osc.frequency.value = freq || 587.33;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 1.6));
-      osc.connect(g).connect(this.master);
+      g.gain.exponentialRampToValueAtTime(vol || 0.045, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 1.3));
+      osc.connect(g).connect(c.destination);
       osc.start(t);
-      osc.stop(t + (dur || 1.6) + 0.05);
+      osc.stop(t + (dur || 1.3) + 0.04);
     },
+
     playDiscovery: function () {
       var self = this;
       [523.25, 659.25, 783.99, 1046.5].forEach(function (n, i) {
-        setTimeout(function () { self.chime(n, 1.8, 0.075); }, i * 110);
+        setTimeout(function () { self.chime(n, 1.5, 0.048); }, i * 110);
       });
     },
+
     playArchPass: function () {
       var self = this;
-      this.chime(293.66, 2.2, 0.075);
-      setTimeout(function () { self.chime(440.0, 2.4, 0.055); }, 160);
+      this.chime(293.66, 1.9, 0.05);
+      setTimeout(function () { self.chime(440.0, 2.0, 0.036); }, 150);
     },
+
+    playJump: function () {
+      if (!this.sfxCtx || !this.enabled || this.sfxCtx.state === "suspended") return;
+      this.chime(415, 0.35, 0.022);
+    },
+
     playStep: function () {
-      if (!this.ctx || !this.enabled) return;
-      var t = this.ctx.currentTime;
-      var osc = this.ctx.createOscillator();
-      var g = this.ctx.createGain();
+      if (!this.sfxCtx || !this.enabled || this.sfxCtx.state === "suspended") return;
+      var c = this.sfxCtx;
+      var t = c.currentTime;
+      var osc = c.createOscillator();
+      var g = c.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(92 + Math.random() * 16, t);
-      osc.frequency.exponentialRampToValueAtTime(42, t + 0.06);
-      g.gain.setValueAtTime(0.03, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-      osc.connect(g).connect(this.master);
+      osc.frequency.setValueAtTime(98 + Math.random() * 14, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.055);
+      g.gain.setValueAtTime(0.018, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      osc.connect(g).connect(c.destination);
       osc.start(t);
-      osc.stop(t + 0.08);
+      osc.stop(t + 0.07);
     }
   };
 
-  /* 3. COLOR BLENDING HELPERS */
-  function parseHex(hex) {
-    var h = hex.replace("#", "");
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-  }
-  function mixHex(a, b, t) {
-    var c1 = parseHex(a), c2 = parseHex(b);
-    var r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
-    var g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
-    var bl = Math.round(c1[2] + (c2[2] - c1[2]) * t);
-    return "rgb(" + r + "," + g + "," + bl + ")";
-  }
-  function shadeHex(hex, amt) {
-    var c = parseHex(hex);
-    var r = Math.max(0, Math.min(255, Math.round(c[0] + amt)));
-    var g = Math.max(0, Math.min(255, Math.round(c[1] + amt)));
-    var b = Math.max(0, Math.min(255, Math.round(c[2] + amt)));
-    return "rgb(" + r + "," + g + "," + b + ")";
-  }
-
-  /* 4. WORLD ENTITIES (2D SIDE-SCROLLING PROMENADE) */
-  var ARCH_SPACING = 340;
+  /* =========================================================
+     5. ENTITAS DUNIA, PARTIKEL & KEDIPAN KARAKTER
+     ========================================================= */
+  var ARCH_SPACING = 460;
   var arches = [];
   var motes = [];
   var sparkles = [];
+  var puffs = [];
   var scrollX = 0;
   var distRun = 0;
   var activeBiomeIdx = 0;
@@ -929,13 +1810,18 @@ html, body {
   var branchChoices = { high: 1, low: 2 };
   var archSeq = 0;
 
-  for (var mi = 0; mi < 48; mi++) {
+  var blinkTimer = 2.6 + Math.random() * 2.5;
+  var isBlinking = false;
+  var landSquash = 0;
+
+  for (var mi = 0; mi < 46; mi++) {
     motes.push({
       x: Math.random() * 1600,
       y: Math.random(),
       r: 1.2 + Math.random() * 2.4,
-      speed: 8 + Math.random() * 16,
-      phase: Math.random() * Math.PI * 2
+      speed: 7 + Math.random() * 14,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.35 + Math.random() * 0.55
     });
   }
 
@@ -950,838 +1836,554 @@ html, body {
       branchDone: false,
       hasFrag: hasFrag,
       fragHigh: fragHigh,
-      fragCollected: false,
-      treeType: seq % 2 === 0 ? "cypress" : "olive",
-      vineSeed: (seq * 37) % 10
+      fragCollected: false
     };
   }
 
-  for (var ai = 0; ai < 8; ai++) {
-    arches.push(spawnArch(280 + ai * ARCH_SPACING, archSeq++));
+  for (var ai = 0; ai < 7; ai++) {
+    arches.push(spawnArch(360 + ai * ARCH_SPACING, archSeq++));
   }
 
   function emitSparkles(x, y, count) {
     for (var i = 0; i < count; i++) {
       var a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
-      var sp = 35 + Math.random() * 95;
+      var sp = 42 + Math.random() * 105;
       sparkles.push({
         x: x, y: y,
         vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 25,
+        vy: Math.sin(a) * sp - 28,
         life: 1.0,
-        size: 2 + Math.random() * 3
+        size: 2.2 + Math.random() * 3.2
       });
     }
   }
 
-  /* 5. PAINTERLY 2D DRAWING FUNCTIONS */
-  function getCurBiome() {
-    var a = BIOMES[prevBiomeIdx];
-    var b = BIOMES[activeBiomeIdx];
-    var t = biomeBlend;
-    return {
-      skyTop: mixHex(a.skyTop, b.skyTop, t),
-      skyMid: mixHex(a.skyMid, b.skyMid, t),
-      skyHor: mixHex(a.skyHor, b.skyHor, t),
-      sunColor: mixHex(a.sunColor, b.sunColor, t),
-      rayColor: b.rayColor,
-      hillFar: mixHex(a.hillFar, b.hillFar, t),
-      hillNear: mixHex(a.hillNear, b.hillNear, t),
-      aqueduct: b.aqueduct,
-      stoneTop: mixHex(a.stoneTop, b.stoneTop, t),
-      stoneFace: mixHex(a.stoneFace, b.stoneFace, t),
-      stoneLine: b.stoneLine,
-      archMain: mixHex(a.archMain, b.archMain, t),
-      archShadow: mixHex(a.archShadow, b.archShadow, t),
-      foliage: mixHex(a.foliage, b.foliage, t),
-      foliageLight: mixHex(a.foliageLight, b.foliageLight, t),
-      mote: b.mote
-    };
+  function emitDust(x, y, count) {
+    for (var i = 0; i < count; i++) {
+      puffs.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y: y - 2,
+        vx: -24 - Math.random() * 44,
+        vy: -14 - Math.random() * 24,
+        life: 0.7 + Math.random() * 0.3,
+        r: 4 + Math.random() * 6
+      });
+    }
   }
 
-  function drawSkyAndAtmosphere(b, time) {
-    var skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.84);
-    skyGrad.addColorStop(0, b.skyTop);
-    skyGrad.addColorStop(0.54, b.skyMid);
-    skyGrad.addColorStop(1, b.skyHor);
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, W, H);
+  /* =========================================================
+     6. HELPER GAMBAR LATAR (TILING SEAMLESS & COVER FIT)
+     ========================================================= */
+  function drawSeamlessTiled(img, destY, destH, parallaxX, mirrorAlt) {
+    if (!img) return;
+    var scale = destH / img.naturalHeight;
+    var tileW = Math.ceil(img.naturalWidth * scale);
+    if (tileW < 2) return;
 
-    /* Celestial Sun / Moon Orb */
-    var sunX = W * 0.72;
-    var sunY = H * 0.25 + Math.sin(time * 0.25) * 6;
-    var halo = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, Math.min(W, H) * 0.36);
-    halo.addColorStop(0, "rgba(255, 246, 214, 0.55)");
-    halo.addColorStop(0.35, "rgba(255, 234, 180, 0.16)");
-    halo.addColorStop(1, "rgba(255, 234, 180, 0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, Math.min(W, H) * 0.36, 0, Math.PI * 2);
-    ctx.fill();
+    var period = mirrorAlt ? tileW * 2 : tileW;
+    var offset = ((parallaxX % period) + period) % period;
+    var startX = -offset - tileW;
 
-    ctx.fillStyle = b.sunColor;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, Math.min(W, H) * 0.042, 0, Math.PI * 2);
-    ctx.fill();
+    for (var x = startX; x < W + tileW; x += tileW) {
+      var tileIdx = Math.round((x + offset) / tileW);
+      var flipped = mirrorAlt && (Math.abs(tileIdx) % 2 === 1);
+      if (flipped) {
+        ctx.save();
+        ctx.translate(x + tileW, destY);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, 0, tileW + 1, destH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(img, x, destY, tileW + 1, destH);
+      }
+    }
+  }
 
-    /* Diagonal Volumetric Sunbeams */
+  function drawImageCover(img, targetW, targetH, focusY) {
+    if (!img) return;
+    var ir = img.naturalWidth / img.naturalHeight;
+    var tr = targetW / targetH;
+    var dw, dh, dx, dy;
+    if (tr > ir) {
+      dw = targetW;
+      dh = targetW / ir;
+      dx = 0;
+      dy = (targetH - dh) * (focusY !== undefined ? focusY : 0.5);
+    } else {
+      dh = targetH;
+      dw = targetH * ir;
+      dx = (targetW - dw) * 0.5;
+      dy = 0;
+    }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function drawSunbeams(color, time) {
     ctx.save();
     for (var ri = 0; ri < 4; ri++) {
-      var rx = W * (0.28 + ri * 0.18) + Math.sin(time * 0.3 + ri) * 18;
-      var rw = 55 + ri * 22;
-      ctx.fillStyle = b.rayColor;
+      var rx = W * (0.18 + ri * 0.22) + Math.sin(time * 0.28 + ri * 1.4) * 22;
+      var rw = 58 + ri * 26;
+      ctx.fillStyle = color;
       ctx.beginPath();
       ctx.moveTo(rx, 0);
       ctx.lineTo(rx + rw, 0);
-      ctx.lineTo(rx - 140 + rw * 1.4, H * 0.8);
-      ctx.lineTo(rx - 140, H * 0.8);
+      ctx.lineTo(rx - 150 + rw * 1.4, H * 0.85);
+      ctx.lineTo(rx - 150, H * 0.85);
       ctx.closePath();
       ctx.fill();
     }
     ctx.restore();
   }
 
-  function drawParallaxHills(b, sx) {
-    /* Far ridge */
-    ctx.fillStyle = b.hillFar;
-    ctx.beginPath();
-    ctx.moveTo(0, H);
-    for (var x = 0; x <= W + 40; x += 40) {
-      var wx = x + sx * 0.08;
-      var y = H * 0.55 + Math.sin(wx * 0.0028) * 34 + Math.cos(wx * 0.0065) * 16;
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
+  function drawVignette(color) {
+    var vg = ctx.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.28, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, color);
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
 
-    /* Distant classical aqueduct silhouettes */
-    var aqSpan = 110;
-    var aqOffset = (sx * 0.18) % aqSpan;
-    var aqBaseY = H * 0.64;
-    ctx.fillStyle = b.aqueduct;
-    for (var ax = -aqOffset - aqSpan; ax < W + aqSpan; ax += aqSpan) {
-      ctx.fillRect(ax, aqBaseY - 46, aqSpan, 10);
-      ctx.fillRect(ax + 8, aqBaseY - 36, 14, 48);
-      ctx.beginPath();
-      ctx.arc(ax + aqSpan * 0.55, aqBaseY - 22, 32, Math.PI, 0, false);
-      ctx.lineTo(ax + aqSpan * 0.55 + 32, aqBaseY - 36);
-      ctx.lineTo(ax + aqSpan * 0.55 - 32, aqBaseY - 36);
-      ctx.closePath();
-      ctx.fill();
+  function drawBiomeSkyAndMid(b, sx, groundY, time) {
+    var bgImg = getImg(b.bgKey);
+    if (bgImg) {
+      var skyH = Math.max(H * 0.86, groundY + 40);
+      drawSeamlessTiled(bgImg, 0, skyH, sx * 0.08, true);
+    } else {
+      var sg = ctx.createLinearGradient(0, 0, 0, H * 0.84);
+      sg.addColorStop(0, b.skyTop);
+      sg.addColorStop(0.55, b.skyMid);
+      sg.addColorStop(1, b.skyHor);
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, 0, W, H);
     }
 
-    /* Near rolling olive hills + cypress silhouettes */
-    ctx.fillStyle = b.hillNear;
-    ctx.beginPath();
-    ctx.moveTo(0, H);
-    for (var x2 = 0; x2 <= W + 30; x2 += 30) {
-      var wx2 = x2 + sx * 0.26;
-      var y2 = H * 0.63 + Math.sin(wx2 * 0.004 + 1.2) * 24 + Math.cos(wx2 * 0.009) * 12;
-      ctx.lineTo(x2, y2);
-    }
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
+    drawSunbeams(b.rayColor, time);
 
-    /* Distant cypress spires along hill */
-    var cSpan = 190;
-    var cOff = (sx * 0.26) % cSpan;
-    for (var cx = -cOff - 60; cx < W + 120; cx += cSpan) {
-      var hillY = H * 0.63 + Math.sin((cx + sx * 0.26) * 0.004 + 1.2) * 24;
-      ctx.fillStyle = b.hillNear;
-      ctx.beginPath();
-      ctx.moveTo(cx, hillY - 44);
-      ctx.quadraticCurveTo(cx + 11, hillY - 12, cx + 7, hillY + 8);
-      ctx.lineTo(cx - 7, hillY + 8);
-      ctx.quadraticCurveTo(cx - 11, hillY - 12, cx, hillY - 44);
-      ctx.fill();
+    var midImg = getImg(b.midKey);
+    if (midImg) {
+      var midH = Math.min(H * 0.68, Math.max(300, W * 0.48));
+      var midY = groundY - midH * 0.88;
+      drawSeamlessTiled(midImg, midY, midH, sx * 0.28, true);
     }
   }
 
-  function drawClassicalArch(b, screenX, groundY, arch, time) {
-    var archW = 196;
-    var archH = Math.min(285, H * 0.43);
-    var topY = groundY - archH;
-    var colW = 28;
-    var innerR = (archW - colW * 2) * 0.5;
-    var springY = topY + archH * 0.36;
+  function drawWorldGround(b, groundY, walkLineY, sx) {
+    /* Lapisan dalam bawah trotoar batu */
+    var wallGrad = ctx.createLinearGradient(0, walkLineY, 0, H);
+    wallGrad.addColorStop(0, b.groundBase);
+    wallGrad.addColorStop(1, b.groundDeep);
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, walkLineY, W, H - walkLineY);
 
-    /* Background garden cypress or olive tree beside the arch */
-    var treeX = screenX + archW * 0.5 + 68;
-    if (arch.treeType === "cypress") {
-      ctx.fillStyle = "#3E2E20";
-      ctx.fillRect(treeX - 3, groundY - 34, 6, 34);
-      ctx.fillStyle = b.foliage;
-      ctx.beginPath();
-      ctx.moveTo(treeX, groundY - 175);
-      ctx.quadraticCurveTo(treeX + 24, groundY - 95, treeX + 16, groundY - 26);
-      ctx.lineTo(treeX - 16, groundY - 26);
-      ctx.quadraticCurveTo(treeX - 24, groundY - 95, treeX, groundY - 175);
-      ctx.fill();
-      ctx.fillStyle = b.foliageLight;
-      ctx.beginPath();
-      ctx.moveTo(treeX - 2, groundY - 170);
-      ctx.quadraticCurveTo(treeX - 18, groundY - 95, treeX - 12, groundY - 28);
-      ctx.lineTo(treeX - 2, groundY - 28);
-      ctx.fill();
+    var gImg = getImg("ground_tile");
+    if (gImg) {
+      var gb = getBounds("ground_tile");
+      var visFrac = Math.max(0.22, 1 - gb.topEdge);
+      var desiredTileH = (H - groundY) / visFrac;
+      desiredTileH = Math.max(desiredTileH, Math.min(H * 0.72, 460));
+      var drawY = groundY - gb.topEdge * desiredTileH;
+      drawSeamlessTiled(gImg, drawY, desiredTileH, sx, false);
     } else {
-      ctx.strokeStyle = "#483626";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(treeX, groundY);
-      ctx.quadraticCurveTo(treeX - 6, groundY - 42, treeX + 4, groundY - 76);
-      ctx.stroke();
-      ctx.fillStyle = b.foliage;
-      ctx.beginPath();
-      ctx.arc(treeX - 14, groundY - 88, 28, 0, Math.PI * 2);
-      ctx.arc(treeX + 16, groundY - 84, 25, 0, Math.PI * 2);
-      ctx.arc(treeX, groundY - 104, 30, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = b.foliageLight;
-      ctx.beginPath();
-      ctx.arc(treeX - 8, groundY - 102, 20, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = "#E6DEC8";
+      ctx.fillRect(0, groundY, W, 18);
+    }
+  }
+
+  function drawArchAndLantern(b, screenX, groundY, arch, time) {
+    var key = arch.isBranch ? "arch_portal" : "arch_main";
+    var aImg = getImg(key);
+    var archH = Math.min(390, Math.max(260, H * 0.50));
+    var ab = getBounds(key);
+    var archW = aImg ? archH * (aImg.naturalWidth / aImg.naturalHeight) : archH * 0.75;
+    var footOffset = (1 - ab.bottom) * archH;
+    var drawY = groundY - archH + footOffset + 12;
+
+    if (aImg) {
+      ctx.drawImage(aImg, screenX - archW * 0.5, drawY, archW, archH);
+    } else {
+      ctx.fillStyle = "#DED5C0";
+      ctx.fillRect(screenX - archW * 0.4, drawY, archW * 0.8, archH);
     }
 
-    /* Outer Limestone Arch Silhouette with Cutout */
+    /* Gantung lentera kuningan tepat di bawah puncak lengkungan */
+    var soffitY = drawY + ab.soffit * archH;
+    var lanImg = getImg("prop_lantern");
+    var lanH = archH * 0.25;
+    var lanW = lanImg ? lanH * (lanImg.naturalWidth / lanImg.naturalHeight) : lanH * 0.75;
+    var sway = Math.sin(time * 1.65 + arch.seq * 1.3) * 0.065;
+
     ctx.save();
-    ctx.fillStyle = b.archMain;
-    ctx.beginPath();
-    ctx.moveTo(screenX - archW * 0.5, groundY);
-    ctx.lineTo(screenX - archW * 0.5, topY);
-    ctx.lineTo(screenX + archW * 0.5, topY);
-    ctx.lineTo(screenX + archW * 0.5, groundY);
-    ctx.lineTo(screenX + innerR, groundY);
-    ctx.lineTo(screenX + innerR, springY);
-    ctx.arc(screenX, springY, innerR, 0, Math.PI, true);
-    ctx.lineTo(screenX - innerR, groundY);
-    ctx.closePath();
-    ctx.fill();
+    ctx.translate(screenX, soffitY - 2);
+    ctx.rotate(sway);
 
-    /* Inner depth bevel shadow */
-    ctx.strokeStyle = b.archShadow;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(screenX - innerR, groundY);
-    ctx.lineTo(screenX - innerR, springY);
-    ctx.arc(screenX, springY, innerR, Math.PI, 0, false);
-    ctx.lineTo(screenX + innerR, groundY);
-    ctx.stroke();
-
-    /* Cornice & Pediment Trim */
-    ctx.fillStyle = b.archShadow;
-    ctx.fillRect(screenX - archW * 0.5 - 6, topY - 8, archW + 12, 9);
-    ctx.fillStyle = b.stoneTop;
-    ctx.fillRect(screenX - archW * 0.5 - 8, topY - 13, archW + 16, 6);
-
-    /* Column Bases & Capitals */
-    [-1, 1].forEach(function (side) {
-      var cx = screenX + side * (archW * 0.5 - colW * 0.5);
-      ctx.fillStyle = b.archShadow;
-      ctx.fillRect(cx - colW * 0.62, groundY - 10, colW * 1.24, 10);
-      ctx.fillRect(cx - colW * 0.58, springY - 6, colW * 1.16, 6);
-    });
-
-    /* Golden Keystone Diamond */
-    var ky = springY - innerR - 15;
-    ctx.fillStyle = "#C5AA70";
-    ctx.beginPath();
-    ctx.moveTo(screenX, ky - 11);
-    ctx.lineTo(screenX + 8, ky);
-    ctx.lineTo(screenX, ky + 11);
-    ctx.lineTo(screenX - 8, ky);
-    ctx.closePath();
-    ctx.fill();
-
-    /* Hanging Brass Lantern inside the Arch */
-    var sway = Math.sin(time * 1.8 + arch.seq) * 0.08;
-    var lanTopY = springY - innerR + 2;
-    var lanY = lanTopY + 28;
-    var lanX = screenX + Math.sin(sway) * 24;
-    ctx.strokeStyle = "#7D6742";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(screenX, lanTopY);
-    ctx.lineTo(lanX, lanY);
-    ctx.stroke();
-
-    var lGlow = ctx.createRadialGradient(lanX, lanY + 6, 2, lanX, lanY + 6, 36);
-    lGlow.addColorStop(0, "rgba(255, 232, 168, 0.7)");
-    lGlow.addColorStop(1, "rgba(255, 232, 168, 0)");
+    var glowR = lanH * 0.92;
+    var glowY = lanH * 0.62;
+    var lGlow = ctx.createRadialGradient(0, glowY, 2, 0, glowY, glowR);
+    lGlow.addColorStop(0, b.lanternGlow);
+    lGlow.addColorStop(1, "rgba(255, 224, 146, 0)");
     ctx.fillStyle = lGlow;
     ctx.beginPath();
-    ctx.arc(lanX, lanY + 6, 36, 0, Math.PI * 2);
+    ctx.arc(0, glowY, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#FFE6A3";
-    ctx.beginPath();
-    ctx.arc(lanX, lanY + 6, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    /* Crossroad Archway Portal Indicator */
-    if (arch.isBranch) {
-      var highY = groundY - 148;
-      ctx.strokeStyle = "rgba(229, 198, 130, 0.78)";
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([4, 4]);
+    if (lanImg) {
+      var lb = getBounds("prop_lantern");
+      ctx.drawImage(lanImg, -lanW * 0.5, -lb.top * lanH, lanW, lanH);
+    } else {
+      ctx.fillStyle = "#FFE6A3";
       ctx.beginPath();
-      ctx.arc(screenX, highY, 22, 0, Math.PI * 2);
+      ctx.arc(0, glowY, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    /* Penanda Portal Persimpangan Bioma */
+    if (arch.isBranch) {
+      var portalY = groundY - archH * 0.46;
+      var pulse = 1 + Math.sin(time * 3.2) * 0.07;
+      ctx.save();
+      ctx.strokeStyle = "rgba(232, 210, 158, 0.85)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.arc(screenX, portalY, 26 * pulse, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
 
+      var label = "↑ " + BIOMES[branchChoices.high].name.toUpperCase();
+      ctx.font = "700 9.5px 'DM Sans', sans-serif";
+      var tw = ctx.measureText(label).width;
+      ctx.fillStyle = "rgba(11, 32, 23, 0.78)";
+      ctx.beginPath();
+      ctx.roundRect(screenX - tw * 0.5 - 10, portalY - 46, tw + 20, 20, 999);
+      ctx.fill();
       ctx.fillStyle = "#E8D29E";
-      ctx.font = "700 9px 'DM Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("↑ " + BIOMES[branchChoices.high].name.toUpperCase(), screenX, highY - 30);
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, screenX, portalY - 36);
+      ctx.restore();
     }
-    ctx.restore();
   }
 
   function drawFragment(screenX, fragY, time) {
-    var bob = Math.sin(time * 3.1) * 7;
+    var bob = Math.sin(time * 2.8) * 7.5;
     var y = fragY + bob;
-
-    /* Aura glow */
-    var grad = ctx.createRadialGradient(screenX, y, 2, screenX, y, 42);
-    grad.addColorStop(0, "rgba(255, 242, 194, 0.85)");
-    grad.addColorStop(0.45, "rgba(197, 170, 112, 0.28)");
-    grad.addColorStop(1, "rgba(197, 170, 112, 0)");
-    ctx.fillStyle = grad;
+    var aura = ctx.createRadialGradient(screenX, y, 4, screenX, y, 48);
+    aura.addColorStop(0, "rgba(218, 252, 232, 0.82)");
+    aura.addColorStop(0.45, "rgba(197, 170, 112, 0.34)");
+    aura.addColorStop(1, "rgba(197, 170, 112, 0)");
+    ctx.fillStyle = aura;
     ctx.beginPath();
-    ctx.arc(screenX, y, 42, 0, Math.PI * 2);
+    ctx.arc(screenX, y, 48, 0, Math.PI * 2);
     ctx.fill();
 
-    /* Outer rotating astrolabe ring */
-    ctx.save();
-    ctx.translate(screenX, y);
-    ctx.rotate(time * 0.9);
-    ctx.strokeStyle = "#E2CB96";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 18, 11, 0, 0, Math.PI * 2);
-    ctx.stroke();
+    var fImg = getImg("prop_fragment");
+    if (fImg) {
+      var sz = 58 + Math.sin(time * 3.4) * 3;
+      ctx.save();
+      ctx.translate(screenX, y);
+      ctx.rotate(Math.sin(time * 1.15) * 0.10);
+      ctx.drawImage(fImg, -sz * 0.5, -sz * 0.5, sz, sz);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#FFF5D6";
+      ctx.beginPath();
+      ctx.moveTo(screenX, y - 12);
+      ctx.lineTo(screenX + 8, y);
+      ctx.lineTo(screenX, y + 12);
+      ctx.lineTo(screenX - 8, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
 
-    ctx.rotate(-time * 1.7);
+  function drawPaperDoll(cx, footY, targetHeight, walkPhase, jumpHeight, isMoving, facingDir, windTime, tintColor) {
+    var comp = rebuildCharCache();
+    var bb = getBounds(state.gender + "_base");
+    var bodySpan = Math.max(0.55, bb.bottom - bb.top);
+    var drawH = targetHeight / bodySpan;
+    var drawW = drawH * (CHAR_W / CHAR_H);
+    var footGap = (1 - bb.bottom) * drawH;
+
+    /* Bayangan pijakan di lantai batu */
+    var shadowScale = Math.max(0.32, 1 - jumpHeight / 230);
+    ctx.save();
+    ctx.fillStyle = "rgba(11, 24, 18, " + (0.30 * shadowScale) + ")";
     ctx.beginPath();
-    ctx.ellipse(0, 0, 11, 18, 0, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.ellipse(cx, footY + jumpHeight + 3, targetHeight * 0.19 * shadowScale, 6 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
-    /* Inner diamond crystal */
-    ctx.fillStyle = "#FFF5D6";
+    if (!comp) return;
+
+    var img = isBlinking ? comp.blink : comp.open;
+    var bob = 0, rot = 0, sx = 1, sy = 1;
+
+    if (jumpHeight > 2) {
+      sy = 1 + Math.min(0.055, Math.abs(jumpVel) * 0.0001);
+      sx = 2 - sy;
+      rot = 0.04;
+    } else if (isMoving) {
+      var stepWave = Math.abs(Math.sin(walkPhase));
+      bob = -stepWave * (state.pace === "run" ? 9.5 : 5.5);
+      rot = Math.sin(walkPhase) * (state.pace === "run" ? 0.048 : 0.028) + (state.pace === "run" ? 0.055 : 0.024);
+      sy = 1 + (stepWave - 0.5) * 0.028;
+      sx = 1 - (stepWave - 0.5) * 0.018;
+    } else {
+      var breath = Math.sin(windTime * 2.1);
+      sy = 1 + breath * 0.012;
+      sx = 1 - breath * 0.006;
+      bob = -Math.max(0, breath) * 1.4;
+    }
+
+    if (landSquash > 0.005) {
+      sy -= landSquash * 0.08;
+      sx += landSquash * 0.06;
+    }
+
+    ctx.save();
+    ctx.translate(cx, footY + bob);
+    ctx.rotate(facingDir * rot);
+    ctx.scale(facingDir * sx, sy);
+
+    var yTop = -drawH + footGap;
+    /* Terapkan nuansa cahaya bioma di canvas terpisah agar tidak membentuk kotak di latar */
+    if (tintColor) {
+      charScratchCtx.globalCompositeOperation = "source-over";
+      charScratchCtx.clearRect(0, 0, CHAR_W, CHAR_H);
+      charScratchCtx.drawImage(img, 0, 0, CHAR_W, CHAR_H);
+      charScratchCtx.globalCompositeOperation = "source-atop";
+      charScratchCtx.fillStyle = tintColor;
+      charScratchCtx.fillRect(0, 0, CHAR_W, CHAR_H);
+      charScratchCtx.globalCompositeOperation = "source-over";
+      ctx.drawImage(charScratch, -drawW * 0.5, yTop, drawW, drawH);
+    } else {
+      ctx.drawImage(img, -drawW * 0.5, yTop, drawW, drawH);
+    }
+    ctx.restore();
+  }
+
+  /* =========================================================
+     7. ADEGAN THE BRASS MIRROR (DESKTOP + MOBILE)
+     ========================================================= */
+  function drawMirrorScene(b, time) {
+    var isMobile = W < 820;
+    var bgKey = (isMobile && H >= W) ? "scene_mirror_bg_mobile" : "scene_mirror_bg";
+    var bgImg = getImg(bgKey) || getImg("scene_mirror_bg");
+    if (bgImg) {
+      drawImageCover(bgImg, W, H, 0.5);
+    } else {
+      drawBiomeSkyAndMid(b, 0, H * 0.72, time);
+    }
+
+    /* Overlay gelap halus agar bingkai cermin jadi titik fokus */
+    ctx.fillStyle = "rgba(11, 28, 20, 0.16)";
+    ctx.fillRect(0, 0, W, H);
+
+    var mImg = getImg("mirror_frame");
+    var mX = isMobile ? W * 0.5 : (W - 384) * 0.5;
+    var mMaxH = isMobile ? H * 0.44 : H * 0.80;
+    var mMaxW = isMobile ? W * 0.74 : Math.min(W - 440, 480);
+    var mAspect = mImg ? mImg.naturalWidth / mImg.naturalHeight : 0.75;
+    var mH = mMaxH;
+    var mW = mH * mAspect;
+    if (mW > mMaxW) {
+      mW = mMaxW;
+      mH = mW / mAspect;
+    }
+    var mTop = isMobile ? Math.max(54, H * 0.085) : (H - mH) * 0.53;
+    var mLeft = mX - mW * 0.5;
+
+    var mb = getBounds("mirror_frame");
+    var hole = mb.hole || { left: 0.295, right: 0.705, top: 0.175, bottom: 0.822 };
+    var gx = mLeft + hole.left * mW - 3;
+    var gy = mTop + hole.top * mH - 3;
+    var gw = (hole.right - hole.left) * mW + 6;
+    var gh = (hole.bottom - hole.top) * mH + 6;
+    var archR = gw * 0.5;
+
+    /* Bayangan cermin di lantai kayu */
+    ctx.fillStyle = "rgba(12, 22, 16, 0.28)";
     ctx.beginPath();
-    ctx.moveTo(screenX, y - 10);
-    ctx.lineTo(screenX + 7, y);
-    ctx.lineTo(screenX, y + 10);
-    ctx.lineTo(screenX - 7, y);
+    ctx.ellipse(mX, mTop + mH * 0.96, mW * 0.36, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Isi kaca cermin + refleksi Venix/Archi */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(gx, gy + gh);
+    ctx.lineTo(gx, gy + archR);
+    ctx.arc(gx + archR, gy + archR, archR, Math.PI, 0, false);
+    ctx.lineTo(gx + gw, gy + gh);
+    ctx.closePath();
+    ctx.clip();
+
+    var glassGrad = ctx.createLinearGradient(0, gy, 0, gy + gh);
+    glassGrad.addColorStop(0, "#1D3C2D");
+    glassGrad.addColorStop(0.58, "#3B5B47");
+    glassGrad.addColorStop(1, "#C8BA99");
+    ctx.fillStyle = glassGrad;
+    ctx.fillRect(gx, gy, gw, gh);
+
+    /* Smooth lerp untuk Portrait Zoom vs Full Body */
+    var targetZoom = mirrorZoomFace ? 1 : 0;
+    mirrorZoomVal += (targetZoom - mirrorZoomVal) * 0.14;
+
+    var fullH = gh * 0.90;
+    var zoomH = gh * 2.04;
+    var charH = fullH + (zoomH - fullH) * mirrorZoomVal;
+    var fullFoot = gy + gh * 0.965;
+    var zoomFoot = gy + gh * 2.18;
+    var charFoot = fullFoot + (zoomFoot - fullFoot) * mirrorZoomVal;
+
+    drawPaperDoll(mX, charFoot, charH, 0, 0, false, mirrorFacing, time, "rgba(244, 240, 229, 0.06)");
+
+    /* Kilau kaca diagonal lembut */
+    ctx.fillStyle = "rgba(255, 250, 235, 0.09)";
+    ctx.beginPath();
+    ctx.moveTo(gx, gy + gh * 0.34);
+    ctx.lineTo(gx + gw, gy + gh * 0.04);
+    ctx.lineTo(gx + gw, gy + gh * 0.16);
+    ctx.lineTo(gx, gy + gh * 0.46);
     ctx.closePath();
     ctx.fill();
-  }
+    ctx.restore();
 
-  function drawPromenadeFloor(b, groundY, sx) {
-    /* Top limestone walkway surface */
-    ctx.fillStyle = b.stoneTop;
-    ctx.fillRect(0, groundY, W, 16);
-
-    /* Stone slab joints */
-    var slabW = 84;
-    var off = sx % slabW;
-    ctx.strokeStyle = b.stoneLine;
-    ctx.lineWidth = 1.2;
-    for (var x = -off - slabW; x < W + slabW; x += slabW) {
-      ctx.beginPath();
-      ctx.moveTo(x, groundY);
-      ctx.lineTo(x - 12, groundY + 16);
-      ctx.stroke();
+    /* Bingkai kuningan asli di atas refleksi */
+    if (mImg) {
+      ctx.drawImage(mImg, mLeft, mTop, mW, mH);
     }
 
-    /* Deep terrace cliff face below */
-    var wallGrad = ctx.createLinearGradient(0, groundY + 16, 0, H);
-    wallGrad.addColorStop(0, b.stoneFace);
-    wallGrad.addColorStop(1, "#0B2017");
-    ctx.fillStyle = wallGrad;
-    ctx.fillRect(0, groundY + 16, W, H - (groundY + 16));
-
-    /* Subtle horizontal masonry courses */
-    ctx.strokeStyle = "rgba(11, 32, 23, 0.16)";
-    for (var row = 0; row < 4; row++) {
-      var ry = groundY + 34 + row * 28;
-      if (ry < H) {
-        ctx.beginPath();
-        ctx.moveTo(0, ry);
-        ctx.lineTo(W, ry);
-        ctx.stroke();
-      }
-    }
+    drawMotes(b, time, H, 0);
+    drawVignette("rgba(12, 24, 16, 0.22)");
   }
 
-  /* 6. EXPRESSIVE 2D ILLUSTRATED CHARACTER */
-  function drawIllustratedCharacter(cx, footY, scale, walkPhase, jumpHeight, isMoving, facingDir, windTime) {
-    ctx.save();
-    ctx.translate(cx, footY);
-    ctx.scale(facingDir * scale, scale);
+  /* =========================================================
+     8. ADEGAN PHOENIX SANCTUARY (RESTORASI BERTAHAP)
+     ========================================================= */
+  function drawSanctuaryScene(b, time) {
+    var isMobile = W < 820;
+    var bgKey = (isMobile && H >= W) ? "scene_sanctuary_bg_mobile" : "scene_sanctuary_bg";
+    var bgImg = getImg(bgKey) || getImg("scene_sanctuary_bg");
+    if (bgImg) {
+      drawImageCover(bgImg, W, H, isMobile ? 0.56 : 0.62);
+    } else {
+      drawBiomeSkyAndMid(b, 0, H * 0.72, time);
+    }
 
-    /* Ground shadow */
-    var shadowScale = Math.max(0.35, 1 - jumpHeight / 220);
-    ctx.fillStyle = "rgba(11, 32, 23, " + (0.28 * shadowScale) + ")";
+    var n = state.discovered.length;
+    var total = Math.max(1, FACTS.length);
+    var ratio = Math.min(1, n / total);
+
+    var centerX = W * 0.5;
+    var floorY = isMobile ? H * 0.63 : H * 0.72;
+
+    /* Cahaya matahari keemasan di belakang monumen */
+    var haloR = Math.min(W, H) * (0.28 + ratio * 0.16);
+    var halo = ctx.createRadialGradient(centerX, floorY - haloR * 0.72, 10, centerX, floorY - haloR * 0.72, haloR);
+    halo.addColorStop(0, "rgba(255, 232, 168, " + (0.14 + ratio * 0.34) + ")");
+    halo.addColorStop(1, "rgba(255, 232, 168, 0)");
+    ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.ellipse(0, jumpHeight, 22 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.arc(centerX, floorY - haloR * 0.72, haloR, 0, Math.PI * 2);
     ctx.fill();
 
-    var bob = isMoving && jumpHeight <= 1 ? Math.abs(Math.sin(walkPhase)) * -4.5 : Math.sin(windTime * 2.2) * -1.5;
-    ctx.translate(0, bob);
+    /* Gerbang Agung Sanctuary */
+    var sArch = getImg("sanctuary_arch");
+    var saH = isMobile ? Math.min(H * 0.44, W * 0.88) : Math.min(H * 0.59, 490);
+    var sab = getBounds("sanctuary_arch");
+    var saW = sArch ? saH * (sArch.naturalWidth / sArch.naturalHeight) : saH * 0.75;
+    var saY = floorY - saH + (1 - sab.bottom) * saH + 10;
 
-    var isFemale = state.gender === "female";
-    var stride = jumpHeight > 2 ? 0.25 : (isMoving ? Math.sin(walkPhase) * 0.52 : 0.04);
-    var legLen = 44;
-    var hipY = -48;
+    /* Bayangan alas gerbang */
+    ctx.fillStyle = "rgba(38, 30, 18, 0.24)";
+    ctx.beginPath();
+    ctx.ellipse(centerX, floorY + 2, saW * 0.42, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-    /* BACK FLOWING ELEMENTS (Long hair / Phoenix cape / Wanderer scarf) */
-    var windWave = Math.sin(windTime * 4.5) * 5 + (isMoving ? 10 : 3);
-
-    if (state.hairStyle === "long") {
-      ctx.fillStyle = state.hairColor;
-      ctx.beginPath();
-      ctx.moveTo(-4, -104);
-      ctx.quadraticCurveTo(-24 - windWave, -80, -18 - windWave * 1.3, -44);
-      ctx.quadraticCurveTo(-6, -48, 2, -62);
-      ctx.closePath();
-      ctx.fill();
-    } else if (state.hairStyle === "bob") {
-      ctx.fillStyle = state.hairColor;
-      ctx.beginPath();
-      ctx.moveTo(-4, -105);
-      ctx.quadraticCurveTo(-20 - windWave * 0.4, -86, -15 - windWave * 0.5, -72);
-      ctx.lineTo(2, -74);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    if (state.outfit === "phoenix") {
-      /* Flowing Emerald & Gold Wing Cape */
-      ctx.fillStyle = "#173626";
-      ctx.beginPath();
-      ctx.moveTo(-6, -88);
-      ctx.quadraticCurveTo(-36 - windWave * 1.4, -68, -42 - windWave * 1.7, -30);
-      ctx.lineTo(-16 - windWave * 0.8, -36);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = "#C5AA70";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-7, -86);
-      ctx.quadraticCurveTo(-34 - windWave * 1.4, -66, -40 - windWave * 1.7, -31);
-      ctx.stroke();
-    }
-
-    /* Helper to draw articulated leg */
-    function drawLeg(angle, isBack) {
+    /* Materialisasi gerbang (0.30 saat kosong → 1.0 saat >= 50% fragmen) */
+    var archAlpha = Math.min(1, 0.30 + ratio * 1.45);
+    if (sArch) {
       ctx.save();
-      ctx.translate(0, hipY);
-      ctx.rotate(angle);
-      ctx.fillStyle = isBack ? "#18241E" : "#22332B";
-      ctx.beginPath();
-      ctx.roundRect(-5.5, 0, 11, legLen - 8, 5);
-      ctx.fill();
-
-      /* Leather boot */
-      ctx.fillStyle = isBack ? "#4A311E" : "#624229";
-      ctx.beginPath();
-      ctx.roundRect(-5.5, legLen - 12, 14, 12, [3, 6, 3, 3]);
-      ctx.fill();
+      ctx.globalAlpha = archAlpha;
+      ctx.drawImage(sArch, centerX - saW * 0.5, saY, saW, saH);
       ctx.restore();
     }
 
-    /* Back Leg & Back Arm */
-    drawLeg(-stride, true);
-
-    var torsoTop = state.outfit === "wanderer" ? "#214633" : (state.outfit === "phoenix" ? "#1B2620" : "#F3EDE0");
-    var torsoShade = state.outfit === "wanderer" ? "#173224" : (state.outfit === "phoenix" ? "#121A16" : "#DDD3BE");
-
-    ctx.save();
-    ctx.translate(0, -86);
-    ctx.rotate(stride * 0.65);
-    ctx.fillStyle = torsoShade;
-    ctx.beginPath();
-    ctx.roundRect(-4.5, 0, 9, 32, 4.5);
-    ctx.fill();
-    ctx.fillStyle = shadeHex(state.skin, -14);
-    ctx.beginPath();
-    ctx.arc(0, 34, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    /* TORSO & COAT / TUNIC */
-    var shoulderW = isFemale ? 11 : 13;
-    ctx.fillStyle = torsoTop;
-    ctx.beginPath();
-    ctx.moveTo(-shoulderW, -90);
-    ctx.lineTo(shoulderW, -90);
-    ctx.lineTo(shoulderW + 4, -42);
-    ctx.lineTo(-shoulderW - 5, -42);
-    ctx.closePath();
-    ctx.fill();
-
-    /* Outfit Details */
-    if (state.outfit === "archivist") {
-      /* Waist belt & brass buckle */
-      ctx.fillStyle = "#5C3F28";
-      ctx.fillRect(-shoulderW - 1, -63, shoulderW * 2 + 2, 5);
-      ctx.fillStyle = "#C5AA70";
-      ctx.fillRect(3, -64, 5, 7);
-      /* Leather satchel */
-      ctx.fillStyle = "#6B4A30";
-      ctx.beginPath();
-      ctx.roundRect(-14, -58, 13, 15, 3);
-      ctx.fill();
-      ctx.strokeStyle = "#5C3F28";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(6, -90);
-      ctx.lineTo(-9, -58);
-      ctx.stroke();
-    } else if (state.outfit === "wanderer") {
-      /* Golden flowing scarf */
-      ctx.fillStyle = "#C5AA70";
-      ctx.beginPath();
-      ctx.ellipse(0, -90, 12, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(-6, -88);
-      ctx.quadraticCurveTo(-24 - windWave * 1.2, -80, -30 - windWave * 1.5, -62);
-      ctx.lineTo(-22 - windWave * 1.3, -58);
-      ctx.quadraticCurveTo(-16 - windWave, -74, -2, -84);
-      ctx.closePath();
-      ctx.fill();
-    } else if (state.outfit === "phoenix") {
-      /* Bronze shoulder clasp & emblem */
-      ctx.fillStyle = "#C5AA70";
-      ctx.beginPath();
-      ctx.arc(0, -88, 11, Math.PI, 0, false);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(6, -78);
-      ctx.lineTo(10, -73);
-      ctx.lineTo(6, -68);
-      ctx.lineTo(2, -73);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    /* Front Leg */
-    drawLeg(stride, false);
-
-    /* Front Arm */
-    ctx.save();
-    ctx.translate(0, -86);
-    ctx.rotate(-stride * 0.65);
-    ctx.fillStyle = torsoTop;
-    ctx.beginPath();
-    ctx.roundRect(-4.5, 0, 9, 32, 4.5);
-    ctx.fill();
-    ctx.fillStyle = state.skin;
-    ctx.beginPath();
-    ctx.arc(0, 34, 4.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    /* NECK & HEAD */
-    ctx.fillStyle = state.skin;
-    ctx.fillRect(-4, -97, 8, 9);
+    /* Pedestal batu kapur & kuningan di tengah gerbang */
+    var pedW = saW * 0.24;
+    var pedH = saH * 0.22;
+    var pedTop = floorY - pedH + 4;
+    var pedAlpha = Math.min(1, 0.25 + ratio * 1.3);
 
     ctx.save();
-    ctx.translate(0, -109);
-
-    /* Head silhouette */
-    ctx.fillStyle = state.skin;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 12.5, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    /* Soft nose & serene mouth */
-    ctx.beginPath();
-    ctx.moveTo(11.5, -2);
-    ctx.lineTo(14.5, 2);
-    ctx.lineTo(11.5, 4);
-    ctx.fill();
-
-    ctx.strokeStyle = "#A96B60";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(7.5, 7.5);
-    ctx.quadraticCurveTo(10, 8.5, 11.2, 7.2);
-    ctx.stroke();
-
-    /* Expressive Eye with User's Selected Iris Color */
-    ctx.fillStyle = "#FAF8F2";
-    ctx.beginPath();
-    ctx.ellipse(7.2, -1.2, 3.4, 2.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = state.eye;
-    ctx.beginPath();
-    ctx.arc(8.0, -1.2, 2.0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#141214";
-    ctx.beginPath();
-    ctx.arc(8.3, -1.2, 0.95, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.arc(7.4, -1.9, 0.65, 0, Math.PI * 2);
-    ctx.fill();
-
-    /* Lash & Brow */
-    ctx.strokeStyle = "#221A16";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(4.0, -2.5);
-    ctx.quadraticCurveTo(7.5, -4.4, 10.6, -2.2);
-    ctx.stroke();
-
-    ctx.strokeStyle = state.hairColor;
+    ctx.globalAlpha = pedAlpha;
+    var pg = ctx.createLinearGradient(centerX - pedW * 0.5, 0, centerX + pedW * 0.5, 0);
+    pg.addColorStop(0, "#C7B99D");
+    pg.addColorStop(0.5, "#ECE3CE");
+    pg.addColorStop(1, "#B8A889");
+    ctx.fillStyle = pg;
+    ctx.fillRect(centerX - pedW * 0.44, pedTop, pedW * 0.88, pedH);
+    /* Alas & cornice pedestal */
+    ctx.fillStyle = "#B6A586";
+    ctx.fillRect(centerX - pedW * 0.56, floorY - 10, pedW * 1.12, 12);
+    ctx.fillStyle = "#EFE6D2";
+    ctx.fillRect(centerX - pedW * 0.52, pedTop - 8, pedW * 1.04, 9);
+    ctx.strokeStyle = "#B6934B";
     ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(4.2, -5.8);
-    ctx.quadraticCurveTo(7.6, -7.2, 10.8, -5.6);
-    ctx.stroke();
-
-    /* HAIR CROWN & FRONT LOCKS */
-    ctx.fillStyle = state.hairColor;
-    ctx.beginPath();
-    ctx.arc(-1, -2, 13.6, Math.PI * 0.85, Math.PI * 2.12, false);
-    ctx.quadraticCurveTo(10, -6, 3, -5);
-    ctx.quadraticCurveTo(-2, 4, -8, 6);
-    ctx.closePath();
-    ctx.fill();
-
-    if (state.hairStyle === "bun") {
-      ctx.beginPath();
-      ctx.arc(-11, -12, 6.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#C5AA70";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-17, -17);
-      ctx.lineTo(-5, -7);
-      ctx.stroke();
-    }
-
-    ctx.restore();
-    ctx.restore();
-  }
-
-  /* 7. THE BRASS MIRROR SCENE (2D PORTRAIT & FULL REFLECTION) */
-  function drawMirrorScene(b, time) {
-    drawSkyAndAtmosphere(b, time);
-    drawParallaxHills(b, 120);
-
-    var isMobile = W < 820;
-    var mX = isMobile ? W * 0.5 : W * 0.35;
-    var mY = isMobile ? H * 0.28 : H * 0.49;
-    var mW = isMobile ? Math.min(220, W * 0.56) : 280;
-    var mH = isMobile ? Math.min(285, H * 0.43) : 390;
-
-    /* Limestone Conservatory Wall Backdrop */
-    ctx.fillStyle = "rgba(11, 32, 23, 0.35)";
-    ctx.fillRect(0, 0, W, H);
-
-    /* Outer Carved Limestone Frame */
-    ctx.fillStyle = b.archMain;
-    ctx.beginPath();
-    ctx.roundRect(mX - mW * 0.5 - 16, mY - mH * 0.5 - 16, mW + 32, mH + 32, [mW * 0.5 + 16, mW * 0.5 + 16, 8, 8]);
-    ctx.fill();
-
-    /* Brushed Brass Inner Rim */
-    ctx.strokeStyle = "#C5AA70";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.roundRect(mX - mW * 0.5 - 4, mY - mH * 0.5 - 4, mW + 8, mH + 8, [mW * 0.5 + 4, mW * 0.5 + 4, 4, 4]);
-    ctx.stroke();
-
-    /* Mirror Glass Clipping Region */
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(mX - mW * 0.5, mY - mH * 0.5, mW, mH, [mW * 0.5, mW * 0.5, 2, 2]);
-    ctx.clip();
-
-    var glassGrad = ctx.createLinearGradient(0, mY - mH * 0.5, 0, mY + mH * 0.5);
-    glassGrad.addColorStop(0, "#1C3B2C");
-    glassGrad.addColorStop(0.65, "#365643");
-    glassGrad.addColorStop(1, "#C9B996");
-    ctx.fillStyle = glassGrad;
-    ctx.fillRect(mX - mW * 0.5, mY - mH * 0.5, mW, mH);
-
-    /* Character Reflection inside Mirror */
-    var charScale = mirrorZoomFace ? (isMobile ? 2.5 : 3.2) : (isMobile ? 1.35 : 1.85);
-    var charFootY = mirrorZoomFace ? (mY + mH * 0.88) : (mY + mH * 0.41);
-    drawIllustratedCharacter(mX, charFootY, charScale, 0, 0, false, mirrorFacing, time);
-
-    /* Diagonal Glass Sheen */
-    ctx.fillStyle = "rgba(255, 250, 235, 0.08)";
-    ctx.beginPath();
-    ctx.moveTo(mX - mW * 0.5, mY - mH * 0.2);
-    ctx.lineTo(mX + mW * 0.5, mY - mH * 0.5);
-    ctx.lineTo(mX + mW * 0.5, mY - mH * 0.32);
-    ctx.lineTo(mX - mW * 0.5, mY - mH * 0.02);
-    ctx.closePath();
-    ctx.fill();
+    ctx.strokeRect(centerX - pedW * 0.30, pedTop + 12, pedW * 0.60, pedH - 32);
     ctx.restore();
 
-    /* Crown Phoenix Crest on Mirror Top */
-    var crownY = mY - mH * 0.5 - 16;
-    ctx.fillStyle = "#C5AA70";
-    ctx.beginPath();
-    ctx.moveTo(mX, crownY - 14);
-    ctx.lineTo(mX + 10, crownY);
-    ctx.lineTo(mX, crownY + 10);
-    ctx.lineTo(mX - 10, crownY);
-    ctx.closePath();
-    ctx.fill();
-  }
+    /* Patung Phoenix Emas (bangkit bertahap dari 4 fragmen hingga penuh!) */
+    var pImg = getImg("sanctuary_phoenix");
+    var pAlpha = n === 0 ? 0.14 : Math.min(1, 0.18 + ratio * 0.96);
+    var pLift = ratio >= 0.99 ? Math.sin(time * 2.1) * 4.5 : 0;
+    var pH = saH * 0.44;
+    var pW = pImg ? pH * (pImg.naturalWidth / pImg.naturalHeight) : pH;
+    var pb = getBounds("sanctuary_phoenix");
+    var pDrawY = pedTop - 6 - pH + (1 - pb.bottom) * pH + pLift;
 
-  /* 8. PHOENIX SANCTUARY SCENE (2D ARCHITECTURAL RESTORATION) */
-  function drawSanctuaryScene(b, time) {
-    drawSkyAndAtmosphere(b, time);
-    drawParallaxHills(b, 40);
-
-    var isMobile = W < 820;
-    var cx = W * 0.5;
-    var baseY = isMobile ? H * 0.58 : H * 0.68;
-    var sc = isMobile ? 0.82 : 1.08;
-    var n = state.discovered.length;
-
-    drawPromenadeFloor(b, baseY, 0);
-
-    ctx.save();
-    ctx.translate(cx, baseY);
-    ctx.scale(sc, sc);
-
-    /* Stage 0: Stepped Limestone Dais */
-    ctx.fillStyle = b.archShadow;
-    ctx.fillRect(-190, -12, 380, 12);
-    ctx.fillStyle = b.stoneTop;
-    ctx.fillRect(-165, -24, 330, 12);
-
-    /* Stage 1 & 2: West & East Fluted Columns */
-    if (n >= 1) {
-      ctx.fillStyle = b.archMain;
-      ctx.fillRect(-142, -165, 22, 141);
-    }
-    if (n >= 2) {
-      ctx.fillStyle = b.archMain;
-      ctx.fillRect(120, -165, 22, 141);
-    }
-
-    /* Stage 3 & 4: Side Arches */
-    if (n >= 3) {
-      ctx.strokeStyle = b.archShadow;
-      ctx.lineWidth = 12;
-      ctx.beginPath();
-      ctx.arc(-131, -165, 36, Math.PI, 0, false);
-      ctx.stroke();
-    }
-    if (n >= 4) {
-      ctx.strokeStyle = b.archShadow;
-      ctx.lineWidth = 12;
-      ctx.beginPath();
-      ctx.arc(131, -165, 36, Math.PI, 0, false);
-      ctx.stroke();
-    }
-
-    /* Stage 5 & 6: The Grand Fifth Arch & Keystone */
-    if (n >= 5) {
-      ctx.strokeStyle = b.archMain;
-      ctx.lineWidth = 22;
-      ctx.beginPath();
-      ctx.arc(0, -135, 96, Math.PI, 0, false);
-      ctx.stroke();
-      ctx.fillStyle = b.archMain;
-      ctx.fillRect(-107, -135, 22, 111);
-      ctx.fillRect(85, -135, 22, 111);
-    }
-    if (n >= 6) {
-      ctx.fillStyle = "#C5AA70";
-      ctx.beginPath();
-      ctx.moveTo(0, -248);
-      ctx.lineTo(12, -231);
-      ctx.lineTo(0, -214);
-      ctx.lineTo(-12, -231);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    /* Stage 8: Twin Bronze Braziers with Living Flame */
-    if (n >= 8) {
-      [-72, 72].forEach(function (bx, idx) {
-        ctx.fillStyle = "#625034";
-        ctx.fillRect(bx - 8, -54, 16, 30);
+    if (pImg) {
+      if (ratio >= 0.5) {
+        var phAura = ctx.createRadialGradient(centerX, pDrawY + pH * 0.45, 4, centerX, pDrawY + pH * 0.45, pH * 0.72);
+        phAura.addColorStop(0, "rgba(255, 224, 138, " + (0.20 + (ratio - 0.5) * 0.45) + ")");
+        phAura.addColorStop(1, "rgba(255, 224, 138, 0)");
+        ctx.fillStyle = phAura;
         ctx.beginPath();
-        ctx.arc(bx, -58, 13, 0, Math.PI, false);
+        ctx.arc(centerX, pDrawY + pH * 0.45, pH * 0.72, 0, Math.PI * 2);
         ctx.fill();
-
-        var flicker = Math.sin(time * 8 + idx) * 3;
-        var fGlow = ctx.createRadialGradient(bx, -68, 2, bx, -68, 34);
-        fGlow.addColorStop(0, "rgba(255, 224, 140, 0.85)");
-        fGlow.addColorStop(1, "rgba(255, 224, 140, 0)");
-        ctx.fillStyle = fGlow;
-        ctx.beginPath();
-        ctx.arc(bx, -68, 34, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#FFE39A";
-        ctx.beginPath();
-        ctx.moveTo(bx, -82 + flicker);
-        ctx.quadraticCurveTo(bx + 10, -66, bx, -58);
-        ctx.quadraticCurveTo(bx - 10, -66, bx, -82 + flicker);
-        ctx.fill();
-      });
-    }
-
-    /* Stage 10-12+: The Gilded Phoenix Sculpture */
-    if (n >= 10) {
-      var pY = -112 + Math.sin(time * 2) * 3;
-      var pAura = ctx.createRadialGradient(0, pY, 4, 0, pY, 76);
-      pAura.addColorStop(0, "rgba(235, 206, 136, 0.45)");
-      pAura.addColorStop(1, "rgba(235, 206, 136, 0)");
-      ctx.fillStyle = pAura;
-      ctx.beginPath();
-      ctx.arc(0, pY, 76, 0, Math.PI * 2);
-      ctx.fill();
-
-      /* Wings */
-      if (n >= 11) {
-        [-1, 1].forEach(function (side) {
-          ctx.fillStyle = "#C5AA70";
-          ctx.beginPath();
-          ctx.moveTo(0, pY + 6);
-          ctx.quadraticCurveTo(side * 48, pY - 38, side * 66, pY - 56);
-          ctx.quadraticCurveTo(side * 52, pY - 12, side * 26, pY + 12);
-          ctx.closePath();
-          ctx.fill();
-        });
       }
-
-      /* Phoenix Body & Crest */
-      ctx.fillStyle = "#E5CE94";
-      ctx.beginPath();
-      ctx.ellipse(0, pY, 10, 24, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(0, pY - 28, 7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.save();
+      ctx.globalAlpha = pAlpha;
+      ctx.drawImage(pImg, centerX - pW * 0.5, pDrawY, pW, pH);
+      ctx.restore();
     }
 
-    /* Explorer standing beside the dais admiring the monument */
-    drawIllustratedCharacter(-112, -24, 0.85, 0, 0, false, 1, time);
+    /* Venix/Archi berdiri tenang memandang monumen */
+    var charH = saH * 0.48;
+    var charX = isMobile ? W * 0.21 : centerX - saW * 0.62;
+    drawPaperDoll(charX, floorY + 12, charH, 0, 0, false, 1, time, "rgba(255, 232, 185, 0.08)");
+
+    drawMotes(b, time, floorY + 20, 0);
+    drawVignette("rgba(28, 22, 12, 0.22)");
+  }
+
+  function drawMotes(b, time, maxY, speedFactor) {
+    ctx.save();
+    ctx.fillStyle = b.mote;
+    motes.forEach(function (m) {
+      ctx.globalAlpha = m.alpha * (0.65 + Math.sin(time * 2.2 + m.phase) * 0.35);
+      var my = m.y * (maxY - 20) + Math.sin(time * 1.4 + m.phase) * 8;
+      ctx.beginPath();
+      ctx.arc(m.x, my, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.restore();
   }
 
-  /* 9. GAME MODES, CONTROLS & STATE */
+  /* =========================================================
+     9. MODE, UI, BAHASA (ID/EN) & KONTROL
+     ========================================================= */
   var mode = "title";
   var paused = false;
   var jumpY = 0;
@@ -1789,11 +2391,15 @@ html, body {
   var walkTime = 0;
   var lastStepSign = 1;
   var mirrorZoomFace = false;
+  var mirrorZoomVal = 0;
   var mirrorFacing = 1;
   var vistaActive = false;
   var activeFact = null;
 
   var ui = {
+    loader: document.getElementById("loader-screen"),
+    loaderStatus: document.getElementById("loader-status"),
+    loaderBar: document.getElementById("loader-bar"),
     title: document.getElementById("title-screen"),
     mirror: document.getElementById("mirror-panel"),
     playHud: document.getElementById("play-hud"),
@@ -1808,54 +2414,139 @@ html, body {
     btnSound: document.getElementById("btn-sound"),
     soundState: document.getElementById("sound-state"),
     ctrlPace: document.getElementById("ctrl-pace"),
+    ctrlJump: document.getElementById("ctrl-jump"),
     ctrlRest: document.getElementById("ctrl-rest")
   };
+
+  function isID() { return state.lang !== "en"; }
+
+  function applyLanguageUI() {
+    var id = isID();
+    document.documentElement.lang = id ? "id" : "en";
+    ui.btnLang.textContent = id ? "ID" : "EN";
+
+    document.getElementById("title-eyebrow").textContent = id
+      ? "Sanctuary Rahasia · Tanpa Musuh · Tanpa Tergesa"
+      : "A Hidden Sanctuary · No Monsters · No Hurry";
+    document.getElementById("title-sub").textContent = id
+      ? "Susuri lengkungan batu kapur yang tenang, lompat meraih fragmen pengetahuan, dan bangkitkan Phoenix Sanctuary sesuai ritme napasmu."
+      : "Stroll along sunlit limestone colonnades, leap for floating fragments of wonder, and restore the Phoenix Sanctuary at your own breathing pace.";
+    document.getElementById("btn-start-play").textContent = id ? "Mulai Berjalan →" : "Begin Walking →";
+    document.getElementById("btn-start-sanctuary").textContent = id ? "Lihat Sanctuary" : "View Sanctuary";
+
+    document.getElementById("mirror-hint").textContent = id ? "Ketuk Cermin untuk Balik" : "Tap Mirror to Turn";
+    document.getElementById("lbl-char").textContent = id ? "Karakter" : "Character";
+    document.getElementById("lbl-outfit").textContent = id ? "Busana" : "Attire";
+    document.getElementById("lbl-skin").textContent = id ? "Warna Kulit" : "Skin Tone";
+    document.getElementById("lbl-eye").textContent = id ? "Warna Mata" : "Eye Color";
+    document.getElementById("lbl-hair-style").textContent = id ? "Gaya Rambut" : "Hairstyle";
+    document.getElementById("lbl-hair-color").textContent = id ? "Warna Rambut" : "Hair Color";
+    document.getElementById("btn-mirror-play").textContent = id ? "Masuk Promenade →" : "Enter Promenade →";
+    document.getElementById("btn-mirror-zoom").textContent = mirrorZoomFace
+      ? (id ? "Penuh" : "Full Body")
+      : (id ? "Potret" : "Portrait");
+
+    ui.ctrlPace.textContent = state.pace === "run"
+      ? (id ? "Laju: Ringan" : "Pace: Breeze")
+      : (id ? "Laju: Santai" : "Pace: Stroll");
+    ui.ctrlJump.textContent = id ? "↑ Lompat" : "↑ Leap";
+    document.getElementById("toast-read").textContent = id ? "Baca" : "Read";
+
+    document.getElementById("sanct-eyebrow").textContent = id ? "Halaman Suci" : "Sacred Courtyard";
+    document.getElementById("btn-sanctuary-play").textContent = id ? "Kembali ke Jalan →" : "Return to Path →";
+    document.getElementById("btn-sanctuary-atlas").textContent = id ? "Buka Atlas" : "Open Atlas";
+
+    document.getElementById("atlas-kicker").textContent = id ? "THE ATLAS · ARSIP PENGETAHUAN" : "THE ATLAS · COLLECTED KNOWLEDGE";
+    document.getElementById("atlas-intro").textContent = id
+      ? "Setiap fragmen menyimpan catatan pengetahuan nyata sekaligus memulihkan batu dan patung emas di Phoenix Sanctuary."
+      : "Every discovery adds a verified real-world note and restores stone and bronze inside your Phoenix Sanctuary.";
+    document.getElementById("lbl-atlas-key").textContent = id ? "Atlas Key (Kode Simpanan Portabel)" : "Atlas Key (Portable Save Code)";
+    document.getElementById("btn-reset-save").textContent = id ? "Reset Progres" : "Reset Progress";
+    document.getElementById("controls-hint").innerHTML = id
+      ? "Kontrol: Ketuk layar / tombol <b>↑ Lompat</b> / <b>Spasi</b> / <b>W</b> / <b>↑</b> untuk melompat. Tekan <b>Esc</b> untuk menutup kartu."
+      : "Controls: Tap screen / <b>↑ Leap</b> / <b>Space</b> / <b>W</b> / <b>↑</b> to jump. Press <b>Esc</b> to close cards.";
+
+    document.querySelectorAll(".swatch.orig").forEach(function (btn) {
+      btn.textContent = id ? "Asli" : "Orig";
+    });
+    updateBranchCueText();
+    updateSanctuaryHUD();
+  }
+
+  function updateBranchCueText() {
+    var id = isID();
+    document.getElementById("cue-high").textContent = (id ? "↑ Lompat: " : "↑ Leap: ") + BIOMES[branchChoices.high].name;
+    document.getElementById("cue-low").textContent = (id ? "Jalan: " : "Walk: ") + BIOMES[branchChoices.low].name;
+  }
+
+  function updateSoundLabel() {
+    ui.soundState.textContent = audio.enabled ? "♪ On" : "♪ Off";
+  }
 
   function setBiome(idx) {
     prevBiomeIdx = activeBiomeIdx;
     activeBiomeIdx = idx % BIOMES.length;
     biomeBlend = 0;
     var b = BIOMES[activeBiomeIdx];
-    audio.setChord(activeBiomeIdx);
+    audio.playTrackForScene();
 
     var others = [0, 1, 2].filter(function (i) { return i !== activeBiomeIdx; });
     branchChoices = { high: others[0], low: others[1] };
-    document.getElementById("cue-high").textContent = "↑ Leap: " + BIOMES[branchChoices.high].name;
-    document.getElementById("cue-low").textContent = "Walk: " + BIOMES[branchChoices.low].name;
+    updateBranchCueText();
 
     var banner = document.getElementById("biome-banner");
-    document.getElementById("biome-kicker").textContent = b.kicker;
+    document.getElementById("biome-kicker").textContent = isID() ? b.kicker_id : b.kicker_en;
     document.getElementById("biome-name").textContent = b.name;
     banner.classList.add("show");
     clearTimeout(banner._t);
-    banner._t = setTimeout(function () { banner.classList.remove("show"); }, 3200);
+    banner._t = setTimeout(function () { banner.classList.remove("show"); }, 3300);
   }
 
   function updateSanctuaryHUD() {
     var n = state.discovered.length;
     var total = Math.max(1, FACTS.length);
-    var stage = Math.min(12, Math.ceil((n / total) * 12));
+    var stage = Math.min(total, n);
     document.getElementById("sanctuary-fill").style.width = Math.min(100, (n / total) * 100) + "%";
-    document.getElementById("sanctuary-stage").textContent = "Stage " + stage + " of 12";
-    document.getElementById("sanctuary-count").textContent = n + " / " + FACTS.length + " Fragments";
+    document.getElementById("sanctuary-stage").textContent = isID()
+      ? ("Tahap " + stage + " dari " + total)
+      : ("Stage " + stage + " of " + total);
+    document.getElementById("sanctuary-count").textContent = n + " / " + total + (isID() ? " Fragmen" : " Fragments");
 
-    var quotes = [
+    var quotesID = [
+      "“Kumpulkan fragmen di sepanjang lengkungan untuk membangkitkan apa yang abadi.”",
+      "“Setiap lengkungan bermula dari satu batu yang diletakkan dengan tenang.”",
+      "“Dari pemahaman yang pelan, kekuatan menemukan bentuknya.”",
+      "“Sanctuary telah bangun sepenuhnya—cahaya kembali bersinar utuh.”"
+    ];
+    var quotesEN = [
       "“Gather fragments along the arches to raise what endures.”",
       "“Every arch begins with one steady stone placed in trust.”",
       "“From quiet understanding, strength takes lasting shape.”",
-      "“Every ending is an invitation to rebuild something truer.”"
+      "“The Sanctuary stands fully restored—light endures.”"
     ];
-    var qi = n === 0 ? 0 : (n < 5 ? 1 : (n < 10 ? 2 : 3));
-    document.getElementById("sanctuary-quote").textContent = quotes[qi];
+    var qi = n === 0 ? 0 : (n < total * 0.4 ? 1 : (n < total ? 2 : 3));
+    document.getElementById("sanctuary-quote").textContent = isID() ? quotesID[qi] : quotesEN[qi];
   }
 
   function updateStatsHUD() {
     document.getElementById("hud-found").textContent = state.discovered.length;
     document.getElementById("hud-total").textContent = FACTS.length;
     document.getElementById("hud-dist").textContent = Math.floor((state.distance || 0) + distRun);
-    ui.ctrlPace.textContent = state.pace === "run" ? "Pace: Breeze" : "Pace: Stroll";
-    ui.btnLang.textContent = (state.lang || "id").toUpperCase();
     updateSanctuaryHUD();
+    updateSoundLabel();
+  }
+
+  function ensureSceneAssets(next) {
+    if (next === "mirror") {
+      loadImage("scene_mirror_bg");
+      loadImage("scene_mirror_bg_mobile");
+      loadImage("mirror_frame");
+    } else if (next === "sanctuary") {
+      loadImage("scene_sanctuary_bg");
+      loadImage("scene_sanctuary_bg_mobile");
+      loadImage("sanctuary_arch");
+      loadImage("sanctuary_phoenix");
+    }
   }
 
   function setMode(next) {
@@ -1869,7 +2560,9 @@ html, body {
     ui.sanctHud.classList.toggle("hidden", next !== "sanctuary");
     ui.btnMirror.classList.toggle("active", next === "mirror");
     ui.btnSanct.classList.toggle("active", next === "sanctuary");
+    ensureSceneAssets(next);
     if (next === "play") setBiome(activeBiomeIdx);
+    else audio.playTrackForScene();
   }
 
   function pickNextFact() {
@@ -1880,11 +2573,11 @@ html, body {
 
   function showDiscoveryToast(fact) {
     activeFact = fact;
-    document.getElementById("toast-kicker").textContent = fact.domain.toUpperCase() + " · FRAGMENT";
+    document.getElementById("toast-kicker").textContent = (fact.domain || "KNOWLEDGE").toUpperCase() + (isID() ? " · FRAGMEN" : " · FRAGMENT");
     document.getElementById("toast-title").textContent = fact.title;
     ui.toast.classList.add("show");
     clearTimeout(ui.toast._t);
-    ui.toast._t = setTimeout(function () { ui.toast.classList.remove("show"); }, 5600);
+    ui.toast._t = setTimeout(function () { ui.toast.classList.remove("show"); }, 5800);
   }
 
   function openFactModal(fact) {
@@ -1892,11 +2585,12 @@ html, body {
     activeFact = fact;
     paused = true;
     ui.toast.classList.remove("show");
-    document.getElementById("fact-domain").textContent = fact.domain.toUpperCase();
+    document.getElementById("fact-domain").textContent = (fact.domain || "ARCHIVE").toUpperCase();
     document.getElementById("fact-title").textContent = fact.title;
-    document.getElementById("fact-text").textContent = state.lang === "id" ? fact.text_id : fact.text_en;
-    document.getElementById("fact-relic").textContent = "Sanctuary piece unlocked: " + (fact.relic || "Stone & Light");
-    document.getElementById("fact-lang-toggle").textContent = state.lang === "id" ? "Switch to English" : "Bahasa Indonesia";
+    document.getElementById("fact-text").textContent = isID() ? (fact.text_id || fact.text_en) : (fact.text_en || fact.text_id);
+    document.getElementById("fact-relic").textContent = (isID() ? "Bagian Sanctuary pulih: " : "Sanctuary piece unlocked: ") + (fact.relic || "Stone & Light");
+    document.getElementById("fact-lang-toggle").textContent = isID() ? "Switch to English" : "Bahasa Indonesia";
+    document.getElementById("fact-continue").textContent = isID() ? "Lanjut Berjalan →" : "Continue Walking →";
     ui.factModal.classList.add("open");
   }
 
@@ -1905,15 +2599,22 @@ html, body {
     paused = false;
   }
 
+  var resetArmed = false;
   function openAtlasModal() {
     paused = true;
+    resetArmed = false;
+    document.getElementById("btn-reset-save").textContent = isID() ? "Reset Progres" : "Reset Progress";
     var grid = document.getElementById("atlas-grid");
     grid.innerHTML = "";
     FACTS.forEach(function (f) {
       var unlocked = state.discovered.indexOf(f.id) !== -1;
       var item = document.createElement("div");
       item.className = "atlas-item" + (unlocked ? "" : " locked");
-      item.innerHTML = '<div class="atlas-item-top"><span>' + f.domain + '</span><span>' + (unlocked ? "✦ Discovered" : "Undiscovered") + '</span></div><div class="atlas-item-title">' + (unlocked ? f.title : "??? — Walk the arches") + '</div>';
+      item.innerHTML =
+        '<div class="atlas-item-top"><span>' + (f.domain || "Archive") + '</span><span>' +
+        (unlocked ? (isID() ? "✦ Terbuka" : "✦ Discovered") : (isID() ? "Terkunci" : "Undiscovered")) +
+        '</span></div><div class="atlas-item-title">' +
+        (unlocked ? f.title : (isID() ? "??? — Telusuri lengkungan" : "??? — Walk the arches")) + '</div>';
       if (unlocked) {
         item.addEventListener("click", function () {
           ui.atlasModal.classList.remove("open");
@@ -1933,26 +2634,127 @@ html, body {
       ui.ctrlRest.classList.remove("active");
     }
     if (jumpY <= 4) {
-      jumpVel = 520;
-      audio.chime(440, 0.45, 0.03);
+      jumpVel = 540;
+      audio.playJump();
+      emitDust(getCharScreenX(), getGroundY(), 4);
     }
   }
 
-  /* 10. EVENT LISTENERS */
-  document.getElementById("btn-start-play").addEventListener("click", function () { setMode("play"); });
-  document.getElementById("btn-start-mirror").addEventListener("click", function () { setMode("mirror"); });
-  document.getElementById("btn-start-sanctuary").addEventListener("click", function () { setMode("sanctuary"); });
-  document.getElementById("btn-mirror-play").addEventListener("click", function () { setMode("play"); });
-  document.getElementById("btn-sanctuary-play").addEventListener("click", function () { setMode("play"); });
+  /* =========================================================
+     10. BANGUN UI KUSTOMISASI MIRROR
+     ========================================================= */
+  function buildHairButtons() {
+    var wrap = document.getElementById("opt-hair-style");
+    wrap.innerHTML = "";
+    var cfg = CHAR_CONFIG[state.gender];
+    cfg.hairs.forEach(function (h) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seg-btn";
+      btn.dataset.val = h.val;
+      btn.textContent = h.label;
+      btn.addEventListener("click", function () {
+        state.hairStyle = h.val;
+        loadImage(state.gender + "_hair_" + h.val + "_back");
+        loadImage(state.gender + "_hair_" + h.val + "_front");
+        saveState();
+        syncMirrorUI();
+        mirrorZoomFace = true;
+        applyLanguageUI();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function buildSwatches(containerId, list, key, autoZoom) {
+    var el = document.getElementById(containerId);
+    el.innerHTML = "";
+    list.forEach(function (hex) {
+      var b = document.createElement("button");
+      b.type = "button";
+      if (hex === "original") {
+        b.className = "swatch orig";
+        b.textContent = "Asli";
+      } else {
+        b.className = "swatch";
+        b.style.background = hex;
+      }
+      b.dataset.val = hex;
+      b.setAttribute("aria-label", key + " " + hex);
+      b.addEventListener("click", function () {
+        state[key] = hex;
+        saveState();
+        syncMirrorUI();
+        if (autoZoom) {
+          mirrorZoomFace = true;
+          applyLanguageUI();
+        }
+      });
+      el.appendChild(b);
+    });
+  }
+
+  buildSwatches("opt-skin", SKIN_SWATCHES, "skin", true);
+  buildSwatches("opt-eye", EYE_SWATCHES, "eye", true);
+  buildSwatches("opt-hair-color", HAIR_SWATCHES, "hairColor", true);
+  buildHairButtons();
+
+  document.querySelectorAll("#opt-gender .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var g = btn.dataset.val;
+      state.gender = g;
+      state.hairStyle = normalizeHairForGender(g, state.hairStyle);
+      preloadCharacter(g);
+      buildHairButtons();
+      saveState();
+      syncMirrorUI();
+      mirrorZoomFace = false;
+      applyLanguageUI();
+    });
+  });
+
+  document.querySelectorAll("#opt-outfit .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.outfit = btn.dataset.val;
+      loadImage(state.gender + "_outfit_" + state.outfit);
+      saveState();
+      syncMirrorUI();
+      mirrorZoomFace = false;
+      applyLanguageUI();
+    });
+  });
+
+  function syncMirrorUI() {
+    function match(id, val) {
+      document.querySelectorAll("#" + id + " button").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.val === val);
+      });
+    }
+    match("opt-gender", state.gender);
+    match("opt-outfit", state.outfit);
+    match("opt-hair-style", state.hairStyle);
+    match("opt-skin", state.skin);
+    match("opt-eye", state.eye);
+    match("opt-hair-color", state.hairColor);
+  }
+  syncMirrorUI();
+
+  /* Event Listeners Utama */
+  document.getElementById("btn-start-play").addEventListener("click", function () { audio.unlock(); setMode("play"); });
+  document.getElementById("btn-start-mirror").addEventListener("click", function () { audio.unlock(); setMode("mirror"); });
+  document.getElementById("btn-start-sanctuary").addEventListener("click", function () { audio.unlock(); setMode("sanctuary"); });
+  document.getElementById("btn-mirror-play").addEventListener("click", function () { audio.unlock(); setMode("play"); });
+  document.getElementById("btn-sanctuary-play").addEventListener("click", function () { audio.unlock(); setMode("play"); });
   document.getElementById("btn-sanctuary-atlas").addEventListener("click", openAtlasModal);
   document.getElementById("btn-atlas").addEventListener("click", openAtlasModal);
 
-  ui.btnMirror.addEventListener("click", function () { setMode(mode === "mirror" ? "play" : "mirror"); });
-  ui.btnSanct.addEventListener("click", function () { setMode(mode === "sanctuary" ? "play" : "sanctuary"); });
+  ui.btnMirror.addEventListener("click", function () { audio.unlock(); setMode(mode === "mirror" ? "play" : "mirror"); });
+  ui.btnSanct.addEventListener("click", function () { audio.unlock(); setMode(mode === "sanctuary" ? "play" : "sanctuary"); });
 
   ui.ctrlPace.addEventListener("click", function () {
     state.pace = state.pace === "stroll" ? "run" : "stroll";
-    saveState(); updateStatsHUD();
+    saveState();
+    applyLanguageUI();
   });
 
   ui.ctrlRest.addEventListener("click", function () {
@@ -1961,21 +2763,36 @@ html, body {
   });
 
   ui.btnLang.addEventListener("click", function () {
-    state.lang = state.lang === "id" ? "en" : "id";
-    saveState(); updateStatsHUD();
+    state.lang = isID() ? "en" : "id";
+    saveState();
+    applyLanguageUI();
   });
 
   ui.btnSound.addEventListener("click", function () {
-    var on = audio.toggle();
-    ui.soundState.textContent = on ? "♪ On" : "♪ Off";
+    audio.toggle();
+    updateSoundLabel();
   });
 
-  document.getElementById("btn-mirror-zoom").addEventListener("click", function (e) {
+  document.getElementById("btn-mirror-zoom").addEventListener("click", function () {
     mirrorZoomFace = !mirrorZoomFace;
-    e.target.textContent = mirrorZoomFace ? "Full Body" : "Portrait";
+    applyLanguageUI();
   });
 
   document.getElementById("ctrl-jump").addEventListener("click", triggerJump);
+  var touchStartY = null;
+  canvas.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  canvas.addEventListener("touchmove", function (e) {
+    if (touchStartY !== null && e.touches && e.touches.length) {
+      if (touchStartY - e.touches[0].clientY > 36 && mode === "play" && !paused) {
+        triggerJump();
+        touchStartY = null;
+      }
+    }
+  }, { passive: true });
+  canvas.addEventListener("touchend", function () { touchStartY = null; }, { passive: true });
+
   canvas.addEventListener("click", function () {
     if (mode === "play" && !paused) triggerJump();
     else if (mode === "mirror") mirrorFacing *= -1;
@@ -1985,8 +2802,9 @@ html, body {
   document.getElementById("fact-close").addEventListener("click", closeFactModal);
   document.getElementById("fact-continue").addEventListener("click", closeFactModal);
   document.getElementById("fact-lang-toggle").addEventListener("click", function () {
-    state.lang = state.lang === "id" ? "en" : "id";
-    saveState(); updateStatsHUD();
+    state.lang = isID() ? "en" : "id";
+    saveState();
+    applyLanguageUI();
     if (activeFact) openFactModal(activeFact);
   });
   document.getElementById("atlas-close").addEventListener("click", function () {
@@ -2000,7 +2818,9 @@ html, body {
     box.value = code;
     box.select();
     try { navigator.clipboard.writeText(code); } catch (e) {}
-    document.getElementById("key-msg").textContent = "Key generated & copied. Save it safely!";
+    document.getElementById("key-msg").textContent = isID()
+      ? "Kode tersalin! Simpan di catatan agar aman."
+      : "Key generated & copied. Save it safely!";
   });
 
   document.getElementById("btn-import-key").addEventListener("click", function () {
@@ -2010,85 +2830,149 @@ html, body {
       var parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
       if (parsed && Array.isArray(parsed.discovered)) {
         state = Object.assign({}, DEFAULT_STATE, parsed);
-        saveState(); syncMirrorUI(); updateStatsHUD();
-        document.getElementById("key-msg").textContent = "Atlas progress restored!";
+        state.hairStyle = normalizeHairForGender(state.gender, state.hairStyle);
+        preloadCharacter(state.gender);
+        buildHairButtons();
+        saveState();
+        syncMirrorUI();
+        applyLanguageUI();
+        updateStatsHUD();
+        document.getElementById("key-msg").textContent = isID() ? "Progres Atlas dipulihkan!" : "Atlas progress restored!";
       }
     } catch (e) {
-      document.getElementById("key-msg").textContent = "Invalid Atlas Key. Please check the text.";
+      document.getElementById("key-msg").textContent = isID() ? "Atlas Key tidak valid." : "Invalid Atlas Key. Please check the text.";
     }
   });
 
-  function buildSwatches(containerId, list, key, autoZoom) {
-    var el = document.getElementById(containerId);
-    el.innerHTML = "";
-    list.forEach(function (hex) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "swatch"; b.style.background = hex; b.dataset.val = hex;
-      b.addEventListener("click", function () {
-        state[key] = hex; saveState(); syncMirrorUI();
-        if (autoZoom) {
-          mirrorZoomFace = true;
-          document.getElementById("btn-mirror-zoom").textContent = "Full Body";
-        }
-      });
-      el.appendChild(b);
-    });
-  }
-  buildSwatches("opt-skin", SKIN_SWATCHES, "skin", true);
-  buildSwatches("opt-eye", EYE_SWATCHES, "eye", true);
-  buildSwatches("opt-hair-color", HAIR_SWATCHES, "hairColor", true);
-
-  function bindSeg(containerId, key, zoomFace) {
-    document.querySelectorAll("#" + containerId + " .seg-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state[key] = btn.dataset.val; saveState(); syncMirrorUI();
-        mirrorZoomFace = zoomFace;
-        document.getElementById("btn-mirror-zoom").textContent = zoomFace ? "Full Body" : "Portrait";
-      });
-    });
-  }
-  bindSeg("opt-gender", "gender", false);
-  bindSeg("opt-outfit", "outfit", false);
-  bindSeg("opt-hair-style", "hairStyle", true);
-
-  function syncMirrorUI() {
-    var match = function (id, val) {
-      document.querySelectorAll("#" + id + " button").forEach(function (b) {
-        b.classList.toggle("active", b.dataset.val === val);
-      });
-    };
-    match("opt-gender", state.gender);
-    match("opt-outfit", state.outfit);
-    match("opt-hair-style", state.hairStyle);
-    match("opt-skin", state.skin);
-    match("opt-eye", state.eye);
-    match("opt-hair-color", state.hairColor);
-  }
-  syncMirrorUI();
+  document.getElementById("btn-reset-save").addEventListener("click", function (e) {
+    if (!resetArmed) {
+      resetArmed = true;
+      e.target.textContent = isID() ? "Yakin? Ketuk lagi" : "Sure? Tap again";
+      return;
+    }
+    resetArmed = false;
+    state = Object.assign({}, DEFAULT_STATE);
+    distRun = 0;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+    buildHairButtons();
+    syncMirrorUI();
+    applyLanguageUI();
+    updateStatsHUD();
+    openAtlasModal();
+    document.getElementById("key-msg").textContent = isID() ? "Progres telah direset." : "Progress has been reset.";
+  });
 
   window.addEventListener("keydown", function (e) {
     if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
-      if (mode === "play" && !paused) { e.preventDefault(); triggerJump(); }
+      if (mode === "play" && !paused) {
+        e.preventDefault();
+        triggerJump();
+      }
     }
-    if (e.key === "Escape") { closeFactModal(); ui.atlasModal.classList.remove("open"); }
+    if (e.key === "Escape") {
+      closeFactModal();
+      ui.atlasModal.classList.remove("open");
+      paused = false;
+    }
   });
 
-  /* Load full facts.json if available */
-  fetch("assets/game/facts.json")
+  /* Muat facts.json (mendukung beberapa format skema JSON secara aman) */
+  function normalizeFacts(raw) {
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.facts) ? raw.facts : []);
+    if (!list.length) return null;
+    return list.map(function (item, idx) {
+      return {
+        id: item.id || ("fact-" + (idx + 1)),
+        domain: item.domain || item.category || "Archive",
+        title: item.title || ("Fragment " + (idx + 1)),
+        text_en: item.text_en || item.text || item.summary || "",
+        text_id: item.text_id || item.text || item.summary || item.text_en || "",
+        relic: item.relic || item.piece || "Sanctuary Stone"
+      };
+    });
+  }
+
+  fetch(ASSET_BASE + "facts.json")
     .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
     .then(function (data) {
-      if (Array.isArray(data) && data.length > 0) {
-        FACTS = data;
+      var norm = normalizeFacts(data);
+      if (norm && norm.length > 0) {
+        FACTS = norm;
         updateStatsHUD();
       }
     })
     .catch(function () { updateStatsHUD(); });
 
-  /* 11. MAIN ANIMATION LOOP */
-  var lastTime = performance.now();
-  var elapsed = 0;
+  /* =========================================================
+     11. PRELOADER DUA TAHAP (CEPAT & TIDAK BIKIN MACET)
+     ========================================================= */
+  function preloadCharacter(g) {
+    var cfg = CHAR_CONFIG[g];
+    loadImage(g + "_base");
+    loadImage(g + "_eyes_closed");
+    loadImage(g + "_eyes_iris");
+    loadImage(g + "_eyebrows");
+    OUTFIT_KEYS.forEach(function (o) { loadImage(g + "_outfit_" + o); });
+    cfg.hairs.forEach(function (h) {
+      loadImage(g + "_hair_" + h.val + "_back");
+      loadImage(g + "_hair_" + h.val + "_front");
+    });
+  }
+
+  function startLoading() {
+    var g = state.gender;
+    var hs = state.hairStyle;
+    var essential = [
+      "bg_dawn", "mid_dawn", "ground_tile",
+      "arch_main", "arch_portal", "prop_lantern", "prop_fragment",
+      g + "_base", g + "_eyes_closed", g + "_eyes_iris", g + "_eyebrows",
+      g + "_hair_" + hs + "_back", g + "_hair_" + hs + "_front",
+      g + "_outfit_" + state.outfit
+    ];
+    var done = 0;
+    var finished = false;
+
+    function finishBoot() {
+      if (finished) return;
+      finished = true;
+      ui.loaderBar.style.width = "100%";
+      ui.loader.classList.add("hidden");
+      /* Lanjutkan memuat aset sisa di latar belakang dengan tenang */
+      setTimeout(function () {
+        Object.keys(IMG_URLS).forEach(function (k) { loadImage(k); });
+      }, 250);
+    }
+
+    var safetyTimer = setTimeout(finishBoot, 7500);
+
+    essential.forEach(function (k) {
+      loadImage(k).then(function () {
+        done++;
+        var pct = Math.round((done / essential.length) * 100);
+        ui.loaderBar.style.width = pct + "%";
+        ui.loaderStatus.textContent = (isID() ? "Menyiapkan Conservatory… " : "Preparing the Conservatory… ") + pct + "%";
+        if (done >= essential.length) {
+          clearTimeout(safetyTimer);
+          setTimeout(finishBoot, 180);
+        }
+      });
+    });
+  }
+
+  /* =========================================================
+     12. KOORDINAT & LOOP ANIMASI UTAMA (60 FPS)
+     ========================================================= */
+  function getGroundY() { return H * 0.77; }
+  function getWalkLineY() { return H * 0.805; }
+  function getCharScreenX() { return W < 600 ? W * 0.25 : W * 0.28; }
+
+  applyLanguageUI();
   updateStatsHUD();
   setMode("title");
+  startLoading();
+
+  var lastTime = performance.now();
+  var elapsed = 0;
 
   function frame(now) {
     requestAnimationFrame(frame);
@@ -2096,10 +2980,38 @@ html, body {
     lastTime = now;
     elapsed += dt;
 
-    if (biomeBlend < 1) {
-      biomeBlend = Math.min(1, biomeBlend + dt * 0.65);
+    audio.update(dt);
+
+    /* Timer kedipan mata natural */
+    blinkTimer -= dt;
+    if (isBlinking) {
+      if (blinkTimer <= 0) {
+        isBlinking = false;
+        blinkTimer = Math.random() < 0.16 ? 0.18 : (3.0 + Math.random() * 2.8);
+      }
+    } else if (blinkTimer <= 0) {
+      isBlinking = true;
+      blinkTimer = 0.13;
     }
-    var curB = getCurBiome();
+
+    if (landSquash > 0) {
+      landSquash = Math.max(0, landSquash - dt * 5.2);
+    }
+
+    if (biomeBlend < 1) {
+      biomeBlend = Math.min(1, biomeBlend + dt * 0.58);
+    }
+
+    /* Update gerak debu emas di semua mode */
+    var isWalking = (mode === "play" && !paused && !vistaActive);
+    var speed = mode === "title" ? 44 : (isWalking ? (state.pace === "run" ? 235 : 138) : 0);
+    motes.forEach(function (m) {
+      m.x -= (m.speed + speed * 0.22) * dt;
+      if (m.x < -12) m.x = W + 12;
+    });
+
+    var curB = BIOMES[activeBiomeIdx];
+    var prevB = BIOMES[prevBiomeIdx];
 
     if (mode === "mirror") {
       drawMirrorScene(curB, elapsed);
@@ -2110,10 +3022,7 @@ html, body {
       return;
     }
 
-    var isWalking = (mode === "play" && !paused && !vistaActive);
-    var speed = mode === "title" ? 42 : (isWalking ? (state.pace === "run" ? 215 : 128) : 0);
-    var strideFreq = mode === "title" ? 3.2 : (state.pace === "run" ? 9.5 : 6.2);
-
+    var strideFreq = mode === "title" ? 3.5 : (state.pace === "run" ? 9.8 : 6.4);
     if (speed > 0) {
       scrollX += speed * dt;
       walkTime += dt * strideFreq;
@@ -2121,6 +3030,7 @@ html, body {
       var stepSign = Math.sin(walkTime) >= 0 ? 1 : -1;
       if (isWalking && jumpY <= 2 && stepSign !== lastStepSign) {
         audio.playStep();
+        emitDust(getCharScreenX() - 6, getWalkLineY(), 1);
         lastStepSign = stepSign;
       }
 
@@ -2132,47 +3042,53 @@ html, body {
       }
     }
 
-    /* Jump physics */
+    /* Fisika lompat halus */
     if (jumpY > 0 || jumpVel !== 0) {
       jumpY += jumpVel * dt;
-      jumpVel -= 1180 * dt;
-      if (jumpY <= 0) { jumpY = 0; jumpVel = 0; }
+      jumpVel -= 1220 * dt;
+      if (jumpY <= 0) {
+        jumpY = 0;
+        jumpVel = 0;
+        landSquash = 1;
+        emitDust(getCharScreenX(), getWalkLineY(), 5);
+      }
     }
 
-    var groundY = H * 0.77;
-    var charScreenX = W < 600 ? W * 0.24 : W * 0.28;
-    var charScale = W < 600 ? 0.94 : 1.12;
-    var charMidY = (groundY - jumpY) - 55 * charScale;
+    var groundY = getGroundY();
+    var walkLineY = getWalkLineY();
+    var charScreenX = getCharScreenX();
+    var charHeight = W < 600 ? Math.min(185, H * 0.255) : Math.min(230, H * 0.30);
+    var charMidY = (walkLineY - jumpY) - charHeight * 0.52;
 
-    /* Recycle & update arches */
+    /* Daur ulang & cek tabrakan lengkungan + fragmen */
     var maxArchX = 0;
     arches.forEach(function (a) { if (a.x > maxArchX) maxArchX = a.x; });
 
     var branchNear = false;
     arches.forEach(function (a) {
       var sx = a.x - scrollX;
-      if (sx < -260) {
+      if (sx < -320) {
         Object.assign(a, spawnArch(maxArchX + ARCH_SPACING, archSeq++));
         maxArchX = a.x;
         sx = a.x - scrollX;
       }
 
-      if (a.isBranch && sx > charScreenX + 20 && sx < W + 60) {
+      if (a.isBranch && sx > charScreenX + 24 && sx < W + 90) {
         branchNear = true;
       }
 
-      if (a.isBranch && !a.branchDone && isWalking && Math.abs(sx - charScreenX) < 26) {
+      if (a.isBranch && !a.branchDone && isWalking && Math.abs(sx - charScreenX) < 30) {
         a.branchDone = true;
         audio.playArchPass();
-        if (jumpY > 55) setBiome(branchChoices.high);
+        if (jumpY > 56) setBiome(branchChoices.high);
         else setBiome(branchChoices.low);
       }
 
       if (a.hasFrag && !a.fragCollected && isWalking) {
-        var fragY = groundY - (a.fragHigh ? 132 : 52);
-        if (Math.abs(sx - charScreenX) < 34 && Math.abs(fragY - charMidY) < 46) {
+        var fragY = walkLineY - (a.fragHigh ? Math.min(180, charHeight * 0.92) : charHeight * 0.44);
+        if (Math.abs(sx - charScreenX) < 42 && Math.abs(fragY - charMidY) < 58) {
           a.fragCollected = true;
-          emitSparkles(sx, fragY, 16);
+          emitSparkles(sx, fragY, 18);
           var fact = pickNextFact();
           if (state.discovered.indexOf(fact.id) === -1) state.discovered.push(fact.id);
           state.distance = (state.distance || 0) + distRun;
@@ -2187,59 +3103,76 @@ html, body {
 
     ui.branchCue.classList.toggle("show", mode === "play" && branchNear && !paused && !vistaActive);
 
-    /* Render 2D Layers */
-    drawSkyAndAtmosphere(curB, elapsed);
-    drawParallaxHills(curB, scrollX);
+    /* Render Berlapis (Sky -> Mid -> Ground -> Arch -> Fragment -> Character -> FX) */
+    if (biomeBlend < 1 && prevBiomeIdx !== activeBiomeIdx) {
+      drawBiomeSkyAndMid(prevB, scrollX, groundY, elapsed);
+      ctx.save();
+      ctx.globalAlpha = biomeBlend;
+      drawBiomeSkyAndMid(curB, scrollX, groundY, elapsed);
+      ctx.restore();
+    } else {
+      drawBiomeSkyAndMid(curB, scrollX, groundY, elapsed);
+    }
+
+    drawWorldGround(curB, groundY, walkLineY, scrollX);
 
     arches.forEach(function (a) {
       var sx = a.x - scrollX;
-      if (sx > -240 && sx < W + 240) {
-        drawClassicalArch(curB, sx, groundY, a, elapsed);
+      if (sx > -340 && sx < W + 340) {
+        drawArchAndLantern(curB, sx, groundY + 12, a, elapsed);
         if (a.hasFrag && !a.fragCollected) {
-          drawFragment(sx, groundY - (a.fragHigh ? 132 : 52), elapsed + a.seq);
+          var fragY = walkLineY - (a.fragHigh ? Math.min(180, charHeight * 0.92) : charHeight * 0.44);
+          drawFragment(sx, fragY, elapsed + a.seq);
         }
       }
     });
 
-    drawPromenadeFloor(curB, groundY, scrollX);
+    /* Debu halus langkah kaki */
+    for (var pi = puffs.length - 1; pi >= 0; pi--) {
+      var pf = puffs[pi];
+      pf.x += pf.vx * dt;
+      pf.y += pf.vy * dt;
+      pf.life -= dt * 1.4;
+      if (pf.life <= 0) puffs.splice(pi, 1);
+      else {
+        ctx.fillStyle = "rgba(244, 236, 214, " + (pf.life * 0.35) + ")";
+        ctx.beginPath();
+        ctx.arc(pf.x, pf.y, pf.r * (1.25 - pf.life * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
-    /* Character */
-    drawIllustratedCharacter(
+    /* Karakter Venix / Archi */
+    drawPaperDoll(
       charScreenX,
-      groundY - jumpY,
-      charScale,
+      walkLineY - jumpY,
+      charHeight,
       walkTime,
       jumpY,
       speed > 0,
       1,
-      elapsed
+      elapsed,
+      curB.charTint
     );
 
-    /* Golden Dust Motes & Sparkles */
-    ctx.fillStyle = curB.mote;
-    motes.forEach(function (m) {
-      m.x -= (m.speed + speed * 0.25) * dt;
-      if (m.x < -10) m.x = W + 10;
-      var my = m.y * (groundY - 24) + Math.sin(elapsed * 1.4 + m.phase) * 8;
-      ctx.beginPath();
-      ctx.arc(m.x, my, m.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    drawMotes(curB, elapsed, walkLineY - 22, speed);
 
+    /* Kilau emas saat mengambil fragmen */
     for (var si = sparkles.length - 1; si >= 0; si--) {
       var sp = sparkles[si];
       sp.x += sp.vx * dt;
       sp.y += sp.vy * dt;
-      sp.life -= dt * 1.5;
-      if (sp.life <= 0) {
-        sparkles.splice(si, 1);
-      } else {
+      sp.life -= dt * 1.45;
+      if (sp.life <= 0) sparkles.splice(si, 1);
+      else {
         ctx.fillStyle = "rgba(255, 240, 185, " + sp.life + ")";
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+
+    drawVignette(curB.vignette);
   }
 
   requestAnimationFrame(frame);
